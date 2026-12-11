@@ -46,7 +46,7 @@ To point the site at the API, set `NEXT_PUBLIC_API_URL=http://localhost:8000/api
 
 | Command | What it does |
 | --- | --- |
-| `make test` | Run all 127 tests against a real Postgres database (`hanumant_test`; override with `TEST_DATABASE_URL`) |
+| `make test` | Run all 128 tests against a real Postgres database (`hanumant_test`; override with `TEST_DATABASE_URL`) |
 | `make cov` | Run the tests with coverage (currently 91%; CI requires 85%) |
 | `make lint` / `make fmt` | Check or fix lint and formatting with ruff |
 | `make typecheck` | Run mypy in strict mode |
@@ -119,12 +119,12 @@ All routes are under `/api/v1/admin`. Roles: `admin` has full access; `staff` ca
   - `packages`: nested save, publish, duplicate, reorder
   - `departures`: includes a manifest CSV
   - also `destinations`, `themes`, `cancellation-policies`
-- **Content:** `testimonials`, `faqs`, `blog`, `banners`, `coupons`, `newsletter`
+- **Content:** `testimonials`, `faqs`, `blog`, `banners`, `coupons`
 - **Sales:**
   - `enquiries`: filters, notes, assign, CSV export
   - `bookings`: status transitions, refunds
 
-The admin panel UI is planned as `/admin` inside the Next.js app.
+The admin panel UI is `/admin` in the Next.js app (see `frontend/README.md`).
 
 ## Deploying
 

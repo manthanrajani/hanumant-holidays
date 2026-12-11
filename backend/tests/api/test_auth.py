@@ -1,8 +1,10 @@
+from datetime import timedelta
+
 import httpx
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, User
+from app.models import AuditLog, RefreshToken, User
 from app.models.enums import UserRole
 from tests.factories import PASSWORD, login, make_user
 
@@ -53,9 +55,21 @@ async def test_refresh_rotation_and_reuse_detection(client: httpx.AsyncClient, d
     second = rotated.json()
     assert second["refresh_token"] != first["refresh_token"]
 
-    # Replaying the old token revokes the whole family, including the new token.
+    # A replay seconds later is a parallel request that lost the race: retryable, nothing revoked.
+    race = await client.post("/auth/refresh", json={"refresh_token": first["refresh_token"]})
+    assert race.status_code == 401
+    assert race.json()["code"] == "REFRESH_RACE"
+
+    # Past the grace window a replay means the token leaked: the whole family is revoked.
+    await db.execute(
+        update(RefreshToken)
+        .where(RefreshToken.revoked_at.is_not(None))
+        .values(revoked_at=RefreshToken.revoked_at - timedelta(minutes=1))
+    )
+    await db.commit()
     replay = await client.post("/auth/refresh", json={"refresh_token": first["refresh_token"]})
     assert replay.status_code == 401
+    assert replay.json()["code"] == "INVALID_REFRESH_TOKEN"
     client.cookies.clear()
     after = await client.post("/auth/refresh", json={"refresh_token": second["refresh_token"]})
     assert after.status_code == 401
@@ -105,3 +119,12 @@ async def test_deactivated_user_is_rejected(client: httpx.AsyncClient, db: Async
     fresh.token_version += 1
     await db.commit()
     assert (await client.get("/auth/me", headers=headers)).status_code == 401
+
+
+async def test_login_accepts_internal_domains(client: httpx.AsyncClient, db: AsyncSession) -> None:
+    # The seed script creates admins from ADMIN_EMAIL, which may use a reserved domain like .test.
+    user = await make_user(db, email="owner@agency.test")
+    await db.commit()
+    res = await client.post("/auth/login", json={"email": "  Owner@Agency.TEST ", "password": PASSWORD})
+    assert res.status_code == 200, res.text
+    assert user.email == "owner@agency.test"

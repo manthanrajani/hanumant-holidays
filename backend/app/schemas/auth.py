@@ -3,15 +3,22 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import EmailStr, Field, field_validator
+from pydantic import Field, field_validator
 
 from app.models.enums import UserRole
 from app.schemas.common import Schema
 
 
 class LoginIn(Schema):
-    email: EmailStr
+    # Not EmailStr: sign-in only looks the address up. Format rules (e.g. reserved domains such as
+    # .test or .local used on internal accounts) belong to account creation, not login.
+    email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=1, max_length=200)
+
+    @field_validator("email")
+    @classmethod
+    def _normalise(cls, v: str) -> str:
+        return v.strip().lower()
 
 
 class TokenOut(Schema):

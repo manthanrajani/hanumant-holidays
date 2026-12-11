@@ -47,6 +47,24 @@ All data access is in **`src/lib/api.ts`**. Each function matches an endpoint in
 - Testimonials and accreditations: `src/lib/data/content.ts`, `src/lib/site.ts` (sample content; replace with real reviews and memberships you actually hold)
 - Policy text on the legal pages
 
-## Not built yet (needs the backend)
+## Admin panel (`/admin`)
 
-Admin panel, online payment (Razorpay), customer login, blog.
+Sign in at `http://localhost:3000/admin` with the admin account created by the backend's `make seed` (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`). Set `API_URL` (server-only) to the FastAPI origin, e.g. `http://localhost:8000`.
+
+| Section | What you can do |
+| --- | --- |
+| Dashboard | Enquiries, conversion, revenue, follow-ups due, top packages, departures filling up |
+| Enquiries | Filter, search, assign, set follow-ups, log notes, mark won/lost, export CSV, call or WhatsApp in one click |
+| Bookings | Payments, travellers (IDs masked), confirm/complete/cancel, Razorpay refunds, internal notes |
+| Packages | Full editor (photos, itinerary, hotels, FAQs, SEO), publish, duplicate, departure dates with seats and prices, passenger lists |
+| Destinations, themes, policies, testimonials, FAQs, blog, banners, coupons | List + edit drawer |
+| Site settings, team, activity log | Admins only |
+
+How sign-in works: the browser never sees a token. `src/app/api/admin/*` route handlers keep FastAPI's access and refresh tokens in httpOnly cookies on this site's domain and forward each call (`src/lib/admin/bff.ts`). Mutations need a same-origin request with an `x-hh-admin` header (CSRF), and `src/proxy.ts` sends signed-out visitors to the login page. This works even when the site and the API are on different domains (e.g. Vercel + Render).
+
+Code: pages in `src/app/admin/`, components in `src/components/admin/`, API client and types in `src/lib/admin/`.
+
+## Not built yet
+
+- The public pages still read mock data from `src/lib/data/` (see "Connecting the FastAPI backend"), so admin edits don't show on the site until `src/lib/api.ts` fetches from the API.
+- Online payment checkout on the site, customer login, public blog pages.

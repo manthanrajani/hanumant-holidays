@@ -27,6 +27,8 @@ from app.utils.text import utcnow
 
 log = structlog.get_logger(__name__)
 
+REFRESH_REUSE_GRACE = timedelta(seconds=30)
+
 
 class AccountLocked(AppError):
     status_code = 423
@@ -95,6 +97,9 @@ async def refresh(db: AsyncSession, raw_token: str, *, user_agent: str | None) -
     if row is None:
         raise Unauthorized("Session expired. Please sign in again.", code="INVALID_REFRESH_TOKEN")
     if row.revoked_at is not None:
+        if row.replaced_by_id is not None and now - row.revoked_at < REFRESH_REUSE_GRACE:
+            # Parallel requests from the same browser raced to refresh; the winner already has new tokens.
+            raise Unauthorized("Session was just refreshed. Retry the request.", code="REFRESH_RACE")
         # A rotated token was used again: likely stolen. Kill the whole session family.
         await db.execute(
             update(RefreshToken)
