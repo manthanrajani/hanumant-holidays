@@ -9,14 +9,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { buttonClass } from "@/components/ui/button";
 import { IMG } from "@/lib/data/images";
-import { site } from "@/lib/site";
 import { unsplash } from "@/lib/utils";
+import { useSite } from "@/components/layout/SiteContext";
 
 const slides = [
   { id: IMG.kashmir, place: "Dal Lake, Kashmir" },
   { id: IMG.kedarnath, place: "Kedarnath, Uttarakhand" },
-  { id: IMG.udaipur, place: "Udaipur, Rajasthan" },
-  { id: IMG.switzerland, place: "Lauterbrunnen, Switzerland" },
+  { id: IMG.ladakh, place: "Leh – Ladakh" },
+  { id: IMG.bali, place: "Bali, Indonesia" },
   { id: IMG.kerala, place: "Alleppey, Kerala" },
 ];
 
@@ -35,6 +35,7 @@ function Words({ text, delay = 0, className }: { text: string; delay?: number; c
 }
 
 export function Hero({ children }: { children: ReactNode }) {
+  const site = useSite();
   const [i, setI] = useState(0);
   const [ready, setReady] = useState(false);
 
@@ -106,7 +107,7 @@ export function Hero({ children }: { children: ReactNode }) {
           <div className="hero-in mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.5s" }}>
             <Magnetic>
               <Link href="/tours?region=india" className={buttonClass("primary", "lg")}>
-                Explore India
+                Explore Domestic
               </Link>
             </Magnetic>
             <Magnetic>

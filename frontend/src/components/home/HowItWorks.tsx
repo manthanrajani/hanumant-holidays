@@ -10,7 +10,7 @@ import { unsplash } from "@/lib/utils";
 
 const steps = [
   { Icon: MessagesSquare, title: "Tell us your dream", body: "Share dates, budget and who's travelling, by form, call or WhatsApp.", img: IMG.tajArch },
-  { Icon: ClipboardList, title: "Get a tailored plan", body: "Within hours you receive 2–3 handpicked itineraries with transparent prices.", img: IMG.udaipur },
+  { Icon: ClipboardList, title: "Get a tailored plan", body: "Within hours you receive 2–3 handpicked itineraries with transparent prices.", img: IMG.keralaHouseboat },
   { Icon: Plane, title: "Travel worry-free", body: "Confirm with 25% advance. We handle hotels, transfers, food and 24×7 support.", img: IMG.ladakh },
   { Icon: Sparkles, title: "Come home with memories", body: "Share your photos, and enjoy loyalty savings on your next Hanumant journey.", img: IMG.lakeSunset },
 ];

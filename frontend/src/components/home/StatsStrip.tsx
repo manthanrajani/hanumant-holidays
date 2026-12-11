@@ -1,8 +1,9 @@
 import { CountUp } from "@/components/motion/CountUp";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { site } from "@/lib/site";
+import { getSiteSettings } from "@/lib/api";
 
-export function StatsStrip() {
+export async function StatsStrip() {
+  const site = await getSiteSettings();
   return (
     <section aria-label="Hanumant Holidays in numbers" className="container-x pt-14 md:pt-20">
       <Stagger className="grid grid-cols-2 gap-y-10 md:grid-cols-5">

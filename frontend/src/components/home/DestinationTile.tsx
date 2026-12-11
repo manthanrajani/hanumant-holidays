@@ -19,7 +19,7 @@ export function DestinationTile({
   area: string;
   image: string;
   count: number;
-  fromPrice?: number;
+  fromPrice?: number | null;
   className?: string;
   sizes?: string;
   big?: boolean;

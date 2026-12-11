@@ -6,8 +6,8 @@ import Link from "next/link";
 import { buttonClass } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { mainNav } from "@/lib/nav";
-import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/utils";
+import { useSite } from "@/components/layout/SiteContext";
 
 const extra = [
   { label: "All tours", href: "/tours" },
@@ -17,6 +17,7 @@ const extra = [
 ];
 
 export function MobileNav({ open, onClose, onEnquire }: { open: boolean; onClose: () => void; onEnquire: () => void }) {
+  const site = useSite();
   return (
     <Dialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
@@ -50,7 +51,7 @@ export function MobileNav({ open, onClose, onEnquire }: { open: boolean; onClose
             <a href={site.phoneHref} className={buttonClass("white", "md", "px-2")}>
               <Phone className="size-4" /> Call
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md", "px-2")}>
+            <a href={whatsappLink(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md", "px-2")}>
               <WhatsAppIcon className="size-4" /> Chat
             </a>
             <button

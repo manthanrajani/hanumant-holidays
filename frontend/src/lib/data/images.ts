@@ -24,6 +24,9 @@ export const IMG = {
   andamanBeach: "1589979481223-deb893043163",
   sikkim: "1544735716-392fe2489ffa",
   lakeSunset: "1553856622-d1b352e9a211",
+  // Placeholders until real Nepal / Tirupati photos are uploaded in the admin
+  nepal: "1506905925346-21bda4d32df4",
+  temple: "1571536802807-30451e3955d8",
   // International
   dubai: "1512453979798-5ea266f8880c",
   burjAlArab: "1518684079-3c830dcef090",

@@ -28,8 +28,17 @@ cd backend
 cp .env.example .env
 make secrets                     # paste the output into .env; also set ADMIN_PASSWORD
 createdb hanumant
-make install migrate seed        # schema, then the same 22 packages the site shows, plus the admin user
+make install migrate seed        # schema, then the same 16 tours the site shows, plus the admin user
 make dev                         # http://localhost:8000/docs
+```
+
+Without uv, install the pinned requirements with pip (generated from `uv.lock` by `make requirements`):
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt   # requirements.txt alone for production
+alembic upgrade head && python -m scripts.seed
+uvicorn app.main:app --reload --port 8000
 ```
 
 To run everything in Docker:
@@ -40,7 +49,7 @@ make up
 
 This starts the API, Postgres, Redis and Mailpit, then seeds the database. Emails sent locally appear at http://localhost:8025.
 
-To point the site at the API, set `NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1` in `frontend/.env.local`.
+To point the site at the API, set `API_URL=http://localhost:8000` and `NEXT_PUBLIC_API_URL=http://localhost:8000` in `frontend/.env.local`. For instant refreshes after admin edits, set the same random string as `REVALIDATE_SECRET` there and `NEXT_REVALIDATE_SECRET` here.
 
 ## Commands
 
@@ -53,6 +62,7 @@ To point the site at the API, set `NEXT_PUBLIC_API_URL=http://localhost:8000/api
 | `make check` | Run lint, type check and tests together |
 | `make migration m="add x"` | Autogenerate an Alembic migration |
 | `make reset` | Wipe and re-seed the database (refused when `ENV=production`) |
+| `make requirements` | Regenerate `requirements.txt` and `requirements-dev.txt` from `uv.lock` |
 | `make openapi` | Write `openapi.json` |
 | `make load` | Start a Locust load test at http://localhost:8089 |
 
@@ -140,9 +150,9 @@ The admin panel UI is `/admin` in the Next.js app (see `frontend/README.md`).
 6. Point the Razorpay webhook (`payment.captured`, `order.paid`, `payment.failed`) at `/api/v1/webhooks/razorpay`.
 7. With more than one instance, set `REDIS_URL` and `RUN_SCHEDULER=true` on exactly one instance.
 
-## Differences from BACKEND_PROMPT.md
+## Differences from the original spec
 
 - **Region:** an enum (`north`, `south`, …), not a separate table. The site has a fixed list.
 - **Background jobs:** run in-process (an asyncio runner with retries, plus a scheduler), not ARQ. If volume grows, the same job functions can move to a worker.
 - **PDFs:** fpdf2 instead of WeasyPrint, because WeasyPrint needs system libraries that make the image larger.
-- **Seed data:** the 22 seed packages and 6 testimonials come from the frontend's mock data. The testimonials, contact details and `SITE_SETTINGS` in `scripts/seed.py` are placeholders. Replace them with real ones before launch.
+- **Seed data:** the 16 seed tours, 14 destinations and 6 testimonials come from the frontend's sample data (`seed/catalog.json`, written by `npm run export:catalog` in `frontend/`). The testimonials, contact details and `SITE_SETTINGS` in `scripts/seed.py` are placeholders. Replace them with real ones before launch.

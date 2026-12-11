@@ -3,8 +3,8 @@ import { ThemeLanding } from "@/components/tours/ThemeLanding";
 import { IMG } from "@/lib/data/images";
 
 export const metadata: Metadata = {
-  title: "Yatra & Pilgrimage Tours – Char Dham, Kedarnath, Kashi, Ayodhya",
-  description: "Char Dham, Do Dham, Kashi–Ayodhya and more with comfortable stays, satvik and Jain food, darshan help and helicopter options.",
+  title: "Yatra & Pilgrimage Tours – Char Dham, Kedarnath, Tirupati, Pashupatinath",
+  description: "Char Dham, Do Dham, Tirupati Balaji and Pashupatinath in Nepal, with comfortable stays, satvik and Jain food, darshan help and helicopter options.",
   alternates: { canonical: "/yatra" },
 };
 

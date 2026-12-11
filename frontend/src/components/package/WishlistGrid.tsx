@@ -8,8 +8,10 @@ import type { PackageCard as Card } from "@/lib/types";
 import { whatsappLink } from "@/lib/utils";
 import { PackageCard } from "./PackageCard";
 import { useWishlist } from "./WishlistContext";
+import { useSite } from "@/components/layout/SiteContext";
 
 export function WishlistGrid({ cards }: { cards: Card[] }) {
+  const site = useSite();
   const { items } = useWishlist();
   const saved = cards.filter((c) => items.includes(c.slug));
 
@@ -35,7 +37,7 @@ export function WishlistGrid({ cards }: { cards: Card[] }) {
           <b className="font-display text-2xl text-navy-900">{saved.length}</b> saved {saved.length === 1 ? "holiday" : "holidays"}
         </p>
         <a
-          href={whatsappLink(`Hi Hanumant Holidays, I'm interested in these packages:\n${saved.map((s) => `• ${s.title}`).join("\n")}`)}
+          href={whatsappLink(`Hi Hanumant Holidays, I'm interested in these packages:\n${saved.map((s) => `• ${s.title}`).join("\n")}`, site.whatsapp)}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClass("whatsapp", "md")}

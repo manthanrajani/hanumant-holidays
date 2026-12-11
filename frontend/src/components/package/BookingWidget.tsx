@@ -5,9 +5,9 @@ import { useMemo, useState } from "react";
 import { useEnquiry } from "@/components/forms/EnquiryContext";
 import { buttonClass } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { site } from "@/lib/site";
 import type { Departure } from "@/lib/types";
 import { cn, discountPercent, emiFrom, formatDate, formatINR, whatsappLink } from "@/lib/utils";
+import { useSite } from "@/components/layout/SiteContext";
 
 type Sharing = "twin" | "triple" | "single";
 const GST = 0.05;
@@ -45,9 +45,10 @@ export function BookingWidget({
   slug: string;
   title: string;
   basePrice: number;
-  originalPrice?: number;
+  originalPrice?: number | null;
   departures: Departure[];
 }) {
+  const site = useSite();
   const available = departures.filter((d) => d.status !== "sold_out");
   const [depId, setDepId] = useState(available[0]?.id ?? "");
   const [sharing, setSharing] = useState<Sharing>("twin");
@@ -160,7 +161,7 @@ export function BookingWidget({
             Book now: reserve seats
           </button>
           <div className="grid grid-cols-2 gap-2">
-            <a href={whatsappLink(`Hi Hanumant Holidays, I'd like to book: ${summary}`)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md")}>
+            <a href={whatsappLink(`Hi Hanumant Holidays, I'd like to book: ${summary}`, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md")}>
               <WhatsAppIcon className="size-4" /> WhatsApp
             </a>
             <a href={site.phoneHref} className={buttonClass("outline", "md")}>
@@ -176,7 +177,7 @@ export function BookingWidget({
   );
 }
 
-export function MobileBookBar({ basePrice, originalPrice }: { basePrice: number; originalPrice?: number }) {
+export function MobileBookBar({ basePrice, originalPrice }: { basePrice: number; originalPrice?: number | null }) {
   return (
     <div data-bookbar className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-sand-200 bg-white/95 px-5 py-3 backdrop-blur-xl lg:hidden">
       <div>

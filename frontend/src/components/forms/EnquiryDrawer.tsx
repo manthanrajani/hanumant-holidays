@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { EnquiryForm } from "./EnquiryForm";
 import type { EnquiryPrefill } from "./EnquiryContext";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/layout/SiteContext";
 
 export default function EnquiryDrawer({
   open,
@@ -15,6 +15,7 @@ export default function EnquiryDrawer({
   onOpenChange: (o: boolean) => void;
   prefill?: EnquiryPrefill;
 }) {
+  const site = useSite();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>

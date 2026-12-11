@@ -7,8 +7,10 @@ import { useEnquiry } from "@/components/forms/EnquiryContext";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { useScrolled } from "@/lib/hooks";
 import { whatsappLink } from "@/lib/utils";
+import { useSite } from "@/components/layout/SiteContext";
 
 export function FloatingActions() {
+  const site = useSite();
   const show = useScrolled(500);
   const { open } = useEnquiry();
 
@@ -41,7 +43,7 @@ export function FloatingActions() {
           )}
         </AnimatePresence>
         <a
-          href={whatsappLink()}
+          href={whatsappLink(undefined, site.whatsapp)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

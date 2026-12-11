@@ -1,232 +1,214 @@
 "use cache";
 
 /**
- * Data access layer.
+ * Data access layer for the public site.
  *
- * Every function here mirrors an endpoint of the FastAPI backend
- * (see BACKEND_PROMPT.md §6). Right now they read local mock data.
- * To go live, replace each body with a fetch to `${API_URL}/api/v1/...`
- * and keep `cacheTag()` so admin edits can revalidate pages on demand.
+ * Reads the FastAPI backend (`API_URL`, e.g. http://localhost:8000). Without it, falls back to the
+ * bundled sample data in `sample-api.ts`, so the site still builds and runs with no backend.
+ *
+ * Every function is cached and tagged. After an admin edit the backend POSTs the matching tags to
+ * /api/revalidate (needs REVALIDATE_SECRET here = NEXT_REVALIDATE_SECRET in the backend), so pages
+ * update within seconds; otherwise they refresh when their cache life runs out.
  */
 
 import { cacheLife, cacheTag } from "next/cache";
-import { destinations } from "./data/destinations";
-import { packages } from "./data/packages";
-import { homeFaqs, testimonials, themes } from "./data/content";
-import type { Destination, Package, PackageCard, PackageFilters, Paginated } from "./types";
+import * as sample from "./sample-api";
+import { defaultSite, type SiteSettings } from "./site";
+import type { Destination, Package, PackageCard, PackageFilters, Paginated, Testimonial, Theme } from "./types";
 
 const PAGE_SIZE = 12;
 
-function toCard(p: Package): PackageCard {
-  const next = p.departures.find((d) => d.status !== "sold_out");
-  return {
-    slug: p.slug,
-    title: p.title,
-    region: p.region,
-    tour_type: p.tour_type,
-    themes: p.themes,
-    duration_days: p.duration_days,
-    duration_nights: p.duration_nights,
-    route: p.route,
-    includes: p.includes,
-    base_price: p.base_price,
-    original_price: p.original_price,
-    price_unit: p.price_unit,
-    rating: p.rating,
-    rating_count: p.rating_count,
-    is_bestseller: p.is_bestseller,
-    meal_plan: p.meal_plan,
-    image: p.images[0],
-    next_departure: next?.start_date,
-    seats_left: next?.seats_left,
-  };
+const API = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/v1\/?$/, "") || "").replace(/\/$/, "");
+
+type Params = Record<string, string | number | boolean | null | undefined>;
+
+/** GET /api/v1/<path>. Returns null on 404; throws on anything else so a failed refresh keeps the last good page. */
+async function get<T>(path: string, params: Params = {}): Promise<T | null> {
+  const url = new URL(`${API}/api/v1/${path}`);
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
+  const res = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(10_000) });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`API ${res.status} for ${url.pathname}${url.search}`);
+  return (await res.json()) as T;
 }
 
-const popularity = (p: Package) => p.rating_count * p.rating + (p.is_bestseller ? 400 : 0);
+async function getList<T>(path: string, params: Params = {}): Promise<T> {
+  const data = await get<T>(path, params);
+  if (data === null) throw new Error(`API 404 for ${path}`);
+  return data;
+}
+
+type GroupDeparture = Awaited<ReturnType<typeof sample.getGroupDepartures>>[number];
+type DestinationWithStats = Destination & { package_count: number; from_price?: number | null };
+type SearchItem = { type: "destination" | "package"; title: string; subtitle: string; slug: string; image: string };
 
 /** GET /packages */
 export async function getPackages(filters: PackageFilters = {}): Promise<Paginated<PackageCard>> {
   cacheTag("packages");
   cacheLife("hours");
-
-  let list = packages.slice();
-  const q = filters.q?.trim().toLowerCase();
-  if (q) {
-    list = list.filter((p) =>
-      [p.title, p.summary, ...p.route, ...p.destinations].join(" ").toLowerCase().includes(q),
-    );
-  }
-  if (filters.destination) list = list.filter((p) => p.destinations.includes(filters.destination!));
-  if (filters.region) list = list.filter((p) => p.region === filters.region);
-  if (filters.theme) list = list.filter((p) => p.themes.includes(filters.theme!));
-  if (filters.tour_type) list = list.filter((p) => p.tour_type === filters.tour_type);
-  if (filters.duration) {
-    const [min, max] = filters.duration === "13+" ? [13, 99] : filters.duration.split("-").map(Number);
-    list = list.filter((p) => p.duration_days >= min && p.duration_days <= max);
-  }
-  if (filters.min_price) list = list.filter((p) => p.base_price >= filters.min_price!);
-  if (filters.max_price) list = list.filter((p) => p.base_price <= filters.max_price!);
-  if (filters.month) {
-    list = list.filter((p) =>
-      p.departures.some((d) => d.start_date.startsWith(filters.month!) && d.status !== "sold_out"),
-    );
-  }
-
-  switch (filters.sort) {
-    case "price_asc":
-      list.sort((a, b) => a.base_price - b.base_price);
-      break;
-    case "price_desc":
-      list.sort((a, b) => b.base_price - a.base_price);
-      break;
-    case "duration":
-      list.sort((a, b) => a.duration_days - b.duration_days);
-      break;
-    case "rating":
-      list.sort((a, b) => b.rating - a.rating || b.rating_count - a.rating_count);
-      break;
-    default:
-      list.sort((a, b) => popularity(b) - popularity(a));
-  }
-
-  const page = Math.max(1, filters.page ?? 1);
-  const total = list.length;
-  return {
-    items: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(toCard),
-    total,
-    page,
-    page_size: PAGE_SIZE,
-    pages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
-  };
+  if (!API) return sample.getPackages(filters);
+  return getList<Paginated<PackageCard>>("packages", { ...filters, page_size: PAGE_SIZE });
 }
 
 /** GET /packages/featured */
-export async function getFeaturedPackages() {
+export async function getFeaturedPackages(): Promise<{
+  trending: PackageCard[];
+  featured_of_month: PackageCard | null;
+  international: PackageCard[];
+  yatra: PackageCard[];
+}> {
   cacheTag("packages");
   cacheLife("hours");
-  const sorted = packages.slice().sort((a, b) => popularity(b) - popularity(a));
-  return {
-    trending: sorted.slice(0, 8).map(toCard),
-    featured_of_month: toCard(packages.find((p) => p.is_featured_of_month) ?? sorted[0]),
-    international: sorted.filter((p) => p.region === "international").slice(0, 6).map(toCard),
-    yatra: sorted.filter((p) => p.themes.includes("pilgrimage")).slice(0, 3).map(toCard),
-  };
+  if (!API) return sample.getFeaturedPackages();
+  const f = await getList<{ trending: PackageCard[]; featured_of_month: PackageCard | null; international: PackageCard[]; yatra: PackageCard[] }>(
+    "packages/featured",
+  );
+  // If no package is marked "tour of the month", feature the most popular one.
+  return { ...f, featured_of_month: f.featured_of_month ?? f.trending[0] ?? null };
 }
 
 /** GET /packages/{slug} */
 export async function getPackage(slug: string): Promise<Package | null> {
   cacheTag("packages", `package:${slug}`);
   cacheLife("hours");
-  return packages.find((p) => p.slug === slug) ?? null;
+  if (!API) return sample.getPackage(slug);
+  return get<Package>(`packages/${encodeURIComponent(slug)}`);
 }
 
 /** GET /packages/{slug}/similar */
 export async function getSimilarPackages(slug: string): Promise<PackageCard[]> {
   cacheTag("packages");
   cacheLife("hours");
-  const p = packages.find((x) => x.slug === slug);
-  if (!p) return [];
-  return packages
-    .filter((x) => x.slug !== slug)
-    .map((x) => ({
-      x,
-      score:
-        x.destinations.filter((d) => p.destinations.includes(d)).length * 5 +
-        x.themes.filter((t) => p.themes.includes(t)).length * 2 +
-        (x.region === p.region ? 2 : 0) -
-        Math.abs(x.base_price - p.base_price) / 20000,
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6)
-    .map(({ x }) => toCard(x));
+  if (!API) return sample.getSimilarPackages(slug);
+  return (await get<PackageCard[]>(`packages/${encodeURIComponent(slug)}/similar`)) ?? [];
 }
 
-export async function getAllPackageSlugs() {
+/** Slugs of every published package (static params, sitemap). */
+export async function getAllPackageSlugs(): Promise<string[]> {
   cacheTag("packages");
-  return packages.map((p) => p.slug);
+  cacheLife("hours");
+  if (!API) return sample.getAllPackageSlugs();
+  const data = await getList<{ packages: { slug: string }[] }>("sitemap-data");
+  return data.packages.map((p) => p.slug);
 }
 
 /** GET /destinations */
-export async function getDestinations(region?: Destination["region"]) {
-  cacheTag("destinations");
+export async function getDestinations(region?: Destination["region"]): Promise<DestinationWithStats[]> {
+  cacheTag("destinations", "packages");
   cacheLife("days");
-  const list = region ? destinations.filter((d) => d.region === region) : destinations;
-  return list.map((d) => {
-    const pk = packages.filter((p) => p.destinations.includes(d.slug));
-    return {
-      ...d,
-      package_count: pk.length,
-      from_price: pk.length ? Math.min(...pk.map((p) => p.base_price)) : undefined,
-    };
-  });
+  if (!API) return sample.getDestinations(region);
+  return getList<DestinationWithStats[]>("destinations", { region });
 }
 
 /** GET /destinations/{slug} */
-export async function getDestination(slug: string) {
-  cacheTag("destinations", `destination:${slug}`);
+export async function getDestination(slug: string): Promise<(Destination & { packages: PackageCard[] }) | null> {
+  cacheTag("destinations", `destination:${slug}`, "packages");
   cacheLife("days");
-  const d = destinations.find((x) => x.slug === slug);
-  if (!d) return null;
-  const pk = packages.filter((p) => p.destinations.includes(slug)).map(toCard);
-  return { ...d, packages: pk };
+  if (!API) return sample.getDestination(slug);
+  return get<Destination & { packages: PackageCard[] }>(`destinations/${encodeURIComponent(slug)}`);
 }
 
 /** GET /group-departures */
-export async function getGroupDepartures() {
-  cacheTag("packages");
+export async function getGroupDepartures(): Promise<GroupDeparture[]> {
+  cacheTag("packages", "group-departures");
   cacheLife("hours");
-  return packages
-    .filter((p) => p.tour_type === "group")
-    .flatMap((p) =>
-      p.departures.map((d) => ({
-        ...d,
-        package_slug: p.slug,
-        package_title: p.title,
-        image: p.images[0],
-        region: p.region,
-        duration_days: p.duration_days,
-        duration_nights: p.duration_nights,
-        themes: p.themes,
-      })),
-    )
-    .sort((a, b) => a.start_date.localeCompare(b.start_date));
+  if (!API) return sample.getGroupDepartures();
+  return getList<GroupDeparture[]>("group-departures");
 }
 
-/** GET /search/suggest — used client-side through a route handler */
-export async function getSearchIndex() {
+/** Everything the home search box can suggest, filtered instantly in the browser. */
+export async function getSearchIndex(): Promise<SearchItem[]> {
   cacheTag("packages", "destinations");
-  cacheLife("days");
+  cacheLife("hours");
+  if (!API) return sample.getSearchIndex();
+  const [destinations, first] = await Promise.all([
+    getList<DestinationWithStats[]>("destinations"),
+    getList<Paginated<PackageCard>>("packages", { page_size: 50 }),
+  ]);
+  const rest = await Promise.all(
+    Array.from({ length: Math.min(first.pages, 10) - 1 }, (_, i) => getList<Paginated<PackageCard>>("packages", { page_size: 50, page: i + 2 })),
+  );
+  const packages = [first, ...rest].flatMap((p) => p.items);
   return [
-    ...destinations.map((d) => ({
-      type: "destination" as const,
-      title: d.name,
-      subtitle: d.area,
-      slug: d.slug,
-      image: d.image,
-    })),
+    ...destinations.map((d) => ({ type: "destination" as const, title: d.name, subtitle: d.area, slug: d.slug, image: d.image })),
     ...packages.map((p) => ({
       type: "package" as const,
       title: p.title,
       subtitle: `${p.duration_days}D / ${p.duration_nights}N · ${p.route.slice(0, 3).join(", ")}`,
       slug: p.slug,
-      image: p.images[0],
+      image: p.image,
     })),
   ];
 }
 
-export async function getThemes() {
+/** GET /themes */
+export async function getThemes(): Promise<Theme[]> {
+  cacheTag("themes");
   cacheLife("days");
-  return themes;
+  if (!API) return sample.getThemes();
+  return getList<Theme[]>("themes");
 }
 
-export async function getTestimonials() {
+/** GET /testimonials */
+export async function getTestimonials(): Promise<Testimonial[]> {
   cacheTag("testimonials");
   cacheLife("days");
-  return testimonials;
+  if (!API) return sample.getTestimonials();
+  return (await getList<Paginated<Testimonial>>("testimonials", { page_size: 20 })).items;
 }
 
-export async function getHomeFaqs() {
+/** GET /faqs?scope=home */
+export async function getHomeFaqs(): Promise<{ question: string; answer: string }[]> {
   cacheTag("faqs");
   cacheLife("days");
-  return homeFaqs;
+  if (!API) return sample.getHomeFaqs();
+  return getList<{ question: string; answer: string }[]>("faqs", { scope: "home" });
+}
+
+type ApiSettings = {
+  name: string;
+  tagline: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  address: string;
+  hours: string;
+  socials: Record<string, string>;
+  stats: { value: number; suffix: string; label: string }[];
+  google_rating: number;
+  google_reviews: number;
+  branches: { city: string; address: string; phone: string }[];
+  accreditations: string[];
+};
+
+/** GET /settings/public: contact details, socials and trust numbers edited under Admin → Site settings. */
+export async function getSiteSettings(): Promise<SiteSettings> {
+  cacheTag("settings");
+  cacheLife("days");
+  if (!API) return defaultSite;
+  const s = await get<ApiSettings>("settings/public");
+  if (!s) return defaultSite;
+  // Anything left blank in the admin keeps the built-in default.
+  const pick = <T,>(value: T | null | undefined, fallback: T): T =>
+    value === null || value === undefined || value === "" || (Array.isArray(value) && value.length === 0) || (typeof value === "number" && value <= 0)
+      ? fallback
+      : value;
+  const phone = pick(s.phone, defaultSite.phone);
+  return {
+    ...defaultSite,
+    name: pick(s.name, defaultSite.name),
+    tagline: pick(s.tagline, defaultSite.tagline),
+    phone,
+    phoneHref: `tel:${phone.replace(/[^\d+]/g, "")}`,
+    whatsapp: pick(s.whatsapp?.replace(/\D/g, ""), defaultSite.whatsapp),
+    email: pick(s.email, defaultSite.email),
+    address: pick(s.address, defaultSite.address),
+    hours: pick(s.hours, defaultSite.hours),
+    socials: Object.keys(s.socials ?? {}).length ? s.socials : defaultSite.socials,
+    stats: pick(s.stats, defaultSite.stats),
+    googleRating: pick(s.google_rating, defaultSite.googleRating),
+    googleReviews: pick(s.google_reviews, defaultSite.googleReviews),
+    branches: pick(s.branches, defaultSite.branches),
+    accreditations: pick(s.accreditations, defaultSite.accreditations),
+  };
 }

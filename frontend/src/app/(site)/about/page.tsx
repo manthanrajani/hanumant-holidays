@@ -8,8 +8,8 @@ import { iconMap } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { whyUs } from "@/lib/data/content";
 import { IMG } from "@/lib/data/images";
-import { site } from "@/lib/site";
 import { unsplash } from "@/lib/utils";
+import { getSiteSettings } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "About Us – Our Story",
@@ -21,11 +21,12 @@ const timeline = [
   { year: "2014", text: "Started in Surat with weekend yatras to Saputara and Somnath for 40 travellers." },
   { year: "2017", text: "Launched our first Kashmir and Char Dham group tours with our own Maharaj kitchen." },
   { year: "2020", text: "Went digital: WhatsApp-first planning and contactless documents during the pandemic." },
-  { year: "2023", text: "Expanded to international holidays: Dubai, Thailand, Bali and Europe group departures." },
+  { year: "2023", text: "Expanded to international holidays: Dubai, Thailand, Bali, Singapore and Vietnam group departures." },
   { year: "2026", text: "25,000+ happy travellers, branches in Ahmedabad and Mumbai, and still counting." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const site = await getSiteSettings();
   return (
     <>
       <PageHero
@@ -43,7 +44,7 @@ export default function AboutPage() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <Image src={unsplash(IMG.tajArch, 1000)} alt="Taj Mahal framed by an arch" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+              <Image src={unsplash(IMG.kedarnath, 1000)} alt="Kedarnath temple in the Himalaya" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-8 -right-4 w-48 rounded-3xl bg-white p-4 shadow-lift md:-right-8 md:w-56">
               <Image src="/brand/logo-640.webp" alt="Hanumant Holidays logo" width={224} height={224} className="h-auto w-full" />

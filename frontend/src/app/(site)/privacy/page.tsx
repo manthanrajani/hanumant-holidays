@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { site } from "@/lib/site";
+import { getSiteSettings } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const site = await getSiteSettings();
   return (
     <LegalPage title="Privacy policy">
       <p>Hanumant Holidays respects your privacy. This policy explains what we collect, why, and the choices you have, in line with the Digital Personal Data Protection Act, 2023.</p>

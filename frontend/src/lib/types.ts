@@ -1,6 +1,6 @@
 /**
- * Types mirror the FastAPI response schemas (snake_case) described in
- * BACKEND_PROMPT.md, so the mock data layer can be swapped for real fetches.
+ * Types mirror the FastAPI public API's response schemas (snake_case), so the
+ * live API (src/lib/api.ts) and the sample data (src/lib/sample-api.ts) are interchangeable.
  */
 
 export type Region = "india" | "international";
@@ -31,6 +31,8 @@ export interface Destination {
   name: string;
   region: Region;
   area: string; // state or country
+  /** Defaults to India for domestic and to `area` for international destinations. */
+  country?: string;
   tagline: string;
   description: string;
   image: string;
@@ -46,7 +48,7 @@ export interface ItineraryDay {
   title: string;
   description: string;
   meals: ("B" | "L" | "D")[];
-  overnight?: string;
+  overnight?: string | null;
 }
 
 export interface Departure {
@@ -91,7 +93,7 @@ export interface Package {
   includes: { flights: boolean; hotel: boolean; meals: boolean; transfers: boolean; sightseeing: boolean };
   meal_plan: MealPlan;
   base_price: number;
-  original_price?: number;
+  original_price?: number | null;
   price_unit: PriceUnit;
   rating: number;
   rating_count: number;
@@ -124,7 +126,7 @@ export type PackageCard = Pick<
   | "rating_count"
   | "is_bestseller"
   | "meal_plan"
-> & { image: string; next_departure?: string; seats_left?: number };
+> & { image: string; next_departure?: string | null; seats_left?: number | null };
 
 export interface Testimonial {
   name: string;

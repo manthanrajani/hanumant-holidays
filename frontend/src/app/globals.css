@@ -35,6 +35,7 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-script: var(--font-allura), cursive;
+  --font-brand: var(--font-kaushan), cursive;
 
   --radius-card: 1.25rem;
 

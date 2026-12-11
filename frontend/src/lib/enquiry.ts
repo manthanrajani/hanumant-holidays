@@ -29,11 +29,11 @@ export interface EnquiryResult {
 }
 
 /**
- * POST /api/v1/enquiries
- * Falls back to a local mock (generates a reference id) until the backend is connected.
+ * POST /api/v1/enquiries, straight from the browser so the backend's per-visitor rate limit sees the real IP.
+ * NEXT_PUBLIC_API_URL may be the API origin or end in /api/v1. Unset, a local mock returns a made-up reference.
  */
 export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquiryResult> {
-  const api = process.env.NEXT_PUBLIC_API_URL;
+  const api = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "").replace(/\/api\/v1$/, "");
   const { website: _honeypot, ...body } = payload;
   void _honeypot;
   if (api) {
@@ -43,8 +43,9 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquiryRes
       body: JSON.stringify({ ...body, source_page: window.location.pathname }),
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail ?? "Could not send your enquiry. Please try again or WhatsApp us.");
+      const err: { detail?: string; fields?: Record<string, string> } = await res.json().catch(() => ({}));
+      const fieldMsg = err.fields ? Object.values(err.fields)[0] : undefined;
+      throw new Error(fieldMsg ?? err.detail ?? "Could not send your enquiry. Please try again or WhatsApp us.");
     }
     return res.json();
   }

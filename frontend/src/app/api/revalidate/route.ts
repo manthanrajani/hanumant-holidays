@@ -19,6 +19,7 @@ export async function POST(req: Request) {
   const tags = Array.isArray(body?.tags) ? body.tags.filter((t): t is string => typeof t === "string" && t.length <= 256) : [];
   if (!tags.length) return Response.json({ detail: "No tags given", code: "VALIDATION_ERROR" }, { status: 400 });
 
-  for (const tag of tags) revalidateTag(tag, "max");
+  // Expire now (not stale-while-revalidate) so the next visitor already sees the admin's edit.
+  for (const tag of tags) revalidateTag(tag, { expire: 0 });
   return Response.json({ revalidated: tags });
 }

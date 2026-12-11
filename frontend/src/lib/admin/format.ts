@@ -33,7 +33,7 @@ export function timeAgo(v: string) {
   return fmtDate(v);
 }
 
-export const label = (v: string) => v.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase());
+export const label = (v: string) => (v === "india" ? "Domestic" : v.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase()));
 
 /** Today in India as `YYYY-MM-DD`. */
 export function todayIST() {

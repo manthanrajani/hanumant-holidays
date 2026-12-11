@@ -1,6 +1,6 @@
 # Hanumant Holidays: Frontend
 
-Next.js 16 (App Router, Cache Components) + Tailwind CSS v4 + Motion. Built from `../FRONTEND_PROMPT.md`.
+Next.js 16 (App Router, Cache Components) + Tailwind CSS v4 + Motion. The public website and the admin panel at `/admin`.
 
 ## Run it
 
@@ -21,7 +21,7 @@ npm run build && npm start
 
 | Route | What it is |
 |---|---|
-| `/` | Home: hero slideshow, smart search, stats, trending carousel, India bento grid, themes, tour of the month, "how it works" scroll animation, international, group departures calendar, why us, yatra spotlight, testimonials marquee, FAQ, CTA |
+| `/` | Home: hero slideshow, smart search, stats, trending carousel, domestic destinations grid, themes, tour of the month, "how it works" scroll animation, international, group departures calendar, why us, yatra spotlight, testimonials marquee, FAQ, CTA |
 | `/tours` | Listing with filters (region, destination, theme, duration, budget, month, tour type), sort, pagination; all in the URL |
 | `/tours/[slug]` | Package detail: gallery + lightbox, sticky section tabs, day-wise itinerary, inclusions, hotels, dates & prices, policies, reviews, FAQ, live price calculator, similar tours, JSON-LD |
 | `/destinations`, `/destinations/[slug]` | Destination index and landing pages |
@@ -35,15 +35,26 @@ Global: transparent header with mega-menu, mobile menu, quick-enquiry drawer (wi
 
 ## Connecting the FastAPI backend
 
-All data access is in **`src/lib/api.ts`**. Each function matches an endpoint in `BACKEND_PROMPT.md` and currently reads mock data from `src/lib/data/`. To go live, replace each function body with a `fetch` to `${process.env.API_URL}/api/v1/...` and keep the `cacheTag()` calls.
+The site reads everything from the FastAPI public API through **`src/lib/api.ts`**: packages, destinations, departures, themes, testimonials, FAQs and site settings (phone, WhatsApp, address, stats, socials). Each function is cached with `"use cache"` and a `cacheTag()` that matches the backend's revalidation tags.
 
-- Enquiries: `src/lib/enquiry.ts` already POSTs to `NEXT_PUBLIC_API_URL/api/v1/enquiries` when that variable is set.
-- Revalidation: set `REVALIDATE_SECRET` here and in the backend; the backend POSTs `{ secret, tags }` to `/api/revalidate`.
+| Variable | Used for |
+| --- | --- |
+| `API_URL` | Server-side origin of the API, e.g. `http://localhost:8000`. Leave unset to use the built-in sample data in `src/lib/sample-api.ts`. |
+| `NEXT_PUBLIC_API_URL` | Origin the browser posts enquiries to (`/api/v1/enquiries`). Sent straight from the browser so the backend's per-visitor rate limit sees the real IP. Unset, enquiries use a local mock. |
+| `REVALIDATE_SECRET` | Must equal the backend's `NEXT_REVALIDATE_SECRET`. After an admin edit the backend POSTs `{ secret, tags }` to `/api/revalidate`, and the affected pages refresh on the next visit. Without it, edits appear once the cache expires (about an hour). |
+
+Site settings saved in the admin override the defaults in `src/lib/site.ts`; blank settings keep the default.
+
+## Sample data and the seed catalogue
+
+`src/lib/data/` holds the starting catalogue: 14 destinations (Domestic: Kerala, Goa, Char Dham, Leh – Ladakh, Kashmir, Himachal, Nepal, Tirupati; International: Dubai, Bali, Thailand, Singapore, Vietnam, Bhutan), 16 tours, themes, testimonials and FAQs. The site uses it when `API_URL` is empty, and the backend seeds its database from the same data. After editing it, run `npm run export:catalog` to update `backend/seed/catalog.json`, then `make reset` in `backend/`.
+
+The Domestic region is stored as `india` in URLs and the API (`/tours?region=india`); only the labels say Domestic.
 
 ## Things to replace before launch
 
 - Contact details, branches, stats, GSTIN: `src/lib/site.ts`
-- Photos: currently Unsplash placeholders (`src/lib/data/images.ts`). The image loader (`src/lib/image-loader.ts`) also supports Cloudinary URLs.
+- Photos: currently Unsplash placeholders (`src/lib/data/images.ts`); Nepal and Tirupati reuse other photos until real ones are uploaded in the admin. The image loader (`src/lib/image-loader.ts`) also supports Cloudinary URLs.
 - Testimonials and accreditations: `src/lib/data/content.ts`, `src/lib/site.ts` (sample content; replace with real reviews and memberships you actually hold)
 - Policy text on the legal pages
 
@@ -66,5 +77,4 @@ Code: pages in `src/app/admin/`, components in `src/components/admin/`, API clie
 
 ## Not built yet
 
-- The public pages still read mock data from `src/lib/data/` (see "Connecting the FastAPI backend"), so admin edits don't show on the site until `src/lib/api.ts` fetches from the API.
 - Online payment checkout on the site, customer login, public blog pages.

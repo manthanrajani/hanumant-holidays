@@ -13,6 +13,7 @@ import { enquirySchema, submitEnquiry, type EnquiryInput, type EnquiryPayload } 
 import { useUpcomingMonths } from "@/lib/hooks";
 import { cn, whatsappLink } from "@/lib/utils";
 import type { EnquiryPrefill } from "./EnquiryContext";
+import { useSite } from "@/components/layout/SiteContext";
 
 export const inputClass =
   "peer h-12 w-full rounded-xl border border-sand-200 bg-white px-4 text-[0.95rem] text-ink-900 outline-none transition placeholder:text-ink-500/70 focus:border-saffron-500 focus:ring-4 focus:ring-saffron-500/15 aria-[invalid=true]:border-red-400";
@@ -44,6 +45,7 @@ export function EnquiryForm({
   extra?: Record<string, unknown>;
   submitLabel?: string;
 }) {
+  const site = useSite();
   const [result, setResult] = useState<string | null>(null);
   const months = useUpcomingMonths();
   const {
@@ -103,7 +105,7 @@ export function EnquiryForm({
             <Copy className="size-4 text-saffron-600" />
           </button>
           <a
-            href={whatsappLink(`Hi Hanumant Holidays, my enquiry reference is ${result}.`)}
+            href={whatsappLink(`Hi Hanumant Holidays, my enquiry reference is ${result}.`, site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClass("whatsapp", "md", "mt-6")}

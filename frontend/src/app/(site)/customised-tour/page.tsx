@@ -16,7 +16,7 @@ export default async function CustomTourPage() {
   return (
     <>
       <PageHero
-        image={IMG.udaipur}
+        image={IMG.himachal}
         crumbs={[{ label: "Home", href: "/" }, { label: "Plan my trip" }]}
         title="Design your"
         script="dream holiday"

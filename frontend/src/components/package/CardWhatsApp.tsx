@@ -1,10 +1,14 @@
+"use client";
+
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { whatsappLink } from "@/lib/utils";
+import { useSite } from "@/components/layout/SiteContext";
 
 export function CardWhatsApp({ title }: { title: string }) {
+  const site = useSite();
   return (
     <a
-      href={whatsappLink(`Hi Hanumant Holidays, I'm interested in "${title}". Please share details.`)}
+      href={whatsappLink(`Hi Hanumant Holidays, I'm interested in "${title}". Please share details.`, site.whatsapp)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Ask about ${title} on WhatsApp`}

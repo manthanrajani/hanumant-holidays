@@ -62,10 +62,14 @@ export function PackageCard({ p, morph, className, sizes }: { p: Card; morph?: b
           <span className="rounded-full bg-navy-950/60 px-3 py-1 text-xs font-semibold backdrop-blur-md">
             {p.duration_days} Days · {p.duration_nights} Nights
           </span>
-          <span className="flex items-center gap-1 rounded-full bg-navy-950/60 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
-            <Star className="size-3.5 fill-gold-400 text-gold-400" /> {p.rating}
-            <span className="font-normal text-white/70">({p.rating_count})</span>
-          </span>
+          {p.rating_count > 0 ? (
+            <span className="flex items-center gap-1 rounded-full bg-navy-950/60 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
+              <Star className="size-3.5 fill-gold-400 text-gold-400" /> {p.rating}
+              <span className="font-normal text-white/70">({p.rating_count})</span>
+            </span>
+          ) : (
+            <span className="rounded-full bg-saffron-600 px-2.5 py-1 text-xs font-semibold">New</span>
+          )}
         </div>
       </div>
 
@@ -96,7 +100,7 @@ export function PackageCard({ p, morph, className, sizes }: { p: Card; morph?: b
         {p.next_departure && (
           <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-700">
             <CalendarDays className="size-3.5 text-teal-600" /> Next: {formatDate(p.next_departure, true)}
-            {p.seats_left !== undefined && p.seats_left <= 6 && (
+            {p.seats_left != null && p.seats_left <= 6 && (
               <span className="ml-auto rounded-full bg-red-50 px-2 py-0.5 font-semibold text-red-700">Only {p.seats_left} seats left</span>
             )}
           </p>

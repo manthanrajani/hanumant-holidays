@@ -1,8 +1,27 @@
 /**
- * Site-wide settings. These will come from `GET /api/v1/settings/public`
- * once the FastAPI backend is live. Replace the placeholder contact details.
+ * Site-wide settings. The live values come from `GET /api/v1/settings/public` (Admin → Site settings):
+ * read them with `getSiteSettings()` in server components and `useSite()` in client components.
+ * These defaults fill any field left blank there, and are used when no API is configured.
  */
-export const site = {
+export type SiteSettings = {
+  name: string;
+  tagline: string;
+  url: string;
+  phone: string;
+  phoneHref: string;
+  whatsapp: string;
+  email: string;
+  address: string;
+  hours: string;
+  socials: Record<string, string>;
+  stats: { value: number; suffix: string; label: string }[];
+  googleRating: number;
+  googleReviews: number;
+  branches: { city: string; address: string; phone: string }[];
+  accreditations: string[];
+};
+
+export const defaultSite: SiteSettings = {
   name: "Hanumant Holidays",
   tagline: "Explore • Experience • Memories",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -31,4 +50,7 @@ export const site = {
     { city: "Mumbai", address: "201, Krishna Arcade, Vile Parle (E), Mumbai 400057", phone: "+91 98765 43212" },
   ],
   accreditations: ["IATA", "TAFI", "Ministry of Tourism", "Gujarat Tourism", "OTOAI", "ADTOI"],
-} as const;
+};
+
+/** Static values only (name, canonical URL). For contact details use getSiteSettings() / useSite(). */
+export const site = defaultSite;

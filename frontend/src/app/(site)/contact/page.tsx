@@ -6,8 +6,8 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { buttonClass } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { IMG } from "@/lib/data/images";
-import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/utils";
+import { getSiteSettings } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Contact Us – Branches, Phone & WhatsApp",
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSiteSettings();
   return (
     <>
       <PageHero
@@ -54,7 +55,7 @@ export default function ContactPage() {
             ))}
           </Stagger>
           <Reveal>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg", "w-full")}>
+            <a href={whatsappLink(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg", "w-full")}>
               <WhatsAppIcon className="size-5" /> Chat on WhatsApp
             </a>
           </Reveal>

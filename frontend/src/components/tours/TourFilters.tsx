@@ -96,7 +96,7 @@ function FilterBody({
           All
         </Chip>
         <Chip active={current.region === "india"} onClick={() => toggle("region", "india")}>
-          India
+          Domestic
         </Chip>
         <Chip active={current.region === "international"} onClick={() => toggle("region", "international")}>
           International
@@ -259,7 +259,7 @@ export function ActiveChips({ current, labels }: { current: PackageFilters; labe
   const { go } = useFilterNav(current);
   const chips: { key: string; label: string; clear: Partial<PackageFilters> }[] = [];
   if (current.q) chips.push({ key: "q", label: `“${current.q}”`, clear: { q: undefined } });
-  if (current.region) chips.push({ key: "region", label: current.region === "india" ? "India" : "International", clear: { region: undefined } });
+  if (current.region) chips.push({ key: "region", label: current.region === "india" ? "Domestic" : "International", clear: { region: undefined } });
   if (current.destination) chips.push({ key: "dest", label: labels[current.destination] ?? current.destination, clear: { destination: undefined } });
   if (current.theme) chips.push({ key: "theme", label: labels[current.theme] ?? current.theme, clear: { theme: undefined } });
   if (current.duration) chips.push({ key: "dur", label: `${current.duration} days`, clear: { duration: undefined } });

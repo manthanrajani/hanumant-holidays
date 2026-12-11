@@ -5,10 +5,11 @@ import { Reveal } from "@/components/motion/Reveal";
 import { buttonClass } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { IMG } from "@/lib/data/images";
-import { site } from "@/lib/site";
 import { unsplash, whatsappLink } from "@/lib/utils";
+import { getSiteSettings } from "@/lib/api";
 
-export function CtaBand() {
+export async function CtaBand() {
+  const site = await getSiteSettings();
   return (
     <section className="container-x pb-20 md:pb-28">
       <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-navy-900 px-6 py-14 text-center md:px-16 md:py-20">
@@ -25,7 +26,7 @@ export function CtaBand() {
           <Link href="/customised-tour" className={buttonClass("primary", "lg")}>
             Plan my trip
           </Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg")}>
+          <a href={whatsappLink(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg")}>
             <WhatsAppIcon className="size-5" /> WhatsApp us
           </a>
           <a href={site.phoneHref} className={buttonClass("white", "lg", "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white hover:text-navy-900")}>

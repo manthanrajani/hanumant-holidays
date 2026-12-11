@@ -67,7 +67,7 @@ async function PackageDetail({ params }: { params: PageProps<"/tours/[slug]">["p
     sku: p.code,
     brand: { "@type": "Brand", name: site.name },
     itinerary: { "@type": "ItemList", itemListElement: p.itinerary.map((d) => ({ "@type": "ListItem", position: d.day, name: d.title })) },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.rating_count },
+    ...(p.rating_count > 0 && { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.rating_count } }),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
@@ -104,9 +104,11 @@ async function PackageDetail({ params }: { params: PageProps<"/tours/[slug]">["p
               </div>
               <h1 className="mt-4 text-[clamp(2rem,1.3rem+3vw,3.8rem)] font-semibold leading-[1.05] text-balance">{p.title}</h1>
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-white/80">
-                <span className="flex items-center gap-1.5">
-                  <Star className="size-4 fill-gold-400 text-gold-400" /> <b className="text-white">{p.rating}</b> ({p.rating_count} reviews)
-                </span>
+                {p.rating_count > 0 && (
+                  <span className="flex items-center gap-1.5">
+                    <Star className="size-4 fill-gold-400 text-gold-400" /> <b className="text-white">{p.rating}</b> ({p.rating_count} reviews)
+                  </span>
+                )}
                 <span className="flex items-center gap-1.5">
                   <Clock className="size-4 text-saffron-400" /> {p.duration_days} Days / {p.duration_nights} Nights
                 </span>
@@ -286,13 +288,17 @@ async function PackageDetail({ params }: { params: PageProps<"/tours/[slug]">["p
 
           <section id="reviews" className="scroll-mt-40">
             <H2>Traveller reviews</H2>
-            <div className="mb-6 flex items-center gap-6 rounded-3xl bg-navy-900 p-6 text-white">
-              <p className="font-display text-5xl font-semibold">{p.rating}</p>
-              <div>
-                <Stars value={p.rating} size={18} />
-                <p className="mt-1 text-sm text-white/70">Based on {p.rating_count} verified reviews</p>
+            {p.rating_count > 0 ? (
+              <div className="mb-6 flex items-center gap-6 rounded-3xl bg-navy-900 p-6 text-white">
+                <p className="font-display text-5xl font-semibold">{p.rating}</p>
+                <div>
+                  <Stars value={p.rating} size={18} />
+                  <p className="mt-1 text-sm text-white/70">Based on {p.rating_count} verified reviews</p>
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="mb-6 rounded-3xl bg-sand-50 p-6 text-ink-700">This is a new tour, so there are no reviews yet. Here is what travellers say about our other trips.</p>
+            )}
             <div className="grid gap-4 md:grid-cols-3">
               {reviews.map((t) => (
                 <figure key={t.name} className="rounded-2xl bg-white p-5 shadow-soft ring-1 ring-navy-900/5">

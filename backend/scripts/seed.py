@@ -13,6 +13,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -231,8 +232,26 @@ async def seed_users(db: Any) -> list[str]:
     return created
 
 
+_UNSPLASH_ID = re.compile(r"^\d{10,}-[0-9a-f]{6,}$")
+
+
+def unsplash_url(value: str) -> str:
+    """catalog.json holds bare Unsplash photo ids (as the frontend's sample data does); store full URLs."""
+    return (
+        f"https://images.unsplash.com/photo-{value}?auto=format&fit=crop&q=80" if _UNSPLASH_ID.match(value) else value
+    )
+
+
+def _with_image_urls(data: Any) -> Any:
+    if isinstance(data, dict):
+        return {k: _with_image_urls(v) for k, v in data.items()}
+    if isinstance(data, list):
+        return [_with_image_urls(v) for v in data]
+    return unsplash_url(data) if isinstance(data, str) else data
+
+
 async def seed_catalog(db: Any) -> dict[str, int]:
-    data = json.loads(CATALOG.read_text())
+    data = _with_image_urls(json.loads(CATALOG.read_text()))
     today = today_ist()
     img_by_key: dict[str, str] = {}
 
@@ -274,7 +293,7 @@ async def seed_catalog(db: Any) -> dict[str, int]:
             name=d["name"],
             region=Region(d["region"]),
             area=d["area"],
-            country=destination_country(d["area"], d["region"]),
+            country=d.get("country") or destination_country(d["area"], d["region"]),
             tagline=d["tagline"],
             description=d["description"],
             image=d["image"],

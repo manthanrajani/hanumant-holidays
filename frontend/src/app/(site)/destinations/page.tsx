@@ -9,8 +9,8 @@ import { IMG } from "@/lib/data/images";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Destinations – India & International",
-  description: "Explore Kashmir, Kerala, Rajasthan, Char Dham, Dubai, Bali, Europe and more with Hanumant Holidays.",
+  title: "Destinations – Domestic & International",
+  description: "Explore Kerala, Goa, Char Dham, Ladakh, Kashmir, Himachal, Nepal, Tirupati, Dubai, Bali, Thailand, Singapore, Vietnam and Bhutan with Hanumant Holidays.",
   alternates: { canonical: "/destinations" },
 };
 
@@ -28,7 +28,7 @@ async function Grid({ searchParams }: { searchParams: PageProps<"/destinations">
       <div role="tablist" aria-label="Region" className="mb-10 flex gap-2">
         {[
           { v: undefined, l: "All" },
-          { v: "india", l: "India" },
+          { v: "india", l: "Domestic" },
           { v: "international", l: "International" },
         ].map((t) => (
           <Link
@@ -45,7 +45,7 @@ async function Grid({ searchParams }: { searchParams: PageProps<"/destinations">
       </div>
       {groups.map((g) => (
         <div key={g.region} className="mb-16 last:mb-0">
-          <h2 className="h-section mb-8">{g.region === "india" ? "Incredible India" : "International"}</h2>
+          <h2 className="h-section mb-8">{g.region === "india" ? "Domestic" : "International"}</h2>
           <Stagger className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
             {g.items.map((d) => (
               <StaggerItem key={d.slug}>
@@ -67,7 +67,7 @@ export default function DestinationsPage(props: PageProps<"/destinations">) {
         crumbs={[{ label: "Home", href: "/" }, { label: "Destinations" }]}
         title="Where will you go"
         script="next?"
-        subtitle="Over 120 destinations across India and the world, each with handpicked hotels, local experts and food you'll love."
+        subtitle="Handpicked destinations at home and abroad, each with trusted hotels, local experts and food you'll love."
       />
       <section className="container-x py-14 md:py-20">
         <Suspense fallback={<div className="grid grid-cols-2 gap-5 md:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton aspect-[4/5] rounded-3xl" />)}</div>}>

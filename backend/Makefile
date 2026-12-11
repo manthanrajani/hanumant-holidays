@@ -1,4 +1,4 @@
-.PHONY: install dev test cov lint fmt typecheck check migrate migration seed reset openapi secrets up down load
+.PHONY: install dev test cov lint fmt typecheck check migrate migration seed reset requirements openapi secrets up down load
 
 install:
 	uv sync
@@ -36,6 +36,13 @@ seed:
 
 reset:
 	uv run python -m scripts.seed --reset
+
+# Pinned requirement files for pip users, generated from uv.lock. Run after changing dependencies.
+requirements:
+	{ echo "# Generated from uv.lock. Regenerate with: make requirements"; \
+	  uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt -q | tail -n +2; } > requirements.txt
+	{ echo "# Generated from uv.lock. Regenerate with: make requirements"; echo "-r requirements.txt"; \
+	  uv export --frozen --only-dev --no-hashes --no-emit-project --format requirements-txt -q | tail -n +2; } > requirements-dev.txt
 
 openapi:
 	uv run python -c "import json; from app.main import app; print(json.dumps(app.openapi(), indent=2))" > openapi.json

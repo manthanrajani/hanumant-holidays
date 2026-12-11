@@ -19,7 +19,7 @@ export function formatDuration(days: number, nights: number) {
   return `${days}D / ${nights}N`;
 }
 
-export function discountPercent(price: number, original?: number) {
+export function discountPercent(price: number, original?: number | null) {
   if (!original || original <= price) return 0;
   return Math.round(((original - price) / original) * 100);
 }
@@ -40,12 +40,18 @@ export function formatMonth(yyyyMm: string) {
   return monthFmt.format(new Date(yyyyMm + "-01T00:00:00+05:30"));
 }
 
-/** Pre-filled WhatsApp click-to-chat link */
-export function whatsappLink(message = "Hi Hanumant Holidays, I'm interested in a holiday package.") {
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+/** Pre-filled WhatsApp click-to-chat link. Pass the number from getSiteSettings()/useSite(). */
+export function whatsappLink(message = "Hi Hanumant Holidays, I'm interested in a holiday package.", number: string = site.whatsapp) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-/** Unsplash source URL. Width/format are set per-request by the image loader. */
-export function unsplash(id: string, _w?: number, q = 75) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=${q}`;
+/**
+ * Image source for next/image. Accepts a full URL (what the API returns, including admin uploads),
+ * a bare Unsplash photo id (the bundled sample data), or nothing (falls back to the logo).
+ * Width/format are set per request by the image loader.
+ */
+export function unsplash(idOrUrl: string | null | undefined, _w?: number, q = 75) {
+  if (!idOrUrl) return "/brand/logo-640.webp";
+  if (/^(https?:)?\/\//.test(idOrUrl) || idOrUrl.startsWith("/")) return idOrUrl;
+  return `https://images.unsplash.com/photo-${idOrUrl}?auto=format&fit=crop&q=${q}`;
 }
