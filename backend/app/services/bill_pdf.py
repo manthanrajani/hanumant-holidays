@@ -275,15 +275,27 @@ class _Bill(FPDF):
         self.cell(0, 4, _t(text.upper()), new_x="LMARGIN", new_y="NEXT")
 
     def field_box(self, x: float, y: float, w: float, label: str, value: str, bold: bool = True) -> None:
-        """Label above a value, with a rule underneath, like the lines on a printed slip."""
+        """Label above a value, with a rule underneath, like the lines on a printed slip.
+
+        A long value is set smaller so it stays inside its own box, and cut short with "..." only as a last resort.
+        """
         self.set_xy(x, y)
         self.set_font("Helvetica", "B", 7.5)
         self.set_text_color(*MUTED)
         self.cell(w, 4, _t(label.upper()))
+        style, text, room = "B" if bold else "", _t(value), w - 1
+        size = 11.0
+        self.set_font("Helvetica", style, size)
+        while self.get_string_width(text) > room and size > 8:
+            size -= 0.5
+            self.set_font("Helvetica", style, size)
+        if self.get_string_width(text) > room:
+            while text and self.get_string_width(text + "...") > room:
+                text = text[:-1]
+            text = text.rstrip() + "..."
         self.set_xy(x, y + 4.5)
-        self.set_font("Helvetica", "B" if bold else "", 11)
         self.set_text_color(*NAVY)
-        self.cell(w, 6.5, _t(value), new_x="LMARGIN")
+        self.cell(w, 6.5, text, new_x="LMARGIN")
         self.rule(x, y + 12, w)
 
     def rule(self, x: float, y: float, w: float) -> None:
@@ -587,21 +599,26 @@ def _form_page(doc: _Bill, slip: BookingSlip, company: Company) -> None:
     _title_band(doc, y, "Booking form", slip)
 
     y += 17
-    third = (width - 16) / 3
-    doc.field_box(left, y, third, "Name", slip.customer_name)
-    doc.field_box(left + third + 8, y, third, "Destination", slip.tour_name)
-    doc.field_box(left + 2 * (third + 8), y, third, "Departure date", _d(slip.tour_date))
+    half = (width - 8) / 2
+    mobiles = _phone(slip.mobile) + (f"  /  {_phone(slip.alt_mobile)}" if slip.alt_mobile else "")
+    doc.field_box(left, y, half, "Name", slip.customer_name)
+    doc.field_box(left + half + 8, y, half, "Mobile", mobiles)
+    y += 16
+    doc.field_box(left, y, half, "Destination", slip.tour_name)
+    doc.field_box(left + half + 8, y, half, "Departure date", _d(slip.tour_date))
 
     # ---- passengers, with a column for each to sign
     doc.set_xy(left, y + 18)
     doc.label("Passenger details", 8, NAVY)
     doc.ln(1)
-    cols = [("No.", 12), ("Passenger name", 74), ("Gender", 22), ("Age", 16), ("Signature for approval", width - 124)]
+    cols = [("No.", 12), ("Passenger name", 74), ("Gender", 22), ("Age", 16), ("Aadhaar card no.", width - 124)]
     _table_head(doc, cols, last_left=True)
     listed = list(slip.passengers or [])
-    for i in range(max(len(listed), slip.adults + slip.children)):
+    rows = max(len(listed), slip.adults + slip.children)
+    row_h = 9.0 if rows <= 12 else 7.8  # big groups: still room to sign, on fewer pages
+    for i in range(rows):
         p = listed[i] if i < len(listed) else {}
-        if doc.will_page_break(9):
+        if doc.will_page_break(row_h):
             doc.add_page()
             _table_head(doc, cols, last_left=True)
         age = p.get("age")
@@ -612,9 +629,9 @@ def _form_page(doc: _Bill, slip: BookingSlip, company: Company) -> None:
                 (p.get("name", ""), 74, "L"),
                 (GENDERS.get(p.get("gender") or "", ""), 22, "L"),
                 ("" if age is None else str(age), 16, "C"),
-                ("", width - 124, "L"),
+                (_aadhaar(p.get("aadhaar")), width - 124, "L"),
             ],
-            height=9,
+            height=row_h,
             grid=True,
         )
 
@@ -660,6 +677,11 @@ def _form_page(doc: _Bill, slip: BookingSlip, company: Company) -> None:
     )
 
     _place_signatures(doc, company, gap=18)
+
+
+def _aadhaar(digits: str | None) -> str:
+    """2341 2341 2346; blank when not given, so it can be written in by hand."""
+    return " ".join(digits[i : i + 4] for i in range(0, 12, 4)) if digits else ""
 
 
 def _phone(e164: str | None) -> str:

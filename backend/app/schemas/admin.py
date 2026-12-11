@@ -588,15 +588,63 @@ TravelClass = Literal["ac", "non_ac"]
 SlipGender = Literal["M", "F"]
 
 
+# Verhoeff check digit, used by every Aadhaar number (the 12th digit).
+_VERHOEFF_D = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
+    (1, 2, 3, 4, 0, 6, 7, 8, 9, 5),
+    (2, 3, 4, 0, 1, 7, 8, 9, 5, 6),
+    (3, 4, 0, 1, 2, 8, 9, 5, 6, 7),
+    (4, 0, 1, 2, 3, 9, 5, 6, 7, 8),
+    (5, 9, 8, 7, 6, 0, 4, 3, 2, 1),
+    (6, 5, 9, 8, 7, 1, 0, 4, 3, 2),
+    (7, 6, 5, 9, 8, 2, 1, 0, 4, 3),
+    (8, 7, 6, 5, 9, 3, 2, 1, 0, 4),
+    (9, 8, 7, 6, 5, 4, 3, 2, 1, 0),
+)
+_VERHOEFF_P = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
+    (1, 5, 7, 6, 2, 8, 3, 0, 9, 4),
+    (5, 8, 0, 3, 7, 9, 6, 1, 4, 2),
+    (8, 9, 1, 6, 0, 4, 3, 5, 2, 7),
+    (9, 4, 5, 3, 1, 2, 6, 8, 7, 0),
+    (4, 2, 8, 6, 5, 7, 3, 9, 0, 1),
+    (2, 7, 9, 3, 8, 0, 6, 4, 1, 5),
+    (7, 0, 4, 6, 9, 1, 3, 2, 5, 8),
+)
+
+
+def is_valid_aadhaar(digits: str) -> bool:
+    """12 digits, not starting with 0 or 1, with a correct Verhoeff check digit."""
+    if len(digits) != 12 or not digits.isdigit() or digits[0] in "01":
+        return False
+    c = 0
+    for i, ch in enumerate(reversed(digits)):
+        c = _VERHOEFF_D[c][_VERHOEFF_P[i % 8][int(ch)]]
+    return c == 0
+
+
 class SlipPassenger(Schema):
     name: str = Field(min_length=2, max_length=80)
     gender: SlipGender | None = None
     age: int | None = Field(default=None, ge=0, le=120)
+    aadhaar: str | None = Field(default=None, description="Aadhaar card number, 12 digits", examples=["2341 2341 2346"])
 
     @field_validator("name", mode="before")
     @classmethod
     def _strip(cls, v: object) -> object:
         return " ".join(v.split()) if isinstance(v, str) else v
+
+    @field_validator("aadhaar", mode="before")
+    @classmethod
+    def _aadhaar(cls, v: object) -> object:
+        if not isinstance(v, str):
+            return v
+        digits = "".join(v.split()).replace("-", "")
+        if not digits:
+            return None
+        if not is_valid_aadhaar(digits):
+            raise ValueError("Enter a valid 12-digit Aadhaar number")
+        return digits
 
 
 class BookingSlipIn(Schema):
@@ -617,7 +665,7 @@ class BookingSlipIn(Schema):
     room_type: TravelClass | None = Field(default=None, description="Hotel room: AC or non-AC")
     room_share_min: int | None = Field(default=None, ge=1, le=10, description="Persons per room, from")
     room_share_max: int | None = Field(default=None, ge=1, le=10, description="Persons per room, up to")
-    passengers: list[SlipPassenger] = Field(default_factory=list, max_length=1000)
+    passengers: list[SlipPassenger] = Field(default_factory=list, max_length=200)
 
     @field_validator("tour_name", "customer_name", mode="before")
     @classmethod
@@ -655,8 +703,6 @@ class BookingSlipIn(Schema):
             raise ValueError("Enter the package amount per child")
         if self.amount_paid > self.amount_total:
             raise ValueError("Payments received add up to more than the total amount")
-        if len(self.passengers) > self.adults + self.children:
-            raise ValueError("More passengers are listed than adults and children booked")
         if self.room_share_min and self.room_share_max and self.room_share_min > self.room_share_max:
             raise ValueError("Persons per room: the first number can't be more than the second")
         if self.alt_mobile and self.alt_mobile == self.mobile:

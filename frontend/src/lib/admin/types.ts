@@ -338,6 +338,8 @@ export interface SlipPassenger {
   name: string;
   gender: "M" | "F" | null;
   age: number | null;
+  /** 12 digits, no spaces */
+  aadhaar: string | null;
 }
 
 /** Train and hotel details and the passenger list, as on the printed booking form. */

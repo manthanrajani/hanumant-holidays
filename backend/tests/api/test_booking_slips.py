@@ -69,7 +69,10 @@ async def test_validation(client: httpx.AsyncClient, db: AsyncSession) -> None:
         {"passengers": [{"name": "A"}]},  # name too short
         {"passengers": [{"name": "Asha", "gender": "X"}]},
         {"passengers": [{"name": "Asha", "age": 130}]},
-        {"adults": 1, "children": 0, "passengers": [{"name": "Asha"}, {"name": "Ravi"}]},  # more than booked
+        {"passengers": [{"name": "Asha", "aadhaar": "2341 2341 2345"}]},  # wrong check digit
+        {"passengers": [{"name": "Asha", "aadhaar": "1341 2341 2346"}]},  # can't start with 1
+        {"passengers": [{"name": "Asha", "aadhaar": "2341 2341"}]},
+        {"passengers": [{"name": "Asha"}] * 201},
     ]
     for patch in bad:
         res = await client.post("/admin/booking-slips", headers=h, json={**SLIP, **patch})
@@ -163,7 +166,7 @@ async def test_booking_form_fields(client: httpx.AsyncClient, db: AsyncSession) 
         "room_share_min": 2,
         "room_share_max": 3,
         "passengers": [
-            {"name": "  Hemlata   Patel ", "gender": "F", "age": 45},
+            {"name": "  Hemlata   Patel ", "gender": "F", "age": 45, "aadhaar": "2341 2341 2346"},
             {"name": "Ravi Patel", "gender": "M", "age": 48},
             {"name": "Baby Patel"},
         ],
@@ -174,8 +177,14 @@ async def test_booking_form_fields(client: httpx.AsyncClient, db: AsyncSession) 
     assert slip["alt_mobile"] == "+919825731922"
     assert (slip["train_class"], slip["room_type"]) == ("non_ac", "ac")
     assert (slip["room_share_min"], slip["room_share_max"]) == (2, 3)
-    assert slip["passengers"][0] == {"name": "Hemlata Patel", "gender": "F", "age": 45}
-    assert slip["passengers"][2] == {"name": "Baby Patel", "gender": None, "age": None}
+    assert slip["passengers"][0] == {"name": "Hemlata Patel", "gender": "F", "age": 45, "aadhaar": "234123412346"}
+    assert slip["passengers"][2] == {"name": "Baby Patel", "gender": None, "age": None, "aadhaar": None}
+
+    # a whole group can be listed, even when the slip is booked for fewer people
+    group = [{"name": f"Traveller {i}", "age": 30} for i in range(1, 38)]
+    res = await client.put(f"/admin/booking-slips/{slip['id']}", headers=h, json={**SLIP, **form, "passengers": group})
+    assert res.status_code == 200, res.text
+    assert len(res.json()["passengers"]) == 37
 
     # clearing them works too: blank second number, no train, nobody listed
     cleared = {**SLIP, **form, "alt_mobile": "", "train_class": None, "passengers": []}

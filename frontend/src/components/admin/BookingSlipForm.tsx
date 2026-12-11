@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { forwardRef, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Controller,
   useFieldArray,
@@ -20,6 +20,7 @@ import {
   useWatch,
   type Control,
   type Path,
+  type UseFormRegister,
 } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -71,7 +72,48 @@ const ROOM_OPTIONS = [
 ] as const;
 const CLASS_LABEL: Record<TravelClass, string> = { ac: "AC", non_ac: "Non-AC" };
 
-type PassengerRow = { name: string; gender: "" | "M" | "F"; age: string };
+type PassengerRow = { name: string; gender: "" | "M" | "F"; age: string; aadhaar: string };
+
+// Verhoeff check digit tables: the 12th digit of every Aadhaar number. Mirrors is_valid_aadhaar() in the backend.
+const VD = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VP = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+
+/** "2341 2341 2346" as the user types: digits only, in groups of four. */
+function formatAadhaar(v: string) {
+  return v.replace(/\D/g, "").slice(0, 12).replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+
+function aadhaarError(v: string) {
+  const d = v.replace(/\D/g, "");
+  if (!d) return true;
+  if (d.length !== 12) return "Aadhaar has 12 digits";
+  if (d[0] === "0" || d[0] === "1") return "Aadhaar can't start with 0 or 1";
+  let c = 0;
+  [...d].reverse().forEach((ch, i) => {
+    c = VD[c][VP[i % 8][Number(ch)]];
+  });
+  return c === 0 || "Check the number: this isn't a valid Aadhaar";
+}
 
 type PaymentRow = {
   amount: string;
@@ -141,6 +183,7 @@ function toForm(s?: BookingSlip): FormValues {
       name: p.name,
       gender: p.gender ?? "",
       age: p.age === null ? "" : String(p.age),
+      aadhaar: p.aadhaar ? formatAadhaar(p.aadhaar) : "",
     })),
   };
 }
@@ -181,6 +224,7 @@ function toPayload(v: FormValues): BookingSlipIn {
       name: p.name.trim(),
       gender: p.gender || null,
       age: p.age.trim() === "" ? null : int(p.age),
+      aadhaar: p.aadhaar.replace(/\D/g, "") || null,
     })),
   };
 }
@@ -191,6 +235,30 @@ function roomSharing(min: number | null, max: number | null) {
   const n = min || max;
   return n ? `${n} person${n === 1 ? "" : "s"} per room` : null;
 }
+
+/** Aadhaar box: numeric keypad, spaced in fours as you type, 12 digits at most. */
+const AadhaarInput = forwardRef<
+  HTMLInputElement,
+  ReturnType<UseFormRegister<FormValues>> & { index: number; invalid: boolean }
+>(function AadhaarInput({ index, invalid, onChange, ...field }, ref) {
+  return (
+    <Input
+      ref={ref}
+      {...field}
+      inputMode="numeric"
+      autoComplete="off"
+      maxLength={14}
+      aria-label={`Passenger ${index + 1}: Aadhaar number`}
+      placeholder="1234 5678 9012"
+      className="font-mono tabular-nums"
+      invalid={invalid}
+      onChange={(e) => {
+        e.target.value = formatAadhaar(e.target.value);
+        return onChange(e);
+      }}
+    />
+  );
+});
 
 /** A row of toggle buttons for one choice, like the tick boxes on the printed form. */
 function Choice({
@@ -348,15 +416,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
   });
 
   const onSubmit = handleSubmit(
-    (v) => {
-      if (v.passengers.length > int(v.adults) + int(v.children)) {
-        setFormError(
-          "More passengers are listed than adults and children booked. Remove a name or add a passenger.",
-        );
-        return;
-      }
-      save.mutate(v);
-    },
+    (v) => save.mutate(v),
     () => {
       setFormError("Some fields need attention.");
       toast.error("Some fields need attention");
@@ -402,15 +462,21 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
   const required = (what: string) => ({ required: `Enter ${what}` });
   const slipNo = slip?.slip_no ?? nextNo.data?.next_slip_no;
   const party = totals.a + totals.c;
+  const listed = passengers.fields.length;
+  const blankPassenger = (): PassengerRow => ({ name: "", gender: "", age: "", aadhaar: "" });
   const addPassenger = () =>
     passengers.append(
-      {
-        // The first traveller is usually the person booking.
-        name: passengers.fields.length === 0 ? getValues("customer_name").trim() : "",
-        gender: "",
-        age: "",
-      },
-      { shouldFocus: passengers.fields.length > 0 },
+      // The first traveller is usually the person booking.
+      listed === 0 ? { ...blankPassenger(), name: getValues("customer_name").trim() } : blankPassenger(),
+      { shouldFocus: listed > 0 },
+    );
+  /** One row for everyone booked, so a big group can be typed straight down the list. */
+  const addRowsForParty = () =>
+    passengers.append(
+      Array.from({ length: party - listed }, (_, i) =>
+        listed === 0 && i === 0 ? { ...blankPassenger(), name: getValues("customer_name").trim() } : blankPassenger(),
+      ),
+      { shouldFocus: false },
     );
 
   return (
@@ -685,30 +751,32 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
             <span
               className={cn(
                 "text-xs font-medium tabular-nums",
-                passengers.fields.length > party ? "text-red-700" : "text-ink-500",
+                listed > party ? "text-amber-700" : "text-ink-500",
               )}
             >
-              {passengers.fields.length} of {party} listed
+              {listed} listed · {party} booked
             </span>
           }
         >
           <p className="-mt-1 mb-4 text-sm text-ink-500">
             Printed on the booking form with a column for each traveller to
             sign. Anyone not listed gets a blank line to fill in by hand.
+            Press Enter in a name to add the next row.
           </p>
           {passengers.fields.length > 0 && (
             <div className="space-y-2">
-              <div className="hidden grid-cols-[1.75rem_minmax(0,1fr)_7.5rem_5rem_2.25rem] gap-2 px-0.5 text-xs font-semibold uppercase tracking-wide text-ink-500 sm:grid">
+              <div className="hidden grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem] gap-2 px-0.5 text-xs font-semibold uppercase tracking-wide text-ink-500 sm:grid">
                 <span>No.</span>
                 <span>Name</span>
                 <span>Gender</span>
                 <span>Age</span>
+                <span>Aadhaar no.</span>
                 <span />
               </div>
               {passengers.fields.map((f, i) => (
                 <div
                   key={f.id}
-                  className="grid grid-cols-[1.75rem_minmax(0,1fr)_2.25rem] items-start gap-2 sm:grid-cols-[1.75rem_minmax(0,1fr)_7.5rem_5rem_2.25rem]"
+                  className="grid grid-cols-[1.75rem_minmax(0,1fr)_2.25rem] items-start gap-2 sm:grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem]"
                 >
                   <span className="pt-2.5 text-sm font-semibold tabular-nums text-navy-900">
                     {i + 1}
@@ -723,6 +791,15 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                         validate: (v) =>
                           v.trim().length >= 2 || "Enter a name, or remove this row",
                       })}
+                      onKeyDown={(e) => {
+                        if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                        e.preventDefault(); // Enter moves down the list instead of saving the form
+                        const next = document.querySelector<HTMLInputElement>(
+                          `[aria-label="Passenger ${i + 2}: name"]`,
+                        );
+                        if (next) next.focus();
+                        else if (listed < 200) passengers.append(blankPassenger());
+                      }}
                       invalid={!!err(`passengers.${i}.name`)}
                     />
                   </Field>
@@ -750,6 +827,13 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                         invalid={!!err(`passengers.${i}.age`)}
                       />
                     </Field>
+                    <Field error={err(`passengers.${i}.aadhaar`)} className="col-span-2 sm:col-span-1">
+                      <AadhaarInput
+                        index={i}
+                        invalid={!!err(`passengers.${i}.aadhaar`)}
+                        {...register(`passengers.${i}.aadhaar`, { validate: aadhaarError })}
+                      />
+                    </Field>
                   </div>
                   <button
                     type="button"
@@ -763,14 +847,20 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
               ))}
             </div>
           )}
-          <div className={cn("flex flex-wrap items-center gap-3", passengers.fields.length > 0 && "mt-4")}>
-            <Btn size="sm" onClick={addPassenger} disabled={passengers.fields.length >= party}>
+          <div className={cn("flex flex-wrap items-center gap-2", listed > 0 && "mt-4")}>
+            <Btn size="sm" onClick={addPassenger} disabled={listed >= 200}>
               <Plus className="size-4" /> Add passenger
             </Btn>
-            {passengers.fields.length > party && (
-              <p className="text-xs font-medium text-red-700">
-                More names than the {party} passengers booked. Remove one, or
-                add an adult or child above.
+            {party - listed > 1 && (
+              <Btn size="sm" variant="ghost" onClick={addRowsForParty}>
+                Add {party - listed} rows for everyone booked
+              </Btn>
+            )}
+            {listed > party && (
+              <p className="basis-full text-xs text-amber-700">
+                {listed} names for {party} passengers booked. If they are all
+                travelling, update the adults and children above so the total
+                is right.
               </p>
             )}
           </div>
