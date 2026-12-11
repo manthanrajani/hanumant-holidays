@@ -156,6 +156,6 @@ export interface PackageFilters {
   min_price?: number;
   max_price?: number;
   month?: string; // YYYY-MM
-  sort?: "popular" | "price_asc" | "price_desc" | "duration" | "rating";
+  sort?: "recommended" | "popular" | "price_asc" | "price_desc" | "duration" | "rating";
   page?: number;
 }

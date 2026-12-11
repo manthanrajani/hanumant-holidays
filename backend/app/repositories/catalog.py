@@ -86,7 +86,7 @@ class PackageQuery:
     max_price: int | None = None
     month: str | None = None
     meal_plan: MealPlan | None = None
-    sort: str = "popular"
+    sort: str = "recommended"
     page: int = 1
     page_size: int = 12
 
@@ -160,8 +160,10 @@ def _apply_sort(stmt: Select[Package], sort: str) -> Select[Package]:
             return stmt.order_by(Package.rating_avg.desc(), Package.rating_count.desc())
         case "newest":
             return stmt.order_by(Package.created_at.desc())
-        case _:
+        case "popular":
             return stmt.order_by(popularity.desc(), Package.sort_order, Package.slug)
+        case _:  # recommended: the order set in the admin (sort_order), then popularity
+            return stmt.order_by(Package.sort_order, popularity.desc(), Package.slug)
 
 
 async def list_packages(db: AsyncSession, f: PackageQuery) -> tuple[list[Package], int]:

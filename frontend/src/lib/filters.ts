@@ -22,7 +22,7 @@ export function parseFilters(sp: SP): PackageFilters {
     min_price: num(sp.min_price),
     max_price: num(sp.max_price),
     month: /^\d{4}-\d{2}$/.test(one(sp.month) ?? "") ? one(sp.month) : undefined,
-    sort: ["popular", "price_asc", "price_desc", "duration", "rating"].includes(sort ?? "") ? (sort as PackageFilters["sort"]) : undefined,
+    sort: ["recommended", "popular", "price_asc", "price_desc", "duration", "rating"].includes(sort ?? "") ? (sort as PackageFilters["sort"]) : undefined,
     page: num(sp.page),
   };
 }

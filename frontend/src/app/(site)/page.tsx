@@ -29,9 +29,13 @@ import {
 import { whyUs } from "@/lib/data/content";
 import { formatINR, unsplash } from "@/lib/utils";
 
-function bentoClass(i: number) {
+/** First tile is large, the next four fill a 2×2 block, and the rest share the final row of four columns. */
+function bentoClass(i: number, n: number) {
   if (i === 0) return "col-span-2 row-span-2";
-  if (i >= 5) return "col-span-2";
+  if (i < 5) return "";
+  const rest = n - 5;
+  if (rest === 1) return "col-span-2 md:col-span-4";
+  if (rest === 2 || (rest === 3 && i === 5)) return "col-span-2";
   return "";
 }
 
@@ -63,17 +67,8 @@ export default async function HomePage() {
 
   const india = destinations.filter((d) => d.region === "india");
   const intl = destinations.filter((d) => d.region === "international");
-  const bento = [
-    "kashmir",
-    "kerala",
-    "goa",
-    "ladakh",
-    "himachal",
-    "nepal",
-    "char-dham",
-  ]
-    .map((s) => india.find((d) => d.slug === s)!)
-    .filter(Boolean);
+  // Domestic destinations in the admin's order (Kashmir, Ladakh, Himachal, ...).
+  const bento = india.slice(0, 8);
   const fm = featured.featured_of_month;
 
   const faqLd = {
@@ -134,7 +129,7 @@ export default async function HomePage() {
           />
           <Stagger className="grid auto-rows-[200px] grid-cols-2 gap-4 md:auto-rows-[230px] md:grid-cols-4 md:gap-5">
             {bento.map((d, i) => (
-              <StaggerItem key={d.slug} className={bentoClass(i)}>
+              <StaggerItem key={d.slug} className={bentoClass(i, bento.length)}>
                 <DestinationTile
                   slug={d.slug}
                   name={d.name}

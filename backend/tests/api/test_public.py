@@ -123,6 +123,20 @@ async def test_filters_and_sorting(client: httpx.AsyncClient, db: AsyncSession) 
     assert await slugs(q="kashmr") == ["kashmir-paradise"]  # typo tolerant
     month = (today_ist() + timedelta(days=60)).strftime("%Y-%m")
     assert len(await slugs(month=month)) == 3
+
+
+async def test_default_sort_follows_admin_order(client: httpx.AsyncClient, db: AsyncSession) -> None:
+    pkgs = await seed_catalog(db)
+    for n, key in enumerate(["yatra", "dubai", "kashmir"]):
+        pkgs[key].sort_order = n  # type: ignore[attr-defined]
+    await db.commit()
+
+    async def slugs(**params: object) -> list[str]:
+        return [i["slug"] for i in (await client.get("/packages", params=params)).json()["items"]]
+
+    assert await slugs() == ["char-dham", "dubai-delight", "kashmir-paradise"]
+    assert await slugs(sort="recommended") == ["char-dham", "dubai-delight", "kashmir-paradise"]
+    assert (await slugs(sort="popular"))[0] == "kashmir-paradise"
     assert await slugs(month="2001-01") == []
 
 

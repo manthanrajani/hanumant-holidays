@@ -30,7 +30,7 @@ router = APIRouter()
 
 Slug = Annotated[str, Path(min_length=1, max_length=120, pattern=r"^[a-z0-9-]+$")]
 Month = Annotated[str | None, Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$", examples=["2027-01"])]
-SortKey = Literal["popular", "price_asc", "price_desc", "duration", "rating", "newest"]
+SortKey = Literal["recommended", "popular", "price_asc", "price_desc", "duration", "rating", "newest"]
 
 
 @router.get(
@@ -56,7 +56,7 @@ async def list_packages(
     max_price: Annotated[int | None, Query(ge=0)] = None,
     month: Month = None,
     meal_plan: MealPlan | None = None,
-    sort: SortKey = "popular",
+    sort: SortKey = "recommended",
 ) -> Response:
     query = PackageQuery(
         q=q,

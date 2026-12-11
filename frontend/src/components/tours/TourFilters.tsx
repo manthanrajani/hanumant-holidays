@@ -32,6 +32,7 @@ const tourTypes: Opt[] = [
   { value: "private", label: "Private tour" },
 ];
 const sorts: Opt[] = [
+  { value: "recommended", label: "Recommended" },
   { value: "popular", label: "Most popular" },
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
@@ -241,8 +242,8 @@ export function SortSelect({ current }: { current: PackageFilters }) {
       <span className="hidden sm:inline">Sort by</span>
       <select
         aria-label="Sort tours"
-        value={current.sort ?? "popular"}
-        onChange={(e) => go({ sort: e.target.value === "popular" ? undefined : (e.target.value as PackageFilters["sort"]) })}
+        value={current.sort ?? "recommended"}
+        onChange={(e) => go({ sort: e.target.value === "recommended" ? undefined : (e.target.value as PackageFilters["sort"]) })}
         className="h-11 rounded-full border border-navy-900/15 bg-white px-4 font-semibold text-navy-900 outline-none focus:border-saffron-500"
       >
         {sorts.map((s) => (

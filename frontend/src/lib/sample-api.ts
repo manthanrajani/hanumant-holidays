@@ -76,8 +76,12 @@ export async function getPackages(filters: PackageFilters = {}): Promise<Paginat
     case "rating":
       list.sort((a, b) => b.rating - a.rating || b.rating_count - a.rating_count);
       break;
-    default:
+    case "popular":
       list.sort((a, b) => popularity(b) - popularity(a));
+      break;
+    default:
+      // recommended: keep the catalogue order (the admin's sort order)
+      break;
   }
 
   const page = Math.max(1, filters.page ?? 1);
