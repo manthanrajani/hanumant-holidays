@@ -1,0 +1,5805 @@
+{
+ "destinations": [
+  {
+   "slug": "kashmir",
+   "name": "Kashmir",
+   "region": "india",
+   "area": "Jammu & Kashmir",
+   "tagline": "Paradise on Earth",
+   "description": "Shikara rides on Dal Lake, meadows of Gulmarg and Pahalgam, saffron fields and snow-capped peaks. Kashmir is the honeymoon and family favourite every season.",
+   "image": "1595815771614-ade9d652a65d",
+   "best_time": "March – October, December – February for snow",
+   "ideal_duration": "6 – 8 days",
+   "nearest_airport": "Srinagar (SXR)",
+   "highlights": [
+    "Dal Lake shikara ride",
+    "Gulmarg Gondola",
+    "Betaab Valley, Pahalgam",
+    "Sonmarg glacier"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "ladakh",
+   "name": "Leh – Ladakh",
+   "region": "india",
+   "area": "Ladakh",
+   "tagline": "Land of high passes",
+   "description": "Pangong Lake, Nubra's sand dunes and Khardung La. A high-altitude road trip you will remember forever.",
+   "image": "1581793745862-99fde7fa73d2",
+   "best_time": "May – September",
+   "ideal_duration": "7 – 9 days",
+   "nearest_airport": "Leh (IXL)",
+   "highlights": [
+    "Pangong Tso",
+    "Nubra Valley camel safari",
+    "Khardung La",
+    "Thiksey Monastery"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "himachal",
+   "name": "Himachal Pradesh",
+   "region": "india",
+   "area": "Himachal Pradesh",
+   "tagline": "Pine forests & snow trails",
+   "description": "Shimla's colonial charm, Manali's snow at Solang and Atal Tunnel, and the quiet valleys of Kullu and Dalhousie.",
+   "image": "1605649487212-47bdab064df7",
+   "best_time": "All year; Dec – Feb for snow",
+   "ideal_duration": "6 – 9 days",
+   "nearest_airport": "Chandigarh (IXC)",
+   "highlights": [
+    "Solang Valley",
+    "Atal Tunnel",
+    "Mall Road, Shimla",
+    "Khajjiar"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "rajasthan",
+   "name": "Rajasthan",
+   "region": "india",
+   "area": "Rajasthan",
+   "tagline": "Forts, palaces & desert nights",
+   "description": "Royal Jaipur, the lake city of Udaipur, golden Jaisalmer and a desert camp under the stars.",
+   "image": "1599661046289-e31897846e41",
+   "best_time": "October – March",
+   "ideal_duration": "7 – 10 days",
+   "nearest_airport": "Jaipur (JAI)",
+   "highlights": [
+    "Amber Fort",
+    "Lake Pichola sunset",
+    "Sam sand dunes",
+    "Mehrangarh Fort"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "kerala",
+   "name": "Kerala",
+   "region": "india",
+   "area": "Kerala",
+   "tagline": "God's own country",
+   "description": "Tea gardens of Munnar, wildlife at Thekkady and a night on a private houseboat in Alleppey.",
+   "image": "1602216056096-3b40cc0c9944",
+   "best_time": "September – March",
+   "ideal_duration": "6 – 8 days",
+   "nearest_airport": "Kochi (COK)",
+   "highlights": [
+    "Alleppey houseboat",
+    "Munnar tea estates",
+    "Periyar boating",
+    "Kathakali show"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "char-dham",
+   "name": "Char Dham",
+   "region": "india",
+   "area": "Uttarakhand",
+   "tagline": "The sacred Himalayan yatra",
+   "description": "Yamunotri, Gangotri, Kedarnath and Badrinath, with comfortable stays, pure veg meals and helicopter options.",
+   "image": "1612438214708-f428a707dd4e",
+   "best_time": "May – June, September – October",
+   "ideal_duration": "10 – 12 days",
+   "nearest_airport": "Dehradun (DED)",
+   "highlights": [
+    "Kedarnath darshan",
+    "Badrinath aarti",
+    "Ganga aarti, Haridwar",
+    "Helicopter option"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "varanasi",
+   "name": "Varanasi & Ayodhya",
+   "region": "india",
+   "area": "Uttar Pradesh",
+   "tagline": "The spiritual heart of India",
+   "description": "Ganga aarti at Dashashwamedh Ghat, Kashi Vishwanath, Sarnath and the Shri Ram Janmabhoomi temple in Ayodhya.",
+   "image": "1571536802807-30451e3955d8",
+   "best_time": "October – March",
+   "ideal_duration": "4 – 6 days",
+   "nearest_airport": "Varanasi (VNS)",
+   "highlights": [
+    "Ganga aarti",
+    "Kashi Vishwanath",
+    "Ram Mandir, Ayodhya",
+    "Sarnath"
+   ]
+  },
+  {
+   "slug": "goa",
+   "name": "Goa",
+   "region": "india",
+   "area": "Goa",
+   "tagline": "Sun, sand & susegad",
+   "description": "Golden beaches, Portuguese churches, sunset cruises and the best seafood on the coast.",
+   "image": "1512343879784-a960bf40e7f2",
+   "best_time": "November – February",
+   "ideal_duration": "4 – 5 days",
+   "nearest_airport": "Goa (GOI / GOX)",
+   "highlights": [
+    "Mandovi sunset cruise",
+    "Old Goa churches",
+    "Dudhsagar Falls",
+    "North Goa beaches"
+   ]
+  },
+  {
+   "slug": "andaman",
+   "name": "Andaman",
+   "region": "india",
+   "area": "Andaman & Nicobar",
+   "tagline": "Turquoise water, white sand",
+   "description": "Radhanagar beach, scuba diving at Havelock and the light & sound show at Cellular Jail.",
+   "image": "1609766418204-94aae0ecfdfc",
+   "best_time": "October – May",
+   "ideal_duration": "5 – 7 days",
+   "nearest_airport": "Port Blair (IXZ)",
+   "highlights": [
+    "Radhanagar Beach",
+    "Scuba at Havelock",
+    "Cellular Jail",
+    "Neil Island"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "golden-triangle",
+   "name": "Golden Triangle",
+   "region": "india",
+   "area": "Delhi · Agra · Jaipur",
+   "tagline": "India's classic first trip",
+   "description": "The Taj Mahal at sunrise, Mughal Delhi and the Pink City of Jaipur in one easy loop.",
+   "image": "1564507592333-c60657eea523",
+   "best_time": "October – March",
+   "ideal_duration": "5 – 6 days",
+   "nearest_airport": "Delhi (DEL)",
+   "highlights": [
+    "Taj Mahal sunrise",
+    "Qutub Minar",
+    "Hawa Mahal",
+    "Fatehpur Sikri"
+   ]
+  },
+  {
+   "slug": "sikkim",
+   "name": "Sikkim & Darjeeling",
+   "region": "india",
+   "area": "Sikkim · West Bengal",
+   "tagline": "Monasteries & Kanchenjunga views",
+   "description": "Tsomgo Lake, Nathula Pass, the toy train of Darjeeling and sunrise over Kanchenjunga at Tiger Hill.",
+   "image": "1544735716-392fe2489ffa",
+   "best_time": "March – June, October – December",
+   "ideal_duration": "6 – 8 days",
+   "nearest_airport": "Bagdogra (IXB)",
+   "highlights": [
+    "Tiger Hill sunrise",
+    "Tsomgo Lake",
+    "Toy train",
+    "Rumtek Monastery"
+   ]
+  },
+  {
+   "slug": "punjab",
+   "name": "Amritsar",
+   "region": "india",
+   "area": "Punjab",
+   "tagline": "Golden Temple & Wagah",
+   "description": "Seva and langar at Harmandir Sahib, the Wagah border ceremony and Punjabi food like nowhere else.",
+   "image": "1588096344356-9b497caeeb64",
+   "best_time": "October – March",
+   "ideal_duration": "2 – 3 days",
+   "nearest_airport": "Amritsar (ATQ)",
+   "highlights": [
+    "Golden Temple",
+    "Wagah Border",
+    "Jallianwala Bagh",
+    "Partition Museum"
+   ]
+  },
+  {
+   "slug": "dubai",
+   "name": "Dubai",
+   "region": "international",
+   "area": "United Arab Emirates",
+   "tagline": "Skylines, souks & dunes",
+   "description": "Burj Khalifa, desert safari with BBQ dinner, Dhow cruise and a day in Abu Dhabi.",
+   "image": "1512453979798-5ea266f8880c",
+   "best_time": "November – March",
+   "ideal_duration": "5 – 6 days",
+   "nearest_airport": "Dubai (DXB)",
+   "highlights": [
+    "Burj Khalifa 124th floor",
+    "Desert safari",
+    "Dhow cruise",
+    "BAPS Mandir, Abu Dhabi"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "bali",
+   "name": "Bali",
+   "region": "international",
+   "area": "Indonesia",
+   "tagline": "Temples, rice terraces & villas",
+   "description": "Private pool villas in Ubud, Tanah Lot at sunset and Nusa Penida island. The honeymooners' favourite.",
+   "image": "1537996194471-e657df975ab4",
+   "best_time": "April – October",
+   "ideal_duration": "6 – 7 days",
+   "nearest_airport": "Denpasar (DPS)",
+   "highlights": [
+    "Ubud pool villa",
+    "Tanah Lot",
+    "Nusa Penida",
+    "Kintamani volcano"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "thailand",
+   "name": "Thailand",
+   "region": "international",
+   "area": "Thailand",
+   "tagline": "Islands, temples & street food",
+   "description": "Phuket's beaches, Phi Phi and Krabi islands, and Bangkok's temples and night markets.",
+   "image": "1552465011-b4e21bf6e79a",
+   "best_time": "November – April",
+   "ideal_duration": "5 – 7 days",
+   "nearest_airport": "Phuket (HKT) / Bangkok (BKK)",
+   "highlights": [
+    "Phi Phi island tour",
+    "Krabi 4-island hop",
+    "Grand Palace",
+    "Safari World"
+   ]
+  },
+  {
+   "slug": "singapore",
+   "name": "Singapore",
+   "region": "international",
+   "area": "Singapore",
+   "tagline": "The city of the future",
+   "description": "Gardens by the Bay, Universal Studios, Sentosa and Marina Bay Sands. A great choice for families.",
+   "image": "1525625293386-3f8f99389edd",
+   "best_time": "All year",
+   "ideal_duration": "4 – 6 days",
+   "nearest_airport": "Changi (SIN)",
+   "highlights": [
+    "Universal Studios",
+    "Gardens by the Bay",
+    "Sentosa",
+    "Night Safari"
+   ]
+  },
+  {
+   "slug": "vietnam",
+   "name": "Vietnam",
+   "region": "international",
+   "area": "Vietnam",
+   "tagline": "Ha Long Bay & lantern towns",
+   "description": "Overnight cruise on Ha Long Bay, the lantern-lit old town of Hoi An and the Golden Bridge at Ba Na Hills.",
+   "image": "1528127269322-539801943592",
+   "best_time": "October – April",
+   "ideal_duration": "7 – 9 days",
+   "nearest_airport": "Hanoi (HAN) / Da Nang (DAD)",
+   "highlights": [
+    "Ha Long Bay cruise",
+    "Hoi An old town",
+    "Golden Bridge",
+    "Cu Chi tunnels"
+   ],
+   "is_featured": true
+  },
+  {
+   "slug": "maldives",
+   "name": "Maldives",
+   "region": "international",
+   "area": "Maldives",
+   "tagline": "Overwater villas & lagoons",
+   "description": "Private water villas, house reefs for snorkelling and candlelight dinners on a sandbank.",
+   "image": "1514282401047-d79a71a590e8",
+   "best_time": "November – April",
+   "ideal_duration": "4 – 5 days",
+   "nearest_airport": "Malé (MLE)",
+   "highlights": [
+    "Water villa",
+    "Speedboat transfers",
+    "Snorkelling",
+    "Sandbank dinner"
+   ]
+  },
+  {
+   "slug": "bhutan",
+   "name": "Bhutan",
+   "region": "international",
+   "area": "Bhutan",
+   "tagline": "The land of happiness",
+   "description": "Tiger's Nest monastery, Punakha Dzong and the calm of the last Himalayan kingdom.",
+   "image": "1578556881786-851d4b79cb73",
+   "best_time": "March – May, September – November",
+   "ideal_duration": "6 – 8 days",
+   "nearest_airport": "Paro (PBH)",
+   "highlights": [
+    "Tiger's Nest hike",
+    "Punakha Dzong",
+    "Dochula Pass",
+    "Buddha Dordenma"
+   ]
+  },
+  {
+   "slug": "europe",
+   "name": "Europe",
+   "region": "international",
+   "area": "France · Switzerland · Italy",
+   "tagline": "Alps, art & old towns",
+   "description": "Paris, Swiss Alps at Titlis and Jungfraujoch, Venice gondolas, with Indian meals throughout.",
+   "image": "1530122037265-a5f1f91d3b99",
+   "best_time": "April – October",
+   "ideal_duration": "10 – 14 days",
+   "nearest_airport": "Paris (CDG) / Zurich (ZRH)",
+   "highlights": [
+    "Eiffel Tower",
+    "Jungfraujoch",
+    "Mount Titlis",
+    "Venice gondola"
+   ],
+   "is_featured": true
+  }
+ ],
+ "packages": [
+  {
+   "slug": "kashmir-paradise-6-days",
+   "code": "HH-KSH-06",
+   "title": "Kashmir – Paradise on Earth",
+   "summary": "Houseboat night on Dal Lake, Gulmarg Gondola, Pahalgam valleys and Sonmarg's glaciers in one relaxed week, perfect for couples and families.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "honeymoon",
+    "family",
+    "hill-station"
+   ],
+   "destinations": [
+    "kashmir"
+   ],
+   "duration_days": 6,
+   "duration_nights": 5,
+   "route": [
+    "Srinagar",
+    "Gulmarg",
+    "Pahalgam",
+    "Sonmarg"
+   ],
+   "start_city": "Srinagar",
+   "highlights": [
+    "Night on a deluxe houseboat",
+    "Gulmarg Gondola Phase 1",
+    "Shikara ride on Dal Lake",
+    "Betaab & Aru valley",
+    "Mughal Gardens"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 19999,
+   "original_price": 24999,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 312,
+   "is_bestseller": true,
+   "is_featured_of_month": true,
+   "images": [
+    "1595815771614-ade9d652a65d",
+    "1506905925346-21bda4d32df4",
+    "1626621341517-bbf3d9990a23",
+    "1553856622-d1b352e9a211",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Srinagar · Shikara ride",
+     "description": "Meet our representative at Srinagar airport. Check in to a deluxe houseboat and enjoy a sunset shikara ride on Dal Lake past floating gardens.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Srinagar (Houseboat)"
+    },
+    {
+     "day": 2,
+     "title": "Srinagar → Gulmarg day trip",
+     "description": "Drive through apple orchards to Gulmarg, the 'meadow of flowers'. Ride the famous Gondola (Phase 1 included) and enjoy snow activities.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Srinagar"
+    },
+    {
+     "day": 3,
+     "title": "Srinagar → Pahalgam",
+     "description": "Visit the saffron fields of Pampore and Avantipura ruins en route to Pahalgam on the banks of the Lidder river.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Pahalgam"
+    },
+    {
+     "day": 4,
+     "title": "Pahalgam sightseeing",
+     "description": "Explore Betaab Valley, Aru Valley and Chandanwari by local union cab. Optional pony ride to Baisaran, 'Mini Switzerland'.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Pahalgam"
+    },
+    {
+     "day": 5,
+     "title": "Pahalgam → Sonmarg → Srinagar",
+     "description": "Day excursion to Sonmarg and Thajiwas glacier. Evening return to Srinagar and visit the Mughal Gardens.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Srinagar"
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "After breakfast, shop for dry fruits and pashmina, then transfer to Srinagar airport with sweet memories.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Srinagar",
+     "name": "New Golden Flower Houseboat",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Srinagar",
+     "name": "Hotel Royal Batoo",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Pahalgam",
+     "name": "Hotel Heevan Retreat",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "kashmir-paradise-6-days-2027-01-08",
+     "start_date": "2027-01-08",
+     "end_date": "2027-01-13",
+     "price_twin": 19999,
+     "price_triple": 18799,
+     "price_single": 27599,
+     "price_child": 14399,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "kashmir-paradise-6-days-2027-02-12",
+     "start_date": "2027-02-12",
+     "end_date": "2027-02-17",
+     "price_twin": 19999,
+     "price_triple": 18799,
+     "price_single": 27599,
+     "price_child": 14399,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "kashmir-paradise-6-days-2027-03-19",
+     "start_date": "2027-03-19",
+     "end_date": "2027-03-24",
+     "price_twin": 21199,
+     "price_triple": 19927,
+     "price_single": 29255,
+     "price_child": 15263,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashmir-paradise-6-days-2027-04-09",
+     "start_date": "2027-04-09",
+     "end_date": "2027-04-14",
+     "price_twin": 19999,
+     "price_triple": 18799,
+     "price_single": 27599,
+     "price_child": 14399,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    },
+    {
+     "id": "kashmir-paradise-6-days-2027-04-30",
+     "start_date": "2027-04-30",
+     "end_date": "2027-05-05",
+     "price_twin": 19999,
+     "price_triple": 18799,
+     "price_single": 27599,
+     "price_child": 14399,
+     "total_seats": 20,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashmir-paradise-6-days-2027-05-21",
+     "start_date": "2027-05-21",
+     "end_date": "2027-05-26",
+     "price_twin": 21199,
+     "price_triple": 19927,
+     "price_single": 29255,
+     "price_child": 15263,
+     "total_seats": 20,
+     "seats_left": 9,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "kashmir-group-tour-8-days",
+   "code": "HH-KSH-G08",
+   "title": "Kashmir Group Tour with Tour Manager",
+   "summary": "Our signature fixed-departure group tour with a Hanumant tour manager, a Maharaj cooking pure veg & Jain food, and AC coach travel.",
+   "region": "india",
+   "tour_type": "group",
+   "themes": [
+    "group-tour",
+    "family",
+    "senior-citizen"
+   ],
+   "destinations": [
+    "kashmir"
+   ],
+   "duration_days": 8,
+   "duration_nights": 7,
+   "route": [
+    "Srinagar",
+    "Gulmarg",
+    "Pahalgam",
+    "Sonmarg",
+    "Yusmarg"
+   ],
+   "start_city": "Srinagar",
+   "highlights": [
+    "Tour manager from day 1",
+    "Maharaj-cooked veg & Jain meals",
+    "All meals included",
+    "Yusmarg & Doodhpathri",
+    "Gondola Phase 1 & 2"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 42500,
+   "original_price": 47900,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 188,
+   "images": [
+    "1595815771614-ade9d652a65d",
+    "1626621341517-bbf3d9990a23",
+    "1506905925346-21bda4d32df4",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Mumbai / Ahmedabad → Srinagar",
+     "description": "Fly to Srinagar where your tour manager welcomes you. Evening shikara ride and welcome dinner.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Srinagar"
+    },
+    {
+     "day": 2,
+     "title": "Srinagar sightseeing",
+     "description": "Mughal Gardens (Nishat, Shalimar, Chashme Shahi), Shankaracharya temple and Hazratbal.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Srinagar"
+    },
+    {
+     "day": 3,
+     "title": "Gulmarg",
+     "description": "Full day in Gulmarg with Gondola Phase 1 & 2 tickets included.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Gulmarg"
+    },
+    {
+     "day": 4,
+     "title": "Gulmarg → Pahalgam",
+     "description": "Scenic drive via Pampore saffron fields to Pahalgam.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Pahalgam"
+    },
+    {
+     "day": 5,
+     "title": "Pahalgam valleys",
+     "description": "Betaab, Aru and Chandanwari valleys.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Pahalgam"
+    },
+    {
+     "day": 6,
+     "title": "Pahalgam → Sonmarg",
+     "description": "Drive to Sonmarg, the meadow of gold. Optional Zero Point excursion.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Sonmarg"
+    },
+    {
+     "day": 7,
+     "title": "Sonmarg → Srinagar via Yusmarg",
+     "description": "Visit Yusmarg's pine meadows and Doodhpathri. Farewell dinner on the houseboat.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Srinagar (Houseboat)"
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "description": "Transfer to the airport for your flight home.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return airfare from Mumbai / Ahmedabad",
+    "All meals by our Maharaj (pure veg / Jain)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Srinagar",
+     "name": "Hotel Grand Mumtaz",
+     "stars": 4,
+     "nights": 3
+    },
+    {
+     "city": "Gulmarg",
+     "name": "Hotel Pine Spring",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Pahalgam",
+     "name": "Hotel Pahalgam",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Sonmarg",
+     "name": "Sonmarg Glacier Resort",
+     "stars": 3,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "kashmir-group-tour-8-days-2027-04-04",
+     "start_date": "2027-04-04",
+     "end_date": "2027-04-11",
+     "price_twin": 42500,
+     "price_triple": 39950,
+     "price_single": 58650,
+     "price_child": 30600,
+     "total_seats": 36,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-04-18",
+     "start_date": "2027-04-18",
+     "end_date": "2027-04-25",
+     "price_twin": 42500,
+     "price_triple": 39950,
+     "price_single": 58650,
+     "price_child": 30600,
+     "total_seats": 36,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-05-02",
+     "start_date": "2027-05-02",
+     "end_date": "2027-05-09",
+     "price_twin": 45050,
+     "price_triple": 42347,
+     "price_single": 62169,
+     "price_child": 32436,
+     "total_seats": 36,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-05-16",
+     "start_date": "2027-05-16",
+     "end_date": "2027-05-23",
+     "price_twin": 42500,
+     "price_triple": 39950,
+     "price_single": 58650,
+     "price_child": 30600,
+     "total_seats": 36,
+     "seats_left": 9,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-05-30",
+     "start_date": "2027-05-30",
+     "end_date": "2027-06-06",
+     "price_twin": 42500,
+     "price_triple": 39950,
+     "price_single": 58650,
+     "price_child": 30600,
+     "total_seats": 36,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-06-13",
+     "start_date": "2027-06-13",
+     "end_date": "2027-06-20",
+     "price_twin": 45050,
+     "price_triple": 42347,
+     "price_single": 62169,
+     "price_child": 32436,
+     "total_seats": 36,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "kashmir-group-tour-8-days-2027-10-03",
+     "start_date": "2027-10-03",
+     "end_date": "2027-10-10",
+     "price_twin": 42500,
+     "price_triple": 39950,
+     "price_single": 58650,
+     "price_child": 30600,
+     "total_seats": 36,
+     "seats_left": 11,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "leh-ladakh-adventure-8-days",
+   "code": "HH-LDK-08",
+   "title": "Leh Ladakh – Lakes & High Passes",
+   "summary": "Pangong under the stars, Nubra's double-humped camels and Khardung La on a well-acclimatised itinerary with oxygen support.",
+   "region": "india",
+   "tour_type": "group",
+   "themes": [
+    "adventure",
+    "group-tour"
+   ],
+   "destinations": [
+    "ladakh"
+   ],
+   "duration_days": 8,
+   "duration_nights": 7,
+   "route": [
+    "Leh",
+    "Nubra",
+    "Turtuk",
+    "Pangong",
+    "Leh"
+   ],
+   "start_city": "Leh",
+   "highlights": [
+    "Camp night at Pangong",
+    "Khardung La & Chang La",
+    "Turtuk village",
+    "Oxygen cylinders in every vehicle",
+    "Inner line permits handled"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 34999,
+   "original_price": 39999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 141,
+   "is_bestseller": true,
+   "images": [
+    "1581793745862-99fde7fa73d2",
+    "1506905925346-21bda4d32df4",
+    "1544735716-392fe2489ffa",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Leh · Acclimatise",
+     "description": "Rest is essential today. Evening stroll to Leh market and Shanti Stupa.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Leh"
+    },
+    {
+     "day": 2,
+     "title": "Leh local sightseeing",
+     "description": "Hall of Fame, Magnetic Hill, Gurudwara Pathar Sahib and Sangam of Indus & Zanskar.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Leh"
+    },
+    {
+     "day": 3,
+     "title": "Leh → Nubra via Khardung La",
+     "description": "Cross one of the world's highest motorable passes to Nubra. Camel safari at Hunder dunes.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Nubra (Camp)"
+    },
+    {
+     "day": 4,
+     "title": "Turtuk excursion",
+     "description": "Visit Turtuk, a Balti village near the LoC with apricot orchards.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Nubra"
+    },
+    {
+     "day": 5,
+     "title": "Nubra → Pangong via Shyok",
+     "description": "Drive along the Shyok river to the blue waters of Pangong Tso.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Pangong (Camp)"
+    },
+    {
+     "day": 6,
+     "title": "Pangong → Leh via Chang La",
+     "description": "Sunrise at the lake, then back to Leh over Chang La.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Leh"
+    },
+    {
+     "day": 7,
+     "title": "Monastery trail",
+     "description": "Thiksey, Hemis and Shey monasteries.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Leh"
+    },
+    {
+     "day": 8,
+     "title": "Departure",
+     "description": "Transfer to Leh airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "Inner line permits & environment fees",
+    "Oxygen cylinder in vehicle"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Leh",
+     "name": "The Grand Dragon Ladakh",
+     "stars": 5,
+     "nights": 4
+    },
+    {
+     "city": "Nubra",
+     "name": "Royal Camp Hunder",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Pangong",
+     "name": "Pangong Retreat Camp",
+     "stars": 3,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-05-15",
+     "start_date": "2027-05-15",
+     "end_date": "2027-05-22",
+     "price_twin": 34999,
+     "price_triple": 32899,
+     "price_single": 48299,
+     "price_child": 25199,
+     "total_seats": 26,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-06-05",
+     "start_date": "2027-06-05",
+     "end_date": "2027-06-12",
+     "price_twin": 34999,
+     "price_triple": 32899,
+     "price_single": 48299,
+     "price_child": 25199,
+     "total_seats": 26,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-06-19",
+     "start_date": "2027-06-19",
+     "end_date": "2027-06-26",
+     "price_twin": 37099,
+     "price_triple": 34873,
+     "price_single": 51197,
+     "price_child": 26711,
+     "total_seats": 26,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-07-03",
+     "start_date": "2027-07-03",
+     "end_date": "2027-07-10",
+     "price_twin": 34999,
+     "price_triple": 32899,
+     "price_single": 48299,
+     "price_child": 25199,
+     "total_seats": 26,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-08-07",
+     "start_date": "2027-08-07",
+     "end_date": "2027-08-14",
+     "price_twin": 34999,
+     "price_triple": 32899,
+     "price_single": 48299,
+     "price_child": 25199,
+     "total_seats": 26,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "leh-ladakh-adventure-8-days-2027-09-04",
+     "start_date": "2027-09-04",
+     "end_date": "2027-09-11",
+     "price_twin": 37099,
+     "price_triple": 34873,
+     "price_single": 51197,
+     "price_child": 26711,
+     "total_seats": 26,
+     "seats_left": 14,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "shimla-manali-honeymoon-7-days",
+   "code": "HH-HIM-07",
+   "title": "Shimla Manali Honeymoon Special",
+   "summary": "Candle-light dinner, flower bed decoration and Solang snow adventures. A romantic Himachal escape with a private cab throughout.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "honeymoon",
+    "hill-station"
+   ],
+   "destinations": [
+    "himachal"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Chandigarh",
+    "Shimla",
+    "Kullu",
+    "Manali",
+    "Chandigarh"
+   ],
+   "start_city": "Chandigarh",
+   "highlights": [
+    "Candle-light dinner",
+    "Honeymoon cake & bed decoration",
+    "Atal Tunnel & Sissu",
+    "Solang Valley",
+    "Kufri & Mall Road"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "mixed",
+   "base_price": 17499,
+   "original_price": 21999,
+   "price_unit": "per_person_twin",
+   "rating": 4.7,
+   "rating_count": 256,
+   "images": [
+    "1605649487212-47bdab064df7",
+    "1626621341517-bbf3d9990a23",
+    "1506905925346-21bda4d32df4",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Chandigarh → Shimla",
+     "description": "Scenic drive up to Shimla. Evening on Mall Road and The Ridge.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Shimla"
+    },
+    {
+     "day": 2,
+     "title": "Kufri & Shimla",
+     "description": "Kufri's fun world, Jakhu temple and Christ Church.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Shimla"
+    },
+    {
+     "day": 3,
+     "title": "Shimla → Manali via Kullu",
+     "description": "Drive along the Beas, river rafting option at Kullu.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Manali"
+    },
+    {
+     "day": 4,
+     "title": "Solang Valley",
+     "description": "Paragliding, ropeway and snow activities at Solang.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Manali"
+    },
+    {
+     "day": 5,
+     "title": "Atal Tunnel & Sissu",
+     "description": "Drive through the Atal Tunnel to Sissu waterfall in Lahaul.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Manali"
+    },
+    {
+     "day": 6,
+     "title": "Manali local",
+     "description": "Hadimba temple, Vashisht hot springs and old Manali cafés. Candle-light dinner.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Manali"
+    },
+    {
+     "day": 7,
+     "title": "Manali → Chandigarh",
+     "description": "Drive back for your onward journey.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "Candle-light dinner & honeymoon cake"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Shimla",
+     "name": "Hotel Willow Banks",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Manali",
+     "name": "Span Resort & Spa",
+     "stars": 5,
+     "nights": 4
+    }
+   ],
+   "departures": [
+    {
+     "id": "shimla-manali-honeymoon-7-days-2027-01-15",
+     "start_date": "2027-01-15",
+     "end_date": "2027-01-21",
+     "price_twin": 17499,
+     "price_triple": 16449,
+     "price_single": 24149,
+     "price_child": 12599,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "shimla-manali-honeymoon-7-days-2027-02-05",
+     "start_date": "2027-02-05",
+     "end_date": "2027-02-11",
+     "price_twin": 17499,
+     "price_triple": 16449,
+     "price_single": 24149,
+     "price_child": 12599,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "shimla-manali-honeymoon-7-days-2027-02-26",
+     "start_date": "2027-02-26",
+     "end_date": "2027-03-04",
+     "price_twin": 18549,
+     "price_triple": 17436,
+     "price_single": 25598,
+     "price_child": 13355,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "shimla-manali-honeymoon-7-days-2027-03-12",
+     "start_date": "2027-03-12",
+     "end_date": "2027-03-18",
+     "price_twin": 17499,
+     "price_triple": 16449,
+     "price_single": 24149,
+     "price_child": 12599,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "shimla-manali-honeymoon-7-days-2027-04-16",
+     "start_date": "2027-04-16",
+     "end_date": "2027-04-22",
+     "price_twin": 17499,
+     "price_triple": 16449,
+     "price_single": 24149,
+     "price_child": 12599,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "royal-rajasthan-8-days",
+   "code": "HH-RAJ-08",
+   "title": "Royal Rajasthan – Jaipur to Jaisalmer",
+   "summary": "Live like royalty in heritage havelis, watch the sun set over Lake Pichola and sleep in a luxury desert camp at Sam dunes.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "heritage",
+    "family"
+   ],
+   "destinations": [
+    "rajasthan"
+   ],
+   "duration_days": 8,
+   "duration_nights": 7,
+   "route": [
+    "Jaipur",
+    "Jodhpur",
+    "Jaisalmer",
+    "Udaipur"
+   ],
+   "start_city": "Jaipur",
+   "highlights": [
+    "Heritage haveli stays",
+    "Desert camp with folk night",
+    "Amber Fort",
+    "Lake Pichola boat ride",
+    "Mehrangarh Fort"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 27999,
+   "original_price": 33500,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 174,
+   "images": [
+    "1599661046289-e31897846e41",
+    "1477587458883-47145ed94245",
+    "1615836245337-f5b9b2303f10",
+    "1548013146-72479768bada"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Jaipur",
+     "description": "Check in and visit Birla Mandir and Chokhi Dhani village for a Rajasthani thali.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Jaipur"
+    },
+    {
+     "day": 2,
+     "title": "Jaipur sightseeing",
+     "description": "Amber Fort, Hawa Mahal, City Palace and Jantar Mantar.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Jaipur"
+    },
+    {
+     "day": 3,
+     "title": "Jaipur → Jodhpur",
+     "description": "Drive to the Blue City. Evening at Clock Tower market.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Jodhpur"
+    },
+    {
+     "day": 4,
+     "title": "Jodhpur → Jaisalmer",
+     "description": "Mehrangarh Fort in the morning, then drive to the golden city.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Jaisalmer"
+    },
+    {
+     "day": 5,
+     "title": "Jaisalmer · Desert camp",
+     "description": "Sonar Qila and Patwon ki Haveli. Evening camel safari, folk dance and dinner at Sam dunes.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Sam (Desert camp)"
+    },
+    {
+     "day": 6,
+     "title": "Jaisalmer → Udaipur",
+     "description": "Long scenic drive to the city of lakes.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Udaipur"
+    },
+    {
+     "day": 7,
+     "title": "Udaipur",
+     "description": "City Palace, Saheliyon ki Bari and a sunset boat ride on Lake Pichola.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Udaipur"
+    },
+    {
+     "day": 8,
+     "title": "Departure",
+     "description": "Transfer to Udaipur airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Jaipur",
+     "name": "Shahpura House",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Jodhpur",
+     "name": "Ratan Vilas",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Jaisalmer",
+     "name": "Suryagarh / Desert Camp",
+     "stars": 5,
+     "nights": 2
+    },
+    {
+     "city": "Udaipur",
+     "name": "Fateh Garh",
+     "stars": 5,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "royal-rajasthan-8-days-2027-01-10",
+     "start_date": "2027-01-10",
+     "end_date": "2027-01-17",
+     "price_twin": 27999,
+     "price_triple": 26319,
+     "price_single": 38639,
+     "price_child": 20159,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "royal-rajasthan-8-days-2027-01-24",
+     "start_date": "2027-01-24",
+     "end_date": "2027-01-31",
+     "price_twin": 27999,
+     "price_triple": 26319,
+     "price_single": 38639,
+     "price_child": 20159,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "royal-rajasthan-8-days-2027-02-14",
+     "start_date": "2027-02-14",
+     "end_date": "2027-02-21",
+     "price_twin": 29679,
+     "price_triple": 27898,
+     "price_single": 40957,
+     "price_child": 21369,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "royal-rajasthan-8-days-2027-03-07",
+     "start_date": "2027-03-07",
+     "end_date": "2027-03-14",
+     "price_twin": 27999,
+     "price_triple": 26319,
+     "price_single": 38639,
+     "price_child": 20159,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "royal-rajasthan-8-days-2027-10-17",
+     "start_date": "2027-10-17",
+     "end_date": "2027-10-24",
+     "price_twin": 27999,
+     "price_triple": 26319,
+     "price_single": 38639,
+     "price_child": 20159,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    },
+    {
+     "id": "royal-rajasthan-8-days-2027-11-07",
+     "start_date": "2027-11-07",
+     "end_date": "2027-11-14",
+     "price_twin": 29679,
+     "price_triple": 27898,
+     "price_single": 40957,
+     "price_child": 21369,
+     "total_seats": 20,
+     "seats_left": 3,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "kerala-backwaters-6-days",
+   "code": "HH-KER-06",
+   "title": "Kerala – Munnar, Thekkady & Houseboat",
+   "summary": "Mist-covered tea estates, spice plantations, Periyar wildlife and a private houseboat night drifting through Alleppey's backwaters.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "honeymoon",
+    "family",
+    "hill-station"
+   ],
+   "destinations": [
+    "kerala"
+   ],
+   "duration_days": 6,
+   "duration_nights": 5,
+   "route": [
+    "Kochi",
+    "Munnar",
+    "Thekkady",
+    "Alleppey"
+   ],
+   "start_city": "Kochi",
+   "highlights": [
+    "Private AC houseboat",
+    "Tea museum & estates",
+    "Periyar boating",
+    "Spice plantation walk",
+    "Kathakali show"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 21999,
+   "original_price": 26499,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 205,
+   "is_bestseller": true,
+   "images": [
+    "1602216056096-3b40cc0c9944",
+    "1593693397690-362cb9666fc2",
+    "1506461883276-594a12b11cf3",
+    "1625505826533-5c80aca7d157"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Kochi → Munnar",
+     "description": "Drive past Cheeyappara and Valara waterfalls into tea country.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Munnar"
+    },
+    {
+     "day": 2,
+     "title": "Munnar sightseeing",
+     "description": "Eravikulam National Park, tea museum, Mattupetty dam and Echo Point.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Munnar"
+    },
+    {
+     "day": 3,
+     "title": "Munnar → Thekkady",
+     "description": "Spice plantation walk and evening Kathakali / Kalaripayattu show.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Thekkady"
+    },
+    {
+     "day": 4,
+     "title": "Thekkady → Alleppey houseboat",
+     "description": "Board your private houseboat and cruise the backwaters with all meals on board.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Houseboat"
+    },
+    {
+     "day": 5,
+     "title": "Alleppey → Kochi",
+     "description": "Fort Kochi, Chinese fishing nets and Jew Town.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Kochi"
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Transfer to Kochi airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "All meals on the houseboat"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Munnar",
+     "name": "Tea Valley Resort",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Thekkady",
+     "name": "Spice Village",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Alleppey",
+     "name": "Premium AC houseboat",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Kochi",
+     "name": "Crowne Plaza",
+     "stars": 5,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "kerala-backwaters-6-days-2027-01-06",
+     "start_date": "2027-01-06",
+     "end_date": "2027-01-11",
+     "price_twin": 21999,
+     "price_triple": 20679,
+     "price_single": 30359,
+     "price_child": 15839,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "kerala-backwaters-6-days-2027-01-27",
+     "start_date": "2027-01-27",
+     "end_date": "2027-02-01",
+     "price_twin": 21999,
+     "price_triple": 20679,
+     "price_single": 30359,
+     "price_child": 15839,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kerala-backwaters-6-days-2027-02-17",
+     "start_date": "2027-02-17",
+     "end_date": "2027-02-22",
+     "price_twin": 23319,
+     "price_triple": 21920,
+     "price_single": 32180,
+     "price_child": 16790,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    },
+    {
+     "id": "kerala-backwaters-6-days-2027-03-10",
+     "start_date": "2027-03-10",
+     "end_date": "2027-03-15",
+     "price_twin": 21999,
+     "price_triple": 20679,
+     "price_single": 30359,
+     "price_child": 15839,
+     "total_seats": 20,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kerala-backwaters-6-days-2027-09-15",
+     "start_date": "2027-09-15",
+     "end_date": "2027-09-20",
+     "price_twin": 21999,
+     "price_triple": 20679,
+     "price_single": 30359,
+     "price_child": 15839,
+     "total_seats": 20,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "kerala-backwaters-6-days-2027-10-06",
+     "start_date": "2027-10-06",
+     "end_date": "2027-10-11",
+     "price_twin": 23319,
+     "price_triple": 21920,
+     "price_single": 32180,
+     "price_child": 16790,
+     "total_seats": 20,
+     "seats_left": 17,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "char-dham-yatra-11-days",
+   "code": "HH-CDY-11",
+   "title": "Char Dham Yatra by Road",
+   "summary": "Yamunotri, Gangotri, Kedarnath and Badrinath with VIP darshan help, a tour manager, pure veg meals and an optional helicopter to Kedarnath.",
+   "region": "india",
+   "tour_type": "group",
+   "themes": [
+    "pilgrimage",
+    "senior-citizen",
+    "group-tour"
+   ],
+   "destinations": [
+    "char-dham"
+   ],
+   "duration_days": 11,
+   "duration_nights": 10,
+   "route": [
+    "Haridwar",
+    "Barkot",
+    "Uttarkashi",
+    "Guptkashi",
+    "Badrinath",
+    "Rishikesh"
+   ],
+   "start_city": "Haridwar",
+   "highlights": [
+    "All four dhams",
+    "Ganga aarti at Har ki Pauri",
+    "Kedarnath helicopter option",
+    "Doctor-on-call & oxygen",
+    "Pure satvik food"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 38500,
+   "original_price": 42999,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 423,
+   "is_bestseller": true,
+   "images": [
+    "1612438214708-f428a707dd4e",
+    "1506905925346-21bda4d32df4",
+    "1571536802807-30451e3955d8",
+    "1544735716-392fe2489ffa"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Haridwar",
+     "description": "Meet the group. Evening Ganga aarti at Har ki Pauri.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Haridwar"
+    },
+    {
+     "day": 2,
+     "title": "Haridwar → Barkot",
+     "description": "Drive via Mussoorie and Kempty Falls.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Barkot"
+    },
+    {
+     "day": 3,
+     "title": "Yamunotri darshan",
+     "description": "Trek / pony / doli to Yamunotri temple. Holy dip in Surya Kund.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Barkot"
+    },
+    {
+     "day": 4,
+     "title": "Barkot → Uttarkashi",
+     "description": "Visit Kashi Vishwanath temple, Uttarkashi.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Uttarkashi"
+    },
+    {
+     "day": 5,
+     "title": "Gangotri darshan",
+     "description": "Day trip to Gangotri, the origin of the holy Ganga.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Uttarkashi"
+    },
+    {
+     "day": 6,
+     "title": "Uttarkashi → Guptkashi",
+     "description": "Drive along the Mandakini river.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Guptkashi"
+    },
+    {
+     "day": 7,
+     "title": "Kedarnath darshan",
+     "description": "Trek or helicopter to Kedarnath. Evening aarti.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Kedarnath"
+    },
+    {
+     "day": 8,
+     "title": "Kedarnath → Guptkashi",
+     "description": "Morning darshan, then return to Guptkashi.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Guptkashi"
+    },
+    {
+     "day": 9,
+     "title": "Guptkashi → Badrinath",
+     "description": "Drive via Joshimath. Evening darshan at Badrinath.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Badrinath"
+    },
+    {
+     "day": 10,
+     "title": "Mana village → Rishikesh",
+     "description": "Visit Mana, the last Indian village, then drive to Rishikesh.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Rishikesh"
+    },
+    {
+     "day": 11,
+     "title": "Departure",
+     "description": "Ram Jhula and Laxman Jhula, then drop at Haridwar / Dehradun.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "All meals: pure satvik veg / Jain",
+    "Accommodation in handpicked hotels on twin sharing",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "Yatra registration assistance"
+   ],
+   "exclusions": [
+    "Helicopter tickets (on request)",
+    "Pony / doli / palki charges",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Haridwar",
+     "name": "Hotel Ganga Lahari",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Barkot",
+     "name": "Camp Yamunotri",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Uttarkashi",
+     "name": "Hotel Shivlinga",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Guptkashi",
+     "name": "Hotel Mandakini",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Kedarnath",
+     "name": "GMVN cottages",
+     "stars": 3,
+     "nights": 1
+    },
+    {
+     "city": "Badrinath",
+     "name": "Hotel Sarovar Portico",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Rishikesh",
+     "name": "Aloha on the Ganges",
+     "stars": 4,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "char-dham-yatra-11-days-2027-05-08",
+     "start_date": "2027-05-08",
+     "end_date": "2027-05-18",
+     "price_twin": 38500,
+     "price_triple": 36190,
+     "price_single": 53130,
+     "price_child": 27720,
+     "total_seats": 36,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-05-18",
+     "start_date": "2027-05-18",
+     "end_date": "2027-05-28",
+     "price_twin": 38500,
+     "price_triple": 36190,
+     "price_single": 53130,
+     "price_child": 27720,
+     "total_seats": 36,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-05-28",
+     "start_date": "2027-05-28",
+     "end_date": "2027-06-07",
+     "price_twin": 40810,
+     "price_triple": 38361,
+     "price_single": 56318,
+     "price_child": 29383,
+     "total_seats": 36,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-06-07",
+     "start_date": "2027-06-07",
+     "end_date": "2027-06-17",
+     "price_twin": 38500,
+     "price_triple": 36190,
+     "price_single": 53130,
+     "price_child": 27720,
+     "total_seats": 36,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-09-15",
+     "start_date": "2027-09-15",
+     "end_date": "2027-09-25",
+     "price_twin": 38500,
+     "price_triple": 36190,
+     "price_single": 53130,
+     "price_child": 27720,
+     "total_seats": 36,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-09-25",
+     "start_date": "2027-09-25",
+     "end_date": "2027-10-05",
+     "price_twin": 40810,
+     "price_triple": 38361,
+     "price_single": 56318,
+     "price_child": 29383,
+     "total_seats": 36,
+     "seats_left": 9,
+     "status": "filling_fast"
+    },
+    {
+     "id": "char-dham-yatra-11-days-2027-10-05",
+     "start_date": "2027-10-05",
+     "end_date": "2027-10-15",
+     "price_twin": 38500,
+     "price_triple": 36190,
+     "price_single": 53130,
+     "price_child": 27720,
+     "total_seats": 36,
+     "seats_left": 17,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "do-dham-kedarnath-badrinath-6-days",
+   "code": "HH-DDY-06",
+   "title": "Do Dham – Kedarnath & Badrinath",
+   "summary": "A shorter yatra covering Kedarnath and Badrinath, with Rishikesh and Devprayag sangam. Ideal for those with limited leave.",
+   "region": "india",
+   "tour_type": "group",
+   "themes": [
+    "pilgrimage",
+    "group-tour"
+   ],
+   "destinations": [
+    "char-dham"
+   ],
+   "duration_days": 6,
+   "duration_nights": 5,
+   "route": [
+    "Haridwar",
+    "Guptkashi",
+    "Kedarnath",
+    "Badrinath"
+   ],
+   "start_city": "Haridwar",
+   "highlights": [
+    "Kedarnath & Badrinath darshan",
+    "Devprayag sangam",
+    "Tour manager",
+    "Pure veg meals"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 22999,
+   "original_price": 25999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 162,
+   "images": [
+    "1612438214708-f428a707dd4e",
+    "1506905925346-21bda4d32df4",
+    "1544735716-392fe2489ffa"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Haridwar → Guptkashi",
+     "description": "Drive via Devprayag where Alaknanda and Bhagirathi meet.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Guptkashi"
+    },
+    {
+     "day": 2,
+     "title": "Kedarnath",
+     "description": "Trek or helicopter to Kedarnath for evening aarti.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Kedarnath"
+    },
+    {
+     "day": 3,
+     "title": "Kedarnath → Guptkashi",
+     "description": "Morning darshan and return.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Guptkashi"
+    },
+    {
+     "day": 4,
+     "title": "Guptkashi → Badrinath",
+     "description": "Drive via Joshimath.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Badrinath"
+    },
+    {
+     "day": 5,
+     "title": "Badrinath → Rishikesh",
+     "description": "Mana village, then descend to Rishikesh.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Rishikesh"
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Drop at Haridwar / Dehradun.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Helicopter tickets (on request)",
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Guptkashi",
+     "name": "Hotel Mandakini",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Kedarnath",
+     "name": "GMVN cottages",
+     "stars": 3,
+     "nights": 1
+    },
+    {
+     "city": "Badrinath",
+     "name": "Hotel Sarovar Portico",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Rishikesh",
+     "name": "Aloha on the Ganges",
+     "stars": 4,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "do-dham-kedarnath-badrinath-6-days-2027-05-10",
+     "start_date": "2027-05-10",
+     "end_date": "2027-05-15",
+     "price_twin": 22999,
+     "price_triple": 21619,
+     "price_single": 31739,
+     "price_child": 16559,
+     "total_seats": 30,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "do-dham-kedarnath-badrinath-6-days-2027-05-24",
+     "start_date": "2027-05-24",
+     "end_date": "2027-05-29",
+     "price_twin": 22999,
+     "price_triple": 21619,
+     "price_single": 31739,
+     "price_child": 16559,
+     "total_seats": 30,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "do-dham-kedarnath-badrinath-6-days-2027-06-07",
+     "start_date": "2027-06-07",
+     "end_date": "2027-06-12",
+     "price_twin": 24379,
+     "price_triple": 22916,
+     "price_single": 33643,
+     "price_child": 17553,
+     "total_seats": 30,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "do-dham-kedarnath-badrinath-6-days-2027-09-20",
+     "start_date": "2027-09-20",
+     "end_date": "2027-09-25",
+     "price_twin": 22999,
+     "price_triple": 21619,
+     "price_single": 31739,
+     "price_child": 16559,
+     "total_seats": 30,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "do-dham-kedarnath-badrinath-6-days-2027-10-04",
+     "start_date": "2027-10-04",
+     "end_date": "2027-10-09",
+     "price_twin": 22999,
+     "price_triple": 21619,
+     "price_single": 31739,
+     "price_child": 16559,
+     "total_seats": 30,
+     "seats_left": 0,
+     "status": "sold_out"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "kashi-ayodhya-prayagraj-5-days",
+   "code": "HH-KAP-05",
+   "title": "Kashi – Ayodhya – Prayagraj Yatra",
+   "summary": "Ganga aarti at Dashashwamedh, Kashi Vishwanath corridor, Ram Lalla darshan at Ayodhya and holy snan at Triveni Sangam.",
+   "region": "india",
+   "tour_type": "group",
+   "themes": [
+    "pilgrimage",
+    "senior-citizen",
+    "group-tour"
+   ],
+   "destinations": [
+    "varanasi"
+   ],
+   "duration_days": 5,
+   "duration_nights": 4,
+   "route": [
+    "Varanasi",
+    "Prayagraj",
+    "Ayodhya"
+   ],
+   "start_city": "Varanasi",
+   "highlights": [
+    "Ram Mandir darshan",
+    "Evening Ganga aarti from a boat",
+    "Triveni Sangam snan",
+    "Sarnath"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 15999,
+   "original_price": 18499,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 287,
+   "images": [
+    "1571536802807-30451e3955d8",
+    "1553856622-d1b352e9a211",
+    "1588096344356-9b497caeeb64"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Varanasi",
+     "description": "Evening boat ride and Ganga aarti at Dashashwamedh Ghat.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Varanasi"
+    },
+    {
+     "day": 2,
+     "title": "Kashi darshan",
+     "description": "Early morning boat ride, Kashi Vishwanath, Sankat Mochan and Sarnath.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Varanasi"
+    },
+    {
+     "day": 3,
+     "title": "Varanasi → Prayagraj",
+     "description": "Holy snan at Triveni Sangam, Hanuman temple and Anand Bhavan.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Prayagraj"
+    },
+    {
+     "day": 4,
+     "title": "Prayagraj → Ayodhya",
+     "description": "Shri Ram Janmabhoomi, Hanuman Garhi and Saryu aarti.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Ayodhya"
+    },
+    {
+     "day": 5,
+     "title": "Departure",
+     "description": "Transfer to Ayodhya / Lucknow airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Varanasi",
+     "name": "Hotel Ganges Grand",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Prayagraj",
+     "name": "Hotel Kanha Shyam",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Ayodhya",
+     "name": "Ramayana Hotel",
+     "stars": 4,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-01-12",
+     "start_date": "2027-01-12",
+     "end_date": "2027-01-16",
+     "price_twin": 15999,
+     "price_triple": 15039,
+     "price_single": 22079,
+     "price_child": 11519,
+     "total_seats": 36,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-01-26",
+     "start_date": "2027-01-26",
+     "end_date": "2027-01-30",
+     "price_twin": 15999,
+     "price_triple": 15039,
+     "price_single": 22079,
+     "price_child": 11519,
+     "total_seats": 36,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-02-09",
+     "start_date": "2027-02-09",
+     "end_date": "2027-02-13",
+     "price_twin": 16959,
+     "price_triple": 15941,
+     "price_single": 23403,
+     "price_child": 12210,
+     "total_seats": 36,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-02-23",
+     "start_date": "2027-02-23",
+     "end_date": "2027-02-27",
+     "price_twin": 15999,
+     "price_triple": 15039,
+     "price_single": 22079,
+     "price_child": 11519,
+     "total_seats": 36,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-03-09",
+     "start_date": "2027-03-09",
+     "end_date": "2027-03-13",
+     "price_twin": 15999,
+     "price_triple": 15039,
+     "price_single": 22079,
+     "price_child": 11519,
+     "total_seats": 36,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "kashi-ayodhya-prayagraj-5-days-2027-03-23",
+     "start_date": "2027-03-23",
+     "end_date": "2027-03-27",
+     "price_twin": 16959,
+     "price_triple": 15941,
+     "price_single": 23403,
+     "price_child": 12210,
+     "total_seats": 36,
+     "seats_left": 3,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "golden-triangle-5-days",
+   "code": "HH-GTR-05",
+   "title": "Golden Triangle – Delhi, Agra & Jaipur",
+   "summary": "Sunrise at the Taj Mahal, Mughal Delhi and the Pink City in five easy days. A classic for first-timers and families.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "heritage",
+    "family"
+   ],
+   "destinations": [
+    "golden-triangle",
+    "rajasthan"
+   ],
+   "duration_days": 5,
+   "duration_nights": 4,
+   "route": [
+    "Delhi",
+    "Agra",
+    "Jaipur"
+   ],
+   "start_city": "Delhi",
+   "highlights": [
+    "Taj Mahal at sunrise",
+    "Fatehpur Sikri",
+    "Amber Fort",
+    "Akshardham"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 16499,
+   "original_price": 19999,
+   "price_unit": "per_person_twin",
+   "rating": 4.7,
+   "rating_count": 133,
+   "images": [
+    "1564507592333-c60657eea523",
+    "1524492412937-b28074a5d7da",
+    "1548013146-72479768bada",
+    "1477587458883-47145ed94245"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Delhi",
+     "description": "Akshardham and its water show.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Delhi"
+    },
+    {
+     "day": 2,
+     "title": "Delhi → Agra",
+     "description": "Qutub Minar, India Gate, then drive on the expressway to Agra.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Agra"
+    },
+    {
+     "day": 3,
+     "title": "Agra → Jaipur",
+     "description": "Taj Mahal at sunrise, Agra Fort and Fatehpur Sikri.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Jaipur"
+    },
+    {
+     "day": 4,
+     "title": "Jaipur",
+     "description": "Amber Fort, Hawa Mahal, City Palace and Johari Bazaar.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Jaipur"
+    },
+    {
+     "day": 5,
+     "title": "Jaipur → Delhi",
+     "description": "Drive back to Delhi for departure.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Delhi",
+     "name": "The Lalit",
+     "stars": 5,
+     "nights": 1
+    },
+    {
+     "city": "Agra",
+     "name": "Courtyard by Marriott",
+     "stars": 5,
+     "nights": 1
+    },
+    {
+     "city": "Jaipur",
+     "name": "Hilton Jaipur",
+     "stars": 5,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "golden-triangle-5-days-2027-01-05",
+     "start_date": "2027-01-05",
+     "end_date": "2027-01-09",
+     "price_twin": 16499,
+     "price_triple": 15509,
+     "price_single": 22769,
+     "price_child": 11879,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "golden-triangle-5-days-2027-01-19",
+     "start_date": "2027-01-19",
+     "end_date": "2027-01-23",
+     "price_twin": 16499,
+     "price_triple": 15509,
+     "price_single": 22769,
+     "price_child": 11879,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "golden-triangle-5-days-2027-02-02",
+     "start_date": "2027-02-02",
+     "end_date": "2027-02-06",
+     "price_twin": 17489,
+     "price_triple": 16440,
+     "price_single": 24135,
+     "price_child": 12592,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "golden-triangle-5-days-2027-02-16",
+     "start_date": "2027-02-16",
+     "end_date": "2027-02-20",
+     "price_twin": 16499,
+     "price_triple": 15509,
+     "price_single": 22769,
+     "price_child": 11879,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "golden-triangle-5-days-2027-03-02",
+     "start_date": "2027-03-02",
+     "end_date": "2027-03-06",
+     "price_twin": 16499,
+     "price_triple": 15509,
+     "price_single": 22769,
+     "price_child": 11879,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "andaman-island-escape-6-days",
+   "code": "HH-AND-06",
+   "title": "Andaman Island Escape",
+   "summary": "Radhanagar beach at sunset, scuba diving at Havelock and the glass-bottom boat at Neil. Island-hopping by luxury cruise.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "beach",
+    "honeymoon",
+    "family"
+   ],
+   "destinations": [
+    "andaman"
+   ],
+   "duration_days": 6,
+   "duration_nights": 5,
+   "route": [
+    "Port Blair",
+    "Havelock",
+    "Neil Island"
+   ],
+   "start_city": "Port Blair",
+   "highlights": [
+    "Makruzz / Nautika cruise",
+    "Scuba dive at Havelock",
+    "Radhanagar sunset",
+    "Cellular Jail light show"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "mixed",
+   "base_price": 28999,
+   "original_price": 34999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 168,
+   "images": [
+    "1609766418204-94aae0ecfdfc",
+    "1589979481223-deb893043163",
+    "1625505826533-5c80aca7d157",
+    "1514282401047-d79a71a590e8"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Port Blair",
+     "description": "Corbyn's Cove and Cellular Jail light & sound show.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Port Blair"
+    },
+    {
+     "day": 2,
+     "title": "Port Blair → Havelock",
+     "description": "Luxury cruise to Havelock. Sunset at Radhanagar beach.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Havelock"
+    },
+    {
+     "day": 3,
+     "title": "Havelock",
+     "description": "Elephant beach snorkelling; optional scuba dive.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Havelock"
+    },
+    {
+     "day": 4,
+     "title": "Havelock → Neil",
+     "description": "Natural bridge and Laxmanpur beach.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Neil"
+    },
+    {
+     "day": 5,
+     "title": "Neil → Port Blair",
+     "description": "Glass-bottom boat at Bharatpur, cruise back.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Port Blair"
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Shopping at Aberdeen Bazaar, transfer to airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "Private cruise tickets between islands"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Port Blair",
+     "name": "Sea Shell",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Havelock",
+     "name": "Barefoot at Havelock",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Neil",
+     "name": "Summer Sands",
+     "stars": 3,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "andaman-island-escape-6-days-2027-01-14",
+     "start_date": "2027-01-14",
+     "end_date": "2027-01-19",
+     "price_twin": 28999,
+     "price_triple": 27259,
+     "price_single": 40019,
+     "price_child": 20879,
+     "total_seats": 20,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "andaman-island-escape-6-days-2027-02-11",
+     "start_date": "2027-02-11",
+     "end_date": "2027-02-16",
+     "price_twin": 28999,
+     "price_triple": 27259,
+     "price_single": 40019,
+     "price_child": 20879,
+     "total_seats": 20,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "andaman-island-escape-6-days-2027-03-11",
+     "start_date": "2027-03-11",
+     "end_date": "2027-03-16",
+     "price_twin": 30739,
+     "price_triple": 28895,
+     "price_single": 42420,
+     "price_child": 22132,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "andaman-island-escape-6-days-2027-04-08",
+     "start_date": "2027-04-08",
+     "end_date": "2027-04-13",
+     "price_twin": 28999,
+     "price_triple": 27259,
+     "price_single": 40019,
+     "price_child": 20879,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "andaman-island-escape-6-days-2027-11-11",
+     "start_date": "2027-11-11",
+     "end_date": "2027-11-16",
+     "price_twin": 28999,
+     "price_triple": 27259,
+     "price_single": 40019,
+     "price_child": 20879,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "goa-beach-break-4-days",
+   "code": "HH-GOA-04",
+   "title": "Goa Beach Break",
+   "summary": "A short, sunny break with a beach-side resort, North & South Goa tours and a sunset cruise on the Mandovi.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "beach",
+    "family"
+   ],
+   "destinations": [
+    "goa"
+   ],
+   "duration_days": 4,
+   "duration_nights": 3,
+   "route": [
+    "North Goa",
+    "Panjim",
+    "South Goa"
+   ],
+   "start_city": "Goa",
+   "highlights": [
+    "Beach-side resort",
+    "Mandovi sunset cruise",
+    "Old Goa churches",
+    "Water sports at Calangute"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "mixed",
+   "base_price": 11999,
+   "original_price": 14499,
+   "price_unit": "per_person_twin",
+   "rating": 4.6,
+   "rating_count": 97,
+   "images": [
+    "1512343879784-a960bf40e7f2",
+    "1625505826533-5c80aca7d157",
+    "1589979481223-deb893043163"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Goa",
+     "description": "Check in and relax at the beach.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "North Goa"
+    },
+    {
+     "day": 2,
+     "title": "North Goa",
+     "description": "Fort Aguada, Calangute, Baga and Anjuna. Sunset cruise.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "North Goa"
+    },
+    {
+     "day": 3,
+     "title": "South Goa",
+     "description": "Old Goa churches, Mangeshi temple, Colva beach.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "North Goa"
+    },
+    {
+     "day": 4,
+     "title": "Departure",
+     "description": "Transfer to the airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "North Goa",
+     "name": "Novotel Goa Resort",
+     "stars": 5,
+     "nights": 3
+    }
+   ],
+   "departures": [
+    {
+     "id": "goa-beach-break-4-days-2027-01-02",
+     "start_date": "2027-01-02",
+     "end_date": "2027-01-05",
+     "price_twin": 11999,
+     "price_triple": 11279,
+     "price_single": 16559,
+     "price_child": 8639,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "goa-beach-break-4-days-2027-01-23",
+     "start_date": "2027-01-23",
+     "end_date": "2027-01-26",
+     "price_twin": 11999,
+     "price_triple": 11279,
+     "price_single": 16559,
+     "price_child": 8639,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "goa-beach-break-4-days-2027-02-13",
+     "start_date": "2027-02-13",
+     "end_date": "2027-02-16",
+     "price_twin": 12719,
+     "price_triple": 11956,
+     "price_single": 17552,
+     "price_child": 9158,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "goa-beach-break-4-days-2027-03-06",
+     "start_date": "2027-03-06",
+     "end_date": "2027-03-09",
+     "price_twin": 11999,
+     "price_triple": 11279,
+     "price_single": 16559,
+     "price_child": 8639,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "goa-beach-break-4-days-2027-12-26",
+     "start_date": "2027-12-26",
+     "end_date": "2027-12-29",
+     "price_twin": 11999,
+     "price_triple": 11279,
+     "price_single": 16559,
+     "price_child": 8639,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "sikkim-darjeeling-7-days",
+   "code": "HH-SKM-07",
+   "title": "Sikkim & Darjeeling Highlights",
+   "summary": "Tsomgo Lake, Baba Mandir, Tiger Hill sunrise over Kanchenjunga and a joy ride on the UNESCO toy train.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "hill-station",
+    "family",
+    "honeymoon"
+   ],
+   "destinations": [
+    "sikkim"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Bagdogra",
+    "Gangtok",
+    "Pelling",
+    "Darjeeling"
+   ],
+   "start_city": "Bagdogra",
+   "highlights": [
+    "Tsomgo Lake & Baba Mandir",
+    "Tiger Hill sunrise",
+    "Toy train joy ride",
+    "Pelling skywalk"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 24499,
+   "original_price": 28999,
+   "price_unit": "per_person_twin",
+   "rating": 4.7,
+   "rating_count": 88,
+   "images": [
+    "1544735716-392fe2489ffa",
+    "1506905925346-21bda4d32df4",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Bagdogra → Gangtok",
+     "description": "Drive along the Teesta river to Gangtok.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Gangtok"
+    },
+    {
+     "day": 2,
+     "title": "Tsomgo Lake & Baba Mandir",
+     "description": "High-altitude lake excursion (Nathula on permit).",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Gangtok"
+    },
+    {
+     "day": 3,
+     "title": "Gangtok local",
+     "description": "Rumtek Monastery, Ropeway and MG Marg.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Gangtok"
+    },
+    {
+     "day": 4,
+     "title": "Gangtok → Pelling",
+     "description": "Rabdentse ruins and the glass skywalk.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Pelling"
+    },
+    {
+     "day": 5,
+     "title": "Pelling → Darjeeling",
+     "description": "Tea garden visit en route.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Darjeeling"
+    },
+    {
+     "day": 6,
+     "title": "Tiger Hill & toy train",
+     "description": "Sunrise over Kanchenjunga, Batasia Loop and toy train joy ride.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Darjeeling"
+    },
+    {
+     "day": 7,
+     "title": "Departure",
+     "description": "Transfer to Bagdogra.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Gangtok",
+     "name": "Mayfair Spa Resort",
+     "stars": 5,
+     "nights": 3
+    },
+    {
+     "city": "Pelling",
+     "name": "The Chumbi Mountain Retreat",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Darjeeling",
+     "name": "Cedar Inn",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "sikkim-darjeeling-7-days-2027-03-20",
+     "start_date": "2027-03-20",
+     "end_date": "2027-03-26",
+     "price_twin": 24499,
+     "price_triple": 23029,
+     "price_single": 33809,
+     "price_child": 17639,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "sikkim-darjeeling-7-days-2027-04-10",
+     "start_date": "2027-04-10",
+     "end_date": "2027-04-16",
+     "price_twin": 24499,
+     "price_triple": 23029,
+     "price_single": 33809,
+     "price_child": 17639,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "sikkim-darjeeling-7-days-2027-05-01",
+     "start_date": "2027-05-01",
+     "end_date": "2027-05-07",
+     "price_twin": 25969,
+     "price_triple": 24411,
+     "price_single": 35837,
+     "price_child": 18698,
+     "total_seats": 20,
+     "seats_left": 20,
+     "status": "open"
+    },
+    {
+     "id": "sikkim-darjeeling-7-days-2027-10-09",
+     "start_date": "2027-10-09",
+     "end_date": "2027-10-15",
+     "price_twin": 24499,
+     "price_triple": 23029,
+     "price_single": 33809,
+     "price_child": 17639,
+     "total_seats": 20,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "sikkim-darjeeling-7-days-2027-11-06",
+     "start_date": "2027-11-06",
+     "end_date": "2027-11-12",
+     "price_twin": 24499,
+     "price_triple": 23029,
+     "price_single": 33809,
+     "price_child": 17639,
+     "total_seats": 20,
+     "seats_left": 9,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "amritsar-dalhousie-dharamshala-7-days",
+   "code": "HH-PUN-07",
+   "title": "Amritsar, Dalhousie & Dharamshala",
+   "summary": "Golden Temple at dawn, the Wagah border ceremony, Khajjiar's 'Mini Switzerland' and Mcleodganj's Tibetan culture.",
+   "region": "india",
+   "tour_type": "private",
+   "themes": [
+    "family",
+    "pilgrimage",
+    "hill-station"
+   ],
+   "destinations": [
+    "punjab",
+    "himachal"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Amritsar",
+    "Dalhousie",
+    "Khajjiar",
+    "Dharamshala"
+   ],
+   "start_city": "Amritsar",
+   "highlights": [
+    "Golden Temple",
+    "Wagah Border ceremony",
+    "Khajjiar meadows",
+    "Dalai Lama temple"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 18999,
+   "original_price": 22499,
+   "price_unit": "per_person_twin",
+   "rating": 4.7,
+   "rating_count": 76,
+   "images": [
+    "1588096344356-9b497caeeb64",
+    "1605649487212-47bdab064df7",
+    "1626621341517-bbf3d9990a23"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Amritsar",
+     "description": "Golden Temple, Jallianwala Bagh, and Wagah border in the evening.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Amritsar"
+    },
+    {
+     "day": 2,
+     "title": "Amritsar → Dalhousie",
+     "description": "Morning at the Golden Temple, then drive to the hills.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dalhousie"
+    },
+    {
+     "day": 3,
+     "title": "Khajjiar",
+     "description": "Day trip to Khajjiar meadows and lake.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dalhousie"
+    },
+    {
+     "day": 4,
+     "title": "Dalhousie → Dharamshala",
+     "description": "Drive to the Dhauladhar range.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dharamshala"
+    },
+    {
+     "day": 5,
+     "title": "Mcleodganj",
+     "description": "Dalai Lama temple, Bhagsu Nag falls and the cricket stadium.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dharamshala"
+    },
+    {
+     "day": 6,
+     "title": "Dharamshala → Amritsar",
+     "description": "Return drive to Amritsar.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Amritsar"
+    },
+    {
+     "day": 7,
+     "title": "Departure",
+     "description": "Transfer to the airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Amritsar",
+     "name": "Hyatt Regency",
+     "stars": 5,
+     "nights": 2
+    },
+    {
+     "city": "Dalhousie",
+     "name": "Grand View Hotel",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Dharamshala",
+     "name": "Fortune Park Moksha",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "amritsar-dalhousie-dharamshala-7-days-2027-03-14",
+     "start_date": "2027-03-14",
+     "end_date": "2027-03-20",
+     "price_twin": 18999,
+     "price_triple": 17859,
+     "price_single": 26219,
+     "price_child": 13679,
+     "total_seats": 20,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "amritsar-dalhousie-dharamshala-7-days-2027-04-11",
+     "start_date": "2027-04-11",
+     "end_date": "2027-04-17",
+     "price_twin": 18999,
+     "price_triple": 17859,
+     "price_single": 26219,
+     "price_child": 13679,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "amritsar-dalhousie-dharamshala-7-days-2027-05-09",
+     "start_date": "2027-05-09",
+     "end_date": "2027-05-15",
+     "price_twin": 20139,
+     "price_triple": 18931,
+     "price_single": 27792,
+     "price_child": 14500,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "amritsar-dalhousie-dharamshala-7-days-2027-06-06",
+     "start_date": "2027-06-06",
+     "end_date": "2027-06-12",
+     "price_twin": 18999,
+     "price_triple": 17859,
+     "price_single": 26219,
+     "price_child": 13679,
+     "total_seats": 20,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "amritsar-dalhousie-dharamshala-7-days-2027-10-10",
+     "start_date": "2027-10-10",
+     "end_date": "2027-10-16",
+     "price_twin": 18999,
+     "price_triple": 17859,
+     "price_single": 26219,
+     "price_child": 13679,
+     "total_seats": 20,
+     "seats_left": 5,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "dubai-delight-6-days",
+   "code": "HH-DXB-06",
+   "title": "Dubai Delight with Abu Dhabi",
+   "summary": "Burj Khalifa, desert safari with BBQ dinner, Dhow cruise, Miracle Garden and BAPS Hindu Mandir in Abu Dhabi, with flights and visa.",
+   "region": "international",
+   "tour_type": "group",
+   "themes": [
+    "family",
+    "group-tour"
+   ],
+   "destinations": [
+    "dubai"
+   ],
+   "duration_days": 6,
+   "duration_nights": 5,
+   "route": [
+    "Dubai",
+    "Abu Dhabi"
+   ],
+   "start_city": "Mumbai",
+   "highlights": [
+    "Burj Khalifa 124th floor",
+    "Desert safari & BBQ",
+    "Marina Dhow cruise",
+    "BAPS Mandir, Abu Dhabi",
+    "Indian veg dinners"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 54999,
+   "original_price": 62999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 219,
+   "is_bestseller": true,
+   "images": [
+    "1512453979798-5ea266f8880c",
+    "1518684079-3c830dcef090",
+    "1540541338287-41700207dee6"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Mumbai → Dubai",
+     "description": "Arrive and transfer to hotel. Evening Marina Dhow cruise with dinner.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Dubai"
+    },
+    {
+     "day": 2,
+     "title": "Dubai city tour",
+     "description": "Jumeirah, Burj Al Arab photo stop, Gold Souk, then Burj Khalifa at sunset.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dubai"
+    },
+    {
+     "day": 3,
+     "title": "Desert safari",
+     "description": "Morning free. Afternoon dune bashing, camel ride and BBQ dinner with shows.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dubai"
+    },
+    {
+     "day": 4,
+     "title": "Abu Dhabi",
+     "description": "BAPS Hindu Mandir, Sheikh Zayed Mosque and Ferrari World photo stop.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dubai"
+    },
+    {
+     "day": 5,
+     "title": "Miracle Garden & Global Village",
+     "description": "Seasonal attractions and shopping.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Dubai"
+    },
+    {
+     "day": 6,
+     "title": "Fly home",
+     "description": "Transfer to DXB airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Dubai",
+     "name": "Hilton Garden Inn Al Muraqabat",
+     "stars": 4,
+     "nights": 5
+    }
+   ],
+   "departures": [
+    {
+     "id": "dubai-delight-6-days-2027-01-16",
+     "start_date": "2027-01-16",
+     "end_date": "2027-01-21",
+     "price_twin": 54999,
+     "price_triple": 51699,
+     "price_single": 75899,
+     "price_child": 39599,
+     "total_seats": 30,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "dubai-delight-6-days-2027-02-06",
+     "start_date": "2027-02-06",
+     "end_date": "2027-02-11",
+     "price_twin": 54999,
+     "price_triple": 51699,
+     "price_single": 75899,
+     "price_child": 39599,
+     "total_seats": 30,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "dubai-delight-6-days-2027-02-27",
+     "start_date": "2027-02-27",
+     "end_date": "2027-03-04",
+     "price_twin": 58299,
+     "price_triple": 54801,
+     "price_single": 80453,
+     "price_child": 41975,
+     "total_seats": 30,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "dubai-delight-6-days-2027-03-20",
+     "start_date": "2027-03-20",
+     "end_date": "2027-03-25",
+     "price_twin": 54999,
+     "price_triple": 51699,
+     "price_single": 75899,
+     "price_child": 39599,
+     "total_seats": 30,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "dubai-delight-6-days-2027-04-10",
+     "start_date": "2027-04-10",
+     "end_date": "2027-04-15",
+     "price_twin": 54999,
+     "price_triple": 51699,
+     "price_single": 75899,
+     "price_child": 39599,
+     "total_seats": 30,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "dubai-delight-6-days-2027-11-20",
+     "start_date": "2027-11-20",
+     "end_date": "2027-11-25",
+     "price_twin": 58299,
+     "price_triple": 54801,
+     "price_single": 80453,
+     "price_child": 41975,
+     "total_seats": 30,
+     "seats_left": 5,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "bali-honeymoon-7-days",
+   "code": "HH-BAL-07",
+   "title": "Bali Honeymoon – Private Pool Villa",
+   "summary": "Three nights in a private pool villa in Ubud, then beach-side Seminyak. Includes floating breakfast and a candle-light dinner.",
+   "region": "international",
+   "tour_type": "private",
+   "themes": [
+    "honeymoon",
+    "beach"
+   ],
+   "destinations": [
+    "bali"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Ubud",
+    "Kintamani",
+    "Nusa Penida",
+    "Seminyak"
+   ],
+   "start_city": "Denpasar",
+   "highlights": [
+    "Private pool villa",
+    "Floating breakfast",
+    "Nusa Penida day trip",
+    "Tanah Lot sunset",
+    "Bali swing"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "mixed",
+   "base_price": 62999,
+   "original_price": 71999,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 154,
+   "is_bestseller": true,
+   "images": [
+    "1537996194471-e657df975ab4",
+    "1540541338287-41700207dee6",
+    "1514282401047-d79a71a590e8",
+    "1625505826533-5c80aca7d157"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Bali → Ubud",
+     "description": "Transfer to your private pool villa.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Ubud"
+    },
+    {
+     "day": 2,
+     "title": "Kintamani & rice terraces",
+     "description": "Tegallalang terraces, Bali swing and Kintamani volcano views.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Ubud"
+    },
+    {
+     "day": 3,
+     "title": "Ubud at leisure",
+     "description": "Floating breakfast, spa and Monkey Forest.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Ubud"
+    },
+    {
+     "day": 4,
+     "title": "Ubud → Seminyak",
+     "description": "Tanah Lot temple at sunset.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Seminyak"
+    },
+    {
+     "day": 5,
+     "title": "Nusa Penida",
+     "description": "Kelingking beach, Broken beach and Angel's Billabong.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Seminyak"
+    },
+    {
+     "day": 6,
+     "title": "Leisure · Candle-light dinner",
+     "description": "Beach club and romantic dinner.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Seminyak"
+    },
+    {
+     "day": 7,
+     "title": "Departure",
+     "description": "Transfer to airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Ubud",
+     "name": "Bliss Ubud Pool Villa",
+     "stars": 5,
+     "nights": 3
+    },
+    {
+     "city": "Seminyak",
+     "name": "The Haven Bali",
+     "stars": 4,
+     "nights": 3
+    }
+   ],
+   "departures": [
+    {
+     "id": "bali-honeymoon-7-days-2027-04-20",
+     "start_date": "2027-04-20",
+     "end_date": "2027-04-26",
+     "price_twin": 62999,
+     "price_triple": 59219,
+     "price_single": 86939,
+     "price_child": 45359,
+     "total_seats": 16,
+     "seats_left": 16,
+     "status": "open"
+    },
+    {
+     "id": "bali-honeymoon-7-days-2027-05-11",
+     "start_date": "2027-05-11",
+     "end_date": "2027-05-17",
+     "price_twin": 62999,
+     "price_triple": 59219,
+     "price_single": 86939,
+     "price_child": 45359,
+     "total_seats": 16,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "bali-honeymoon-7-days-2027-06-01",
+     "start_date": "2027-06-01",
+     "end_date": "2027-06-07",
+     "price_twin": 66779,
+     "price_triple": 62772,
+     "price_single": 92155,
+     "price_child": 48081,
+     "total_seats": 16,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "bali-honeymoon-7-days-2027-07-06",
+     "start_date": "2027-07-06",
+     "end_date": "2027-07-12",
+     "price_twin": 62999,
+     "price_triple": 59219,
+     "price_single": 86939,
+     "price_child": 45359,
+     "total_seats": 16,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "bali-honeymoon-7-days-2027-08-03",
+     "start_date": "2027-08-03",
+     "end_date": "2027-08-09",
+     "price_twin": 62999,
+     "price_triple": 59219,
+     "price_single": 86939,
+     "price_child": 45359,
+     "total_seats": 16,
+     "seats_left": 5,
+     "status": "open"
+    },
+    {
+     "id": "bali-honeymoon-7-days-2027-09-07",
+     "start_date": "2027-09-07",
+     "end_date": "2027-09-13",
+     "price_twin": 66779,
+     "price_triple": 62772,
+     "price_single": 92155,
+     "price_child": 48081,
+     "total_seats": 16,
+     "seats_left": 16,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "thailand-phuket-krabi-bangkok-7-days",
+   "code": "HH-THA-07",
+   "title": "Thailand – Phuket, Krabi & Bangkok",
+   "summary": "Phi Phi island speedboat tour, Krabi's 4-island hop, Bangkok temples and Safari World, with Indian dinners every night.",
+   "region": "international",
+   "tour_type": "group",
+   "themes": [
+    "beach",
+    "family",
+    "group-tour"
+   ],
+   "destinations": [
+    "thailand"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Phuket",
+    "Krabi",
+    "Bangkok"
+   ],
+   "start_city": "Mumbai",
+   "highlights": [
+    "Phi Phi speedboat tour",
+    "Krabi 4-island hop",
+    "Safari World & Marine Park",
+    "Indian dinners"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 44999,
+   "original_price": 52999,
+   "price_unit": "per_person_twin",
+   "rating": 4.7,
+   "rating_count": 201,
+   "images": [
+    "1552465011-b4e21bf6e79a",
+    "1528181304800-259b08848526",
+    "1625505826533-5c80aca7d157"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Phuket",
+     "description": "Transfer to hotel; evening at Patong.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Phuket"
+    },
+    {
+     "day": 2,
+     "title": "Phi Phi islands",
+     "description": "Full-day speedboat tour with lunch.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Phuket"
+    },
+    {
+     "day": 3,
+     "title": "Phuket → Krabi",
+     "description": "Transfer to Krabi; Ao Nang beach.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Krabi"
+    },
+    {
+     "day": 4,
+     "title": "4-island tour",
+     "description": "Longtail boat to Phra Nang, Tup and Chicken islands.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Krabi"
+    },
+    {
+     "day": 5,
+     "title": "Krabi → Bangkok",
+     "description": "Fly to Bangkok; temple and city tour.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Bangkok"
+    },
+    {
+     "day": 6,
+     "title": "Safari World",
+     "description": "Safari World & Marine Park with lunch.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Bangkok"
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "description": "Transfer to airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Phuket",
+     "name": "Novotel Phuket Vintage Park",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Krabi",
+     "name": "Aonang Villa Resort",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Bangkok",
+     "name": "Novotel Silom",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "thailand-phuket-krabi-bangkok-7-days-2027-01-22",
+     "start_date": "2027-01-22",
+     "end_date": "2027-01-28",
+     "price_twin": 44999,
+     "price_triple": 42299,
+     "price_single": 62099,
+     "price_child": 32399,
+     "total_seats": 30,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "thailand-phuket-krabi-bangkok-7-days-2027-02-19",
+     "start_date": "2027-02-19",
+     "end_date": "2027-02-25",
+     "price_twin": 44999,
+     "price_triple": 42299,
+     "price_single": 62099,
+     "price_child": 32399,
+     "total_seats": 30,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "thailand-phuket-krabi-bangkok-7-days-2027-03-19",
+     "start_date": "2027-03-19",
+     "end_date": "2027-03-25",
+     "price_twin": 47699,
+     "price_triple": 44837,
+     "price_single": 65825,
+     "price_child": 34343,
+     "total_seats": 30,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "thailand-phuket-krabi-bangkok-7-days-2027-04-16",
+     "start_date": "2027-04-16",
+     "end_date": "2027-04-22",
+     "price_twin": 44999,
+     "price_triple": 42299,
+     "price_single": 62099,
+     "price_child": 32399,
+     "total_seats": 30,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "thailand-phuket-krabi-bangkok-7-days-2027-11-12",
+     "start_date": "2027-11-12",
+     "end_date": "2027-11-18",
+     "price_twin": 44999,
+     "price_triple": 42299,
+     "price_single": 62099,
+     "price_child": 32399,
+     "total_seats": 30,
+     "seats_left": 14,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "singapore-family-fun-5-days",
+   "code": "HH-SIN-05",
+   "title": "Singapore Family Fun",
+   "summary": "Universal Studios, Sentosa with Wings of Time, Gardens by the Bay and the Night Safari. A family favourite with flights and visa.",
+   "region": "international",
+   "tour_type": "private",
+   "themes": [
+    "family"
+   ],
+   "destinations": [
+    "singapore"
+   ],
+   "duration_days": 5,
+   "duration_nights": 4,
+   "route": [
+    "Singapore",
+    "Sentosa"
+   ],
+   "start_city": "Mumbai",
+   "highlights": [
+    "Universal Studios",
+    "Sentosa cable car",
+    "Gardens by the Bay",
+    "Night Safari"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 68999,
+   "original_price": 76999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 117,
+   "images": [
+    "1525625293386-3f8f99389edd",
+    "1540541338287-41700207dee6",
+    "1512453979798-5ea266f8880c"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Singapore",
+     "description": "Transfer to hotel; evening Night Safari.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Singapore"
+    },
+    {
+     "day": 2,
+     "title": "City tour & Gardens by the Bay",
+     "description": "Merlion, Marina Bay and the Supertree light show.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Singapore"
+    },
+    {
+     "day": 3,
+     "title": "Universal Studios",
+     "description": "Full day at USS.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Singapore"
+    },
+    {
+     "day": 4,
+     "title": "Sentosa",
+     "description": "Cable car, SEA Aquarium and Wings of Time.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Singapore"
+    },
+    {
+     "day": 5,
+     "title": "Fly home",
+     "description": "Mustafa Centre shopping, then airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Singapore",
+     "name": "Hotel Boss / Village Hotel Bugis",
+     "stars": 4,
+     "nights": 4
+    }
+   ],
+   "departures": [
+    {
+     "id": "singapore-family-fun-5-days-2027-04-24",
+     "start_date": "2027-04-24",
+     "end_date": "2027-04-28",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 20,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "singapore-family-fun-5-days-2027-05-08",
+     "start_date": "2027-05-08",
+     "end_date": "2027-05-12",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 20,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "singapore-family-fun-5-days-2027-05-22",
+     "start_date": "2027-05-22",
+     "end_date": "2027-05-26",
+     "price_twin": 73139,
+     "price_triple": 68751,
+     "price_single": 100932,
+     "price_child": 52660,
+     "total_seats": 20,
+     "seats_left": 17,
+     "status": "open"
+    },
+    {
+     "id": "singapore-family-fun-5-days-2027-06-05",
+     "start_date": "2027-06-05",
+     "end_date": "2027-06-09",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 20,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "singapore-family-fun-5-days-2027-10-23",
+     "start_date": "2027-10-23",
+     "end_date": "2027-10-27",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 20,
+     "seats_left": 11,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "vietnam-discovery-8-days",
+   "code": "HH-VNM-08",
+   "title": "Vietnam Discovery – Hanoi to Ho Chi Minh",
+   "summary": "Overnight cruise on Ha Long Bay, lantern-lit Hoi An, the Golden Bridge at Ba Na Hills and the Mekong Delta.",
+   "region": "international",
+   "tour_type": "group",
+   "themes": [
+    "group-tour",
+    "heritage",
+    "family"
+   ],
+   "destinations": [
+    "vietnam"
+   ],
+   "duration_days": 8,
+   "duration_nights": 7,
+   "route": [
+    "Hanoi",
+    "Ha Long Bay",
+    "Da Nang",
+    "Hoi An",
+    "Ho Chi Minh"
+   ],
+   "start_city": "Mumbai",
+   "highlights": [
+    "Ha Long Bay overnight cruise",
+    "Golden Bridge, Ba Na Hills",
+    "Hoi An lantern town",
+    "Cu Chi tunnels"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 68999,
+   "original_price": 79999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 92,
+   "images": [
+    "1528127269322-539801943592",
+    "1528181304800-259b08848526",
+    "1553856622-d1b352e9a211"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Hanoi",
+     "description": "Old Quarter walk and water puppet show.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Hanoi"
+    },
+    {
+     "day": 2,
+     "title": "Hanoi → Ha Long Bay cruise",
+     "description": "Board an overnight cruise; kayaking at sunset.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Cruise"
+    },
+    {
+     "day": 3,
+     "title": "Ha Long → Hanoi → Da Nang",
+     "description": "Tai chi on deck, then fly to Da Nang.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Da Nang"
+    },
+    {
+     "day": 4,
+     "title": "Ba Na Hills",
+     "description": "Cable car to the Golden Bridge and French Village.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Da Nang"
+    },
+    {
+     "day": 5,
+     "title": "Hoi An",
+     "description": "Ancient town, lantern-making and river boat ride.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Da Nang"
+    },
+    {
+     "day": 6,
+     "title": "Da Nang → Ho Chi Minh",
+     "description": "Fly south; city tour and Ben Thanh market.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Ho Chi Minh"
+    },
+    {
+     "day": 7,
+     "title": "Cu Chi & Mekong",
+     "description": "Cu Chi tunnels and Mekong Delta boat trip.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Ho Chi Minh"
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "description": "Transfer to airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Hanoi",
+     "name": "Mercure Hanoi La Gare",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Ha Long",
+     "name": "Ambassador Cruise",
+     "stars": 5,
+     "nights": 1
+    },
+    {
+     "city": "Da Nang",
+     "name": "Novotel Da Nang",
+     "stars": 4,
+     "nights": 3
+    },
+    {
+     "city": "Ho Chi Minh",
+     "name": "Liberty Central",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "vietnam-discovery-8-days-2027-02-13",
+     "start_date": "2027-02-13",
+     "end_date": "2027-02-20",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 30,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "vietnam-discovery-8-days-2027-03-13",
+     "start_date": "2027-03-13",
+     "end_date": "2027-03-20",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 30,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "vietnam-discovery-8-days-2027-04-10",
+     "start_date": "2027-04-10",
+     "end_date": "2027-04-17",
+     "price_twin": 73139,
+     "price_triple": 68751,
+     "price_single": 100932,
+     "price_child": 52660,
+     "total_seats": 30,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "vietnam-discovery-8-days-2027-10-16",
+     "start_date": "2027-10-16",
+     "end_date": "2027-10-23",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 30,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "vietnam-discovery-8-days-2027-11-13",
+     "start_date": "2027-11-13",
+     "end_date": "2027-11-20",
+     "price_twin": 68999,
+     "price_triple": 64859,
+     "price_single": 95219,
+     "price_child": 49679,
+     "total_seats": 30,
+     "seats_left": 9,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "maldives-water-villa-4-days",
+   "code": "HH-MLD-04",
+   "title": "Maldives – Overwater Villa Escape",
+   "summary": "Speedboat to a 5-star island resort, a water villa over the lagoon, all meals included and a sandbank dinner.",
+   "region": "international",
+   "tour_type": "private",
+   "themes": [
+    "honeymoon",
+    "beach"
+   ],
+   "destinations": [
+    "maldives"
+   ],
+   "duration_days": 4,
+   "duration_nights": 3,
+   "route": [
+    "Malé",
+    "Island resort"
+   ],
+   "start_city": "Malé",
+   "highlights": [
+    "Overwater villa",
+    "All-inclusive meals",
+    "Snorkelling on house reef",
+    "Sandbank dinner"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "mixed",
+   "base_price": 89999,
+   "original_price": 104999,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 64,
+   "images": [
+    "1514282401047-d79a71a590e8",
+    "1540541338287-41700207dee6",
+    "1609766418204-94aae0ecfdfc"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Malé → resort",
+     "description": "Speedboat to your island resort; check in to a water villa.",
+     "meals": [
+      "L",
+      "D"
+     ],
+     "overnight": "Resort"
+    },
+    {
+     "day": 2,
+     "title": "Island at leisure",
+     "description": "Snorkelling, spa, and sunset dolphin cruise.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Resort"
+    },
+    {
+     "day": 3,
+     "title": "Sandbank experience",
+     "description": "Private sandbank picnic and candle-light dinner.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Resort"
+    },
+    {
+     "day": 4,
+     "title": "Departure",
+     "description": "Speedboat to Malé airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Maldives",
+     "name": "Sun Siyam Olhuveli – Water Villa",
+     "stars": 5,
+     "nights": 3
+    }
+   ],
+   "departures": [
+    {
+     "id": "maldives-water-villa-4-days-2027-01-18",
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-21",
+     "price_twin": 89999,
+     "price_triple": 84599,
+     "price_single": 124199,
+     "price_child": 64799,
+     "total_seats": 12,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "maldives-water-villa-4-days-2027-02-15",
+     "start_date": "2027-02-15",
+     "end_date": "2027-02-18",
+     "price_twin": 89999,
+     "price_triple": 84599,
+     "price_single": 124199,
+     "price_child": 64799,
+     "total_seats": 12,
+     "seats_left": 9,
+     "status": "open"
+    },
+    {
+     "id": "maldives-water-villa-4-days-2027-03-15",
+     "start_date": "2027-03-15",
+     "end_date": "2027-03-18",
+     "price_twin": 95399,
+     "price_triple": 89675,
+     "price_single": 131651,
+     "price_child": 68687,
+     "total_seats": 12,
+     "seats_left": 12,
+     "status": "open"
+    },
+    {
+     "id": "maldives-water-villa-4-days-2027-04-12",
+     "start_date": "2027-04-12",
+     "end_date": "2027-04-15",
+     "price_twin": 89999,
+     "price_triple": 84599,
+     "price_single": 124199,
+     "price_child": 64799,
+     "total_seats": 12,
+     "seats_left": 0,
+     "status": "sold_out"
+    },
+    {
+     "id": "maldives-water-villa-4-days-2027-11-15",
+     "start_date": "2027-11-15",
+     "end_date": "2027-11-18",
+     "price_twin": 89999,
+     "price_triple": 84599,
+     "price_single": 124199,
+     "price_child": 64799,
+     "total_seats": 12,
+     "seats_left": 11,
+     "status": "open"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "bhutan-happiness-7-days",
+   "code": "HH-BTN-07",
+   "title": "Bhutan – Land of Happiness",
+   "summary": "Hike to Tiger's Nest, cross Dochula Pass to Punakha Dzong and experience Gross National Happiness first-hand.",
+   "region": "international",
+   "tour_type": "group",
+   "themes": [
+    "group-tour",
+    "adventure",
+    "heritage"
+   ],
+   "destinations": [
+    "bhutan"
+   ],
+   "duration_days": 7,
+   "duration_nights": 6,
+   "route": [
+    "Paro",
+    "Thimphu",
+    "Punakha",
+    "Paro"
+   ],
+   "start_city": "Bagdogra",
+   "highlights": [
+    "Tiger's Nest hike",
+    "Punakha Dzong",
+    "Dochula Pass",
+    "SDF included"
+   ],
+   "includes": {
+    "flights": false,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg",
+   "base_price": 39999,
+   "original_price": 45999,
+   "price_unit": "per_person_twin",
+   "rating": 4.8,
+   "rating_count": 58,
+   "images": [
+    "1578556881786-851d4b79cb73",
+    "1506905925346-21bda4d32df4",
+    "1544735716-392fe2489ffa"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Bagdogra → Phuentsholing",
+     "description": "Drive to the Bhutan border town.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Phuentsholing"
+    },
+    {
+     "day": 2,
+     "title": "Phuentsholing → Thimphu",
+     "description": "Permit formalities and drive to the capital.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Thimphu"
+    },
+    {
+     "day": 3,
+     "title": "Thimphu",
+     "description": "Buddha Dordenma, Memorial Chorten and Tashichho Dzong.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Thimphu"
+    },
+    {
+     "day": 4,
+     "title": "Thimphu → Punakha",
+     "description": "Dochula Pass and Punakha Dzong.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Punakha"
+    },
+    {
+     "day": 5,
+     "title": "Punakha → Paro",
+     "description": "Drive to Paro; Rinpung Dzong.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Paro"
+    },
+    {
+     "day": 6,
+     "title": "Tiger's Nest hike",
+     "description": "Hike to the cliff-side Taktsang monastery.",
+     "meals": [
+      "B",
+      "D"
+     ],
+     "overnight": "Paro"
+    },
+    {
+     "day": 7,
+     "title": "Departure",
+     "description": "Drive back towards Bagdogra.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Accommodation in handpicked hotels on twin sharing",
+    "Daily breakfast and dinner (pure veg / Jain on request)",
+    "All transfers and sightseeing by private AC vehicle",
+    "Experienced driver-cum-guide / tour manager",
+    "All toll, parking, fuel and driver allowances",
+    "24×7 on-tour support from our operations team",
+    "Sustainable Development Fee (SDF)",
+    "Bhutan permits"
+   ],
+   "exclusions": [
+    "Air / train fare to the starting city",
+    "Lunch, personal expenses, tips and laundry",
+    "Entry tickets, pony / ropeway rides unless mentioned",
+    "5% GST on the total tour cost",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Phuentsholing",
+     "name": "Hotel Druk",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Thimphu",
+     "name": "Hotel Norbuling",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Punakha",
+     "name": "Dhensa Boutique Resort",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Paro",
+     "name": "Tashi Namgay Resort",
+     "stars": 4,
+     "nights": 2
+    }
+   ],
+   "departures": [
+    {
+     "id": "bhutan-happiness-7-days-2027-03-27",
+     "start_date": "2027-03-27",
+     "end_date": "2027-04-02",
+     "price_twin": 39999,
+     "price_triple": 37599,
+     "price_single": 55199,
+     "price_child": 28799,
+     "total_seats": 24,
+     "seats_left": 11,
+     "status": "open"
+    },
+    {
+     "id": "bhutan-happiness-7-days-2027-04-17",
+     "start_date": "2027-04-17",
+     "end_date": "2027-04-23",
+     "price_twin": 39999,
+     "price_triple": 37599,
+     "price_single": 55199,
+     "price_child": 28799,
+     "total_seats": 24,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "bhutan-happiness-7-days-2027-05-08",
+     "start_date": "2027-05-08",
+     "end_date": "2027-05-14",
+     "price_twin": 42399,
+     "price_triple": 39855,
+     "price_single": 58511,
+     "price_child": 30527,
+     "total_seats": 24,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "bhutan-happiness-7-days-2027-10-02",
+     "start_date": "2027-10-02",
+     "end_date": "2027-10-08",
+     "price_twin": 39999,
+     "price_triple": 37599,
+     "price_single": 55199,
+     "price_child": 28799,
+     "total_seats": 24,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "bhutan-happiness-7-days-2027-10-23",
+     "start_date": "2027-10-23",
+     "end_date": "2027-10-29",
+     "price_twin": 39999,
+     "price_triple": 37599,
+     "price_single": 55199,
+     "price_child": 28799,
+     "total_seats": 24,
+     "seats_left": 3,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  },
+  {
+   "slug": "europe-swiss-paris-italy-12-days",
+   "code": "HH-EUR-12",
+   "title": "Best of Europe – Paris, Switzerland & Italy",
+   "summary": "Eiffel Tower, Jungfraujoch – Top of Europe, Mount Titlis, Venice gondola and Rome, with Indian meals and a tour manager throughout.",
+   "region": "international",
+   "tour_type": "group",
+   "themes": [
+    "group-tour",
+    "family",
+    "heritage"
+   ],
+   "destinations": [
+    "europe"
+   ],
+   "duration_days": 12,
+   "duration_nights": 11,
+   "route": [
+    "Paris",
+    "Lucerne",
+    "Interlaken",
+    "Venice",
+    "Florence",
+    "Rome"
+   ],
+   "start_city": "Mumbai",
+   "highlights": [
+    "Jungfraujoch – Top of Europe",
+    "Mount Titlis",
+    "Eiffel Tower level 2",
+    "Venice gondola",
+    "Indian meals throughout"
+   ],
+   "includes": {
+    "flights": true,
+    "hotel": true,
+    "meals": true,
+    "transfers": true,
+    "sightseeing": true
+   },
+   "meal_plan": "veg_jain",
+   "base_price": 249999,
+   "original_price": 274999,
+   "price_unit": "per_person_twin",
+   "rating": 4.9,
+   "rating_count": 86,
+   "is_bestseller": true,
+   "images": [
+    "1530122037265-a5f1f91d3b99",
+    "1502602898657-3e91760cbb34",
+    "1476514525535-07fb3b4ae5f1",
+    "1506905925346-21bda4d32df4"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Mumbai → Paris",
+     "description": "Arrive and enjoy an orientation tour.",
+     "meals": [
+      "D"
+     ],
+     "overnight": "Paris"
+    },
+    {
+     "day": 2,
+     "title": "Paris",
+     "description": "Eiffel Tower level 2, Seine cruise and city tour.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Paris"
+    },
+    {
+     "day": 3,
+     "title": "Disneyland or Versailles",
+     "description": "Choice of Disneyland or Versailles palace.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Paris"
+    },
+    {
+     "day": 4,
+     "title": "Paris → Lucerne",
+     "description": "TGV to Switzerland; Lion Monument.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Lucerne"
+    },
+    {
+     "day": 5,
+     "title": "Mount Titlis",
+     "description": "Rotair cable car and ice flyer.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Lucerne"
+    },
+    {
+     "day": 6,
+     "title": "Lucerne → Interlaken",
+     "description": "Scenic drive via Brunig Pass.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Interlaken"
+    },
+    {
+     "day": 7,
+     "title": "Jungfraujoch",
+     "description": "Cogwheel train to the Top of Europe.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Interlaken"
+    },
+    {
+     "day": 8,
+     "title": "Interlaken → Venice",
+     "description": "Cross the Alps into Italy.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Venice"
+    },
+    {
+     "day": 9,
+     "title": "Venice",
+     "description": "Gondola ride and St Mark's Square.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Venice"
+    },
+    {
+     "day": 10,
+     "title": "Florence & Pisa",
+     "description": "Leaning Tower and Piazzale Michelangelo.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Florence"
+    },
+    {
+     "day": 11,
+     "title": "Rome",
+     "description": "Colosseum, Trevi Fountain and Vatican City.",
+     "meals": [
+      "B",
+      "L",
+      "D"
+     ],
+     "overnight": "Rome"
+    },
+    {
+     "day": 12,
+     "title": "Fly home",
+     "description": "Transfer to FCO airport.",
+     "meals": [
+      "B"
+     ]
+    }
+   ],
+   "inclusions": [
+    "Return economy airfare from Mumbai / Ahmedabad",
+    "Hotel stay on twin sharing with daily breakfast",
+    "Indian dinners as per itinerary",
+    "Sightseeing and transfers as per itinerary",
+    "Tourist visa fees and travel insurance",
+    "Hanumant Holidays tour manager on group departures",
+    "Schengen visa assistance",
+    "Daily Indian lunch & dinner"
+   ],
+   "exclusions": [
+    "5% GST and TCS as applicable by Government of India",
+    "Lunches unless mentioned, personal expenses and tips",
+    "Optional tours and excess baggage charges",
+    "Anything not mentioned in inclusions"
+   ],
+   "hotels": [
+    {
+     "city": "Paris",
+     "name": "Novotel Paris Est",
+     "stars": 4,
+     "nights": 3
+    },
+    {
+     "city": "Lucerne",
+     "name": "Hotel Ibis Styles",
+     "stars": 3,
+     "nights": 2
+    },
+    {
+     "city": "Interlaken",
+     "name": "Hotel Metropole",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Venice",
+     "name": "Hotel Russott",
+     "stars": 4,
+     "nights": 2
+    },
+    {
+     "city": "Florence",
+     "name": "Hotel Delta Florence",
+     "stars": 4,
+     "nights": 1
+    },
+    {
+     "city": "Rome",
+     "name": "Hotel Ergife",
+     "stars": 4,
+     "nights": 1
+    }
+   ],
+   "departures": [
+    {
+     "id": "europe-swiss-paris-italy-12-days-2027-04-22",
+     "start_date": "2027-04-22",
+     "end_date": "2027-05-03",
+     "price_twin": 249999,
+     "price_triple": 234999,
+     "price_single": 344999,
+     "price_child": 179999,
+     "total_seats": 40,
+     "seats_left": 14,
+     "status": "open"
+    },
+    {
+     "id": "europe-swiss-paris-italy-12-days-2027-05-06",
+     "start_date": "2027-05-06",
+     "end_date": "2027-05-17",
+     "price_twin": 249999,
+     "price_triple": 234999,
+     "price_single": 344999,
+     "price_child": 179999,
+     "total_seats": 40,
+     "seats_left": 5,
+     "status": "filling_fast"
+    },
+    {
+     "id": "europe-swiss-paris-italy-12-days-2027-05-20",
+     "start_date": "2027-05-20",
+     "end_date": "2027-05-31",
+     "price_twin": 264999,
+     "price_triple": 249099,
+     "price_single": 365699,
+     "price_child": 190799,
+     "total_seats": 40,
+     "seats_left": 21,
+     "status": "open"
+    },
+    {
+     "id": "europe-swiss-paris-italy-12-days-2027-06-03",
+     "start_date": "2027-06-03",
+     "end_date": "2027-06-14",
+     "price_twin": 249999,
+     "price_triple": 234999,
+     "price_single": 344999,
+     "price_child": 179999,
+     "total_seats": 40,
+     "seats_left": 3,
+     "status": "filling_fast"
+    },
+    {
+     "id": "europe-swiss-paris-italy-12-days-2027-09-16",
+     "start_date": "2027-09-16",
+     "end_date": "2027-09-27",
+     "price_twin": 249999,
+     "price_triple": 234999,
+     "price_single": 344999,
+     "price_child": 179999,
+     "total_seats": 40,
+     "seats_left": 9,
+     "status": "filling_fast"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the price per person or per couple?",
+     "answer": "All prices are per person on twin-sharing unless marked otherwise. Triple-sharing, single-room and child prices are shown in the Dates & Prices table."
+    },
+    {
+     "question": "Do you provide pure vegetarian and Jain food?",
+     "answer": "Yes. On all group departures we serve pure vegetarian meals, with Jain food on request. On private tours we pre-book hotels and restaurants that serve veg and Jain food."
+    },
+    {
+     "question": "How much do I pay to book?",
+     "answer": "You can confirm your seats with 25% of the tour cost. The balance is due 21 days before departure. EMI options are available on credit cards."
+    },
+    {
+     "question": "Can I customise this itinerary?",
+     "answer": "Absolutely. Add nights, upgrade hotels, change the start city or add flights. Send an enquiry and our expert will share a revised quote within a few hours."
+    }
+   ]
+  }
+ ],
+ "themes": [
+  {
+   "slug": "honeymoon",
+   "name": "Honeymoon",
+   "icon": "Heart"
+  },
+  {
+   "slug": "family",
+   "name": "Family",
+   "icon": "Users"
+  },
+  {
+   "slug": "pilgrimage",
+   "name": "Pilgrimage",
+   "icon": "Flame"
+  },
+  {
+   "slug": "adventure",
+   "name": "Adventure",
+   "icon": "Mountain"
+  },
+  {
+   "slug": "beach",
+   "name": "Beach",
+   "icon": "Palmtree"
+  },
+  {
+   "slug": "hill-station",
+   "name": "Hill station",
+   "icon": "TreePine"
+  },
+  {
+   "slug": "heritage",
+   "name": "Heritage",
+   "icon": "Landmark"
+  },
+  {
+   "slug": "group-tour",
+   "name": "Group tours",
+   "icon": "Flag"
+  },
+  {
+   "slug": "senior-citizen",
+   "name": "Senior citizen",
+   "icon": "HeartHandshake"
+  },
+  {
+   "slug": "wildlife",
+   "name": "Wildlife",
+   "icon": "PawPrint"
+  }
+ ],
+ "testimonials": [
+  {
+   "name": "Priya & Rohan Mehta",
+   "city": "Surat",
+   "tour": "Kashmir – Paradise on Earth",
+   "rating": 5,
+   "quote": "The houseboat night and Gulmarg snow were magical. Every hotel was better than we expected, and the driver felt like family by day two.",
+   "photo": "1494790108377-be9c29b29330",
+   "month": "Oct 2026"
+  },
+  {
+   "name": "Rameshbhai Patel",
+   "city": "Ahmedabad",
+   "tour": "Char Dham Yatra by Road",
+   "rating": 5,
+   "quote": "At 68 I was nervous about Kedarnath. The team arranged the helicopter, a doli for my wife, and Jain food at every stop. Jai Kedar!",
+   "photo": "1506794778202-cad84cf45f1d",
+   "month": "Sep 2026"
+  },
+  {
+   "name": "Ananya Shah",
+   "city": "Mumbai",
+   "tour": "Bali Honeymoon – Private Pool Villa",
+   "rating": 5,
+   "quote": "Floating breakfast, the villa, the candle-light dinner. It was exactly like the pictures. Quick replies on WhatsApp throughout the trip.",
+   "photo": "1438761681033-6461ffad8d80",
+   "month": "Aug 2026"
+  },
+  {
+   "name": "Vikram Desai",
+   "city": "Vadodara",
+   "tour": "Dubai Delight with Abu Dhabi",
+   "rating": 5,
+   "quote": "Travelled with parents and kids. The BAPS Mandir visit was the highlight for my mother. Smooth visa, smooth flights, zero stress.",
+   "photo": "1507003211169-0a1dd7228f2d",
+   "month": "Nov 2026"
+  },
+  {
+   "name": "Neha Kulkarni",
+   "city": "Pune",
+   "tour": "Leh Ladakh – Lakes & High Passes",
+   "rating": 5,
+   "quote": "Perfect acclimatisation plan and oxygen in the car. The Pangong camp night under the stars is something I'll never forget.",
+   "photo": "1544005313-94ddf0286df2",
+   "month": "Jul 2026"
+  },
+  {
+   "name": "Arjun Iyer",
+   "city": "Bengaluru",
+   "tour": "Kerala – Munnar, Thekkady & Houseboat",
+   "rating": 5,
+   "quote": "Booked last minute and they still got us a premium houseboat. Value for money, honest pricing and no hidden charges.",
+   "photo": "1500648767791-00dcc994a43e",
+   "month": "Dec 2025"
+  }
+ ],
+ "home_faqs": [
+  {
+   "question": "How do I book a tour with Hanumant Holidays?",
+   "answer": "Choose a package and a departure date, then click 'Book now' or 'Send enquiry'. Our travel expert calls you within 30 minutes (10 AM – 8 PM) to confirm details. You can confirm with a 25% advance by UPI, card or net banking."
+  },
+  {
+   "question": "Are the prices per person?",
+   "answer": "Yes. Unless stated otherwise, prices are per person on twin sharing. Every package shows triple-sharing, single-room and child prices separately in Dates & Prices. There are no hidden charges, and GST is shown clearly before you pay."
+  },
+  {
+   "question": "Do you serve pure veg and Jain food on tours?",
+   "answer": "All our group tours serve pure vegetarian food, and Jain meals are available on request. On international tours we arrange Indian restaurants for dinners."
+  },
+  {
+   "question": "Can you customise a package for my family?",
+   "answer": "Yes. Most of our holidays are tailor-made. Use the 'Plan my trip' builder or WhatsApp us with your dates, budget and preferences, and you'll get 2–3 options within a few hours."
+  },
+  {
+   "question": "What is your cancellation policy?",
+   "answer": "Cancellations 45+ days before departure get a refund of all but the booking amount. 30–44 days: 75% refund. 15–29 days: 50%. Within 15 days the tour is non-refundable. Airline and visa fees follow their own rules."
+  },
+  {
+   "question": "Do you offer EMI?",
+   "answer": "Yes. No-cost and low-cost EMI options are available on major credit cards through our secure payment partner."
+  }
+ ]
+}

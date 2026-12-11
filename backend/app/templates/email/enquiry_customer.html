@@ -1,0 +1,11 @@
+{% extends "email/base.html" %}
+{% block body %}
+<p style="margin:0 0 12px">Namaste {{ name }},</p>
+<p style="margin:0 0 16px">Thank you for your enquiry{% if package_title %} about <strong>{{ package_title }}</strong>{% endif %}. A Hanumant Holidays travel expert will call you within a few working hours with options and a quote.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="background:#fff7ed;border:1px solid #fbd5a8;border-radius:10px;width:100%">
+  <tr><td style="padding:14px 18px;font-size:13px;color:#5a6672">Your reference number<br>
+    <span style="font-size:20px;font-weight:bold;color:#0b2a43;letter-spacing:.5px">{{ reference_id }}</span></td></tr>
+</table>
+<p style="margin:16px 0 0">Need something sooner? Reply to this email or message us on WhatsApp and mention your reference number.</p>
+<p style="margin:16px 0 0">Warm regards,<br>Team Hanumant Holidays</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "email/base.html" %}
+{% block body %}
+<p style="margin:0 0 12px">Namaste {{ name }},</p>
+<p style="margin:0 0 16px">Your booking is {% if fully_paid %}<strong>confirmed</strong>{% else %}<strong>confirmed with a part payment</strong>{% endif %}. We can't wait to show you {{ package_title }}!</p>
+<table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;width:100%;background:#fbf8f3;border-radius:10px">
+  <tr><td style="color:#5a6672">Booking reference</td><td style="color:#0b2a43;font-weight:bold">{{ booking_ref }}</td></tr>
+  <tr><td style="color:#5a6672">Travel dates</td><td style="color:#0b2a43">{{ start_date }} – {{ end_date }}</td></tr>
+  <tr><td style="color:#5a6672">Travellers</td><td style="color:#0b2a43">{{ travellers }}</td></tr>
+  <tr><td style="color:#5a6672">Total</td><td style="color:#0b2a43">{{ total | inr }}</td></tr>
+  <tr><td style="color:#5a6672">Paid</td><td style="color:#0b2a43">{{ paid | inr }}</td></tr>
+  {% if due %}<tr><td style="color:#5a6672">Balance due</td><td style="color:#b45309;font-weight:bold">{{ due | inr }}{% if due_by %} by {{ due_by }}{% endif %}</td></tr>{% endif %}
+</table>
+<p style="margin:16px 0 0">Your booking voucher is attached. Your tour manager will contact you 48 hours before departure.</p>
+<p style="margin:16px 0 0">Warm regards,<br>Team Hanumant Holidays</p>
+{% endblock %}

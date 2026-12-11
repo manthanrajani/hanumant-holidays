@@ -1,0 +1,11 @@
+{% extends "email/base.html" %}
+{% block body %}
+<p style="margin:0 0 12px;font-size:17px;font-weight:bold;color:#0b2a43">New {{ type }} enquiry · {{ reference_id }}</p>
+<table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;width:100%">
+{% for label, value in rows %}{% if value %}
+  <tr><td style="color:#5a6672;width:38%;vertical-align:top">{{ label }}</td><td style="color:#0b2a43">{{ value }}</td></tr>
+{% endif %}{% endfor %}
+</table>
+<p style="margin:18px 0 0"><a href="{{ admin_url }}" style="background:#f28c28;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Open in admin</a></p>
+{% endblock %}
+{% block footer %}Internal notification for the sales team.{% endblock %}

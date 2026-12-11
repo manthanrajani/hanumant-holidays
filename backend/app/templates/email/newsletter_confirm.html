@@ -1,0 +1,7 @@
+{% extends "email/base.html" %}
+{% block body %}
+<p style="margin:0 0 16px">Please confirm that you'd like early-bird offers, new group departures and travel tips from Hanumant Holidays (about one email a month).</p>
+<p style="margin:0 0 16px"><a href="{{ confirm_url }}" style="background:#f28c28;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Yes, subscribe me</a></p>
+<p style="margin:0;font-size:13px;color:#5a6672">If you didn't ask for this, just ignore this email.</p>
+{% endblock %}
+{% block footer %}Sent because this address was entered on our newsletter form.{% endblock %}
