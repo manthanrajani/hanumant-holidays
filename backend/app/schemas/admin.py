@@ -28,6 +28,7 @@ from app.models.enums import (
 from app.schemas.auth import check_password_strength
 from app.schemas.common import Schema
 from app.schemas.public import PublicSettingsOut
+from app.utils.text import normalize_phone
 
 SLUG = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
@@ -570,6 +571,140 @@ class RefundIn(Schema):
     reason: str = Field(min_length=3, max_length=300)
 
 
+# ---------- booking slips (office bookings with a printable bill) ----------
+
+SlipPaymentMode = Literal["cash", "upi", "online", "bank_transfer", "card", "cheque"]
+MAX_SLIP_PAYMENTS = 4
+
+
+class SlipPayment(Schema):
+    amount: int = Field(gt=0, le=100_000_000)
+    mode: SlipPaymentMode = "cash"
+    paid_on: date | None = None
+    note: str | None = Field(default=None, max_length=80)
+
+
+TravelClass = Literal["ac", "non_ac"]
+SlipGender = Literal["M", "F"]
+
+
+class SlipPassenger(Schema):
+    name: str = Field(min_length=2, max_length=80)
+    gender: SlipGender | None = None
+    age: int | None = Field(default=None, ge=0, le=120)
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def _strip(cls, v: object) -> object:
+        return " ".join(v.split()) if isinstance(v, str) else v
+
+
+class BookingSlipIn(Schema):
+    package_id: uuid.UUID | None = None
+    tour_name: str = Field(min_length=2, max_length=160)
+    customer_name: str = Field(min_length=2, max_length=80)
+    mobile: str = Field(examples=["98765 43210"])
+    booking_date: date
+    tour_date: date | None = None
+    adults: int = Field(ge=1, le=500)
+    children: int = Field(default=0, ge=0, le=500)
+    adult_price: int = Field(ge=0, le=10_000_000, description="Package amount per adult, in rupees")
+    child_price: int = Field(default=0, ge=0, le=10_000_000, description="Package amount per child, in rupees")
+    payments: list[SlipPayment] = Field(default_factory=list, max_length=MAX_SLIP_PAYMENTS)
+    notes: str | None = Field(default=None, max_length=2000, description="Printed on the bill")
+    alt_mobile: str | None = Field(default=None, description="Second number for the booking, optional")
+    train_class: TravelClass | None = Field(default=None, description="None when the tour is not by train")
+    room_type: TravelClass | None = Field(default=None, description="Hotel room: AC or non-AC")
+    room_share_min: int | None = Field(default=None, ge=1, le=10, description="Persons per room, from")
+    room_share_max: int | None = Field(default=None, ge=1, le=10, description="Persons per room, up to")
+    passengers: list[SlipPassenger] = Field(default_factory=list, max_length=1000)
+
+    @field_validator("tour_name", "customer_name", mode="before")
+    @classmethod
+    def _strip(cls, v: object) -> object:
+        return " ".join(v.split()) if isinstance(v, str) else v
+
+    @field_validator("mobile")
+    @classmethod
+    def _mobile(cls, v: str) -> str:
+        return normalize_phone(v)
+
+    @field_validator("alt_mobile", mode="before")
+    @classmethod
+    def _alt_mobile(cls, v: object) -> object:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return normalize_phone(v) if isinstance(v, str) else v
+
+    @field_validator("notes", mode="before")
+    @classmethod
+    def _notes(cls, v: object) -> object:
+        return (v.strip() or None) if isinstance(v, str) else v
+
+    @property
+    def amount_total(self) -> int:
+        return self.adults * self.adult_price + self.children * self.child_price
+
+    @property
+    def amount_paid(self) -> int:
+        return sum(p.amount for p in self.payments)
+
+    @model_validator(mode="after")
+    def _children_priced(self) -> BookingSlipIn:
+        if self.children and not self.child_price:
+            raise ValueError("Enter the package amount per child")
+        if self.amount_paid > self.amount_total:
+            raise ValueError("Payments received add up to more than the total amount")
+        if len(self.passengers) > self.adults + self.children:
+            raise ValueError("More passengers are listed than adults and children booked")
+        if self.room_share_min and self.room_share_max and self.room_share_min > self.room_share_max:
+            raise ValueError("Persons per room: the first number can't be more than the second")
+        if self.alt_mobile and self.alt_mobile == self.mobile:
+            self.alt_mobile = None
+        return self
+
+
+class BookingSlipRow(Schema):
+    id: uuid.UUID
+    slip_no: int
+    customer_name: str
+    mobile: str
+    tour_name: str
+    booking_date: date
+    tour_date: date | None
+    adults: int
+    children: int
+    amount_total: int
+    amount_paid: int
+    amount_due: int
+    created_at: datetime
+
+
+class BookingSlipOut(BookingSlipRow):
+    package_id: uuid.UUID | None
+    package_title: str | None
+    adult_price: int
+    child_price: int
+    payments: list[SlipPayment]
+    notes: str | None
+    alt_mobile: str | None
+    train_class: TravelClass | None
+    room_type: TravelClass | None
+    room_share_min: int | None
+    room_share_max: int | None
+    passengers: list[SlipPassenger]
+    bill_url: str = Field(description="Public link to the PDF bill, for sending to the customer")
+    booking_form_url: str = Field(
+        description="Public link to the PDF booking form (passengers and cancellation policy)"
+    )
+    created_by_name: str | None
+    updated_at: datetime
+
+
+class NextSlipNo(Schema):
+    next_slip_no: int
+
+
 # ---------- dashboard, settings, audit, uploads ----------
 
 
@@ -618,7 +753,15 @@ class DashboardOut(Schema):
 
 
 class SettingsIn(PublicSettingsOut):
-    pass
+    @field_validator("cancellation_policy")
+    @classmethod
+    def _policy(cls, v: list[str]) -> list[str]:
+        rules = [" ".join(rule.split()) for rule in v if rule.strip()]
+        if len(rules) > 20:
+            raise ValueError("Keep the cancellation policy to 20 points or fewer")
+        if any(len(rule) > 400 for rule in rules):
+            raise ValueError("Each cancellation point must be 400 characters or fewer")
+        return rules
 
 
 class AuditLogOut(Schema):

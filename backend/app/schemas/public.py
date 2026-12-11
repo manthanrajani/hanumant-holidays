@@ -253,6 +253,18 @@ class BranchOut(Schema):
     phone: str
 
 
+DEFAULT_CANCELLATION_POLICY = (
+    "Cancelled within 2 days of booking: ₹500 per person is deducted.",
+    "From 2 days after booking up to 30 days before departure: 25% of the total tour cost is deducted.",
+    "29 to 15 days before departure: 30% of the tour cost per person is deducted.",
+    "14 to 7 days before departure: 50% of the tour cost per person is deducted. "
+    "A traveller who does not join the tour on the day of departure, for any reason, gets no refund.",
+    "If we cancel the tour, the full amount paid is refunded, or the booking is moved to a later date.",
+    "If the tour is disrupted by government orders or natural events, travellers are requested to follow "
+    "the tour manager's decisions, and any extra costs are shared by all travellers.",
+)
+
+
 class PublicSettingsOut(Schema):
     name: str = "Hanumant Holidays"
     tagline: str = "Explore • Experience • Memories"
@@ -268,6 +280,9 @@ class PublicSettingsOut(Schema):
     branches: list[BranchOut] = []
     accreditations: list[str] = []
     gst_number: str = ""
+    cancellation_policy: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_CANCELLATION_POLICY), description="Printed on every booking bill"
+    )
 
 
 class SitemapEntry(Schema):

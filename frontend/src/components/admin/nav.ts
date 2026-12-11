@@ -10,6 +10,7 @@ import {
   MessageSquareQuote,
   Newspaper,
   Package,
+  ReceiptText,
   ScrollText,
   Settings,
   Tags,
@@ -27,6 +28,7 @@ export const adminNav: NavGroup[] = [
     items: [
       { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
       { href: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
+      { href: "/admin/booking-slips", label: "Booking slips", icon: ReceiptText },
     ],
   },
   {

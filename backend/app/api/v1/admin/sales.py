@@ -11,16 +11,21 @@ from app.models.enums import BookingStatus, EnquiryStatus, EnquiryType
 from app.schemas.admin import (
     BookingDetail,
     BookingRow,
+    BookingSlipIn,
+    BookingSlipOut,
+    BookingSlipRow,
     BookingUpdate,
     EnquiryDetail,
     EnquiryNoteOut,
     EnquiryRow,
     EnquiryUpdate,
+    NextSlipNo,
     NoteIn,
     RefundIn,
 )
 from app.schemas.common import ERROR_RESPONSES, Page
 from app.services import admin_sales as svc
+from app.services import booking_slips as slips
 from app.utils.text import today_ist
 
 router = APIRouter()
@@ -153,3 +158,94 @@ async def update_booking(
 )
 async def refund_booking(db: DB, ip: ClientIP, user: AdminUser, booking_id: uuid.UUID, body: RefundIn) -> BookingDetail:
     return await svc.refund(db, booking_id, body.amount, body.reason, user, ip)
+
+
+# ---------- booking slips (office bookings with a bill) ----------
+
+
+def _pdf_response(body: bytes, filename: str, disposition: str) -> Response:
+    return Response(
+        body,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'{disposition}; filename="{filename}"', "Cache-Control": "private, no-store"},
+    )
+
+
+@router.get("/booking-slips", response_model=Page[BookingSlipRow], summary="List booking slips (newest first)")
+async def list_booking_slips(
+    db: DB,
+    _: StaffUser,
+    q: Annotated[str | None, Query(max_length=100, description="Slip no., name, mobile or tour")] = None,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 25,
+) -> Page[BookingSlipRow]:
+    return await slips.list_slips(db, q, page, page_size)
+
+
+@router.get("/booking-slips/next-number", response_model=NextSlipNo, summary="Slip number the next booking will get")
+async def next_booking_slip_no(db: DB, _: StaffUser) -> NextSlipNo:
+    return NextSlipNo(next_slip_no=await slips.next_slip_no(db))
+
+
+@router.post(
+    "/booking-slips",
+    response_model=BookingSlipOut,
+    status_code=status.HTTP_201_CREATED,
+    responses=ERROR_RESPONSES,
+    summary="Create a booking slip",
+    description="Slip numbers start at 800 and go up by one. Totals are calculated from persons x rate.",
+)
+async def create_booking_slip(db: DB, ip: ClientIP, user: StaffUser, body: BookingSlipIn) -> BookingSlipOut:
+    return await slips.create_slip(db, body, user, ip)
+
+
+@router.get(
+    "/booking-slips/{slip_id}", response_model=BookingSlipOut, responses=ERROR_RESPONSES, summary="Booking slip"
+)
+async def get_booking_slip(db: DB, _: StaffUser, slip_id: uuid.UUID) -> BookingSlipOut:
+    return await slips.slip_detail(db, slip_id)
+
+
+@router.put(
+    "/booking-slips/{slip_id}",
+    response_model=BookingSlipOut,
+    responses=ERROR_RESPONSES,
+    summary="Update a booking slip",
+)
+async def update_booking_slip(
+    db: DB, ip: ClientIP, user: StaffUser, slip_id: uuid.UUID, body: BookingSlipIn
+) -> BookingSlipOut:
+    return await slips.update_slip(db, slip_id, body, user, ip)
+
+
+@router.delete(
+    "/booking-slips/{slip_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=ERROR_RESPONSES,
+    summary="Delete a booking slip (admin only)",
+)
+async def delete_booking_slip(db: DB, ip: ClientIP, user: AdminUser, slip_id: uuid.UUID) -> Response:
+    await slips.delete_slip(db, slip_id, user, ip)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get(
+    "/booking-slips/{slip_id}/bill.pdf",
+    response_class=Response,
+    responses={200: {"content": {"application/pdf": {}}}, **ERROR_RESPONSES},
+    summary="Bill PDF for printing or downloading",
+)
+async def booking_slip_bill(db: DB, _: StaffUser, slip_id: uuid.UUID, download: bool = False) -> Response:
+    body, filename = await slips.render_bill(db, slip_id, "bill")
+    return _pdf_response(body, filename, "attachment" if download else "inline")
+
+
+@router.get(
+    "/booking-slips/{slip_id}/booking-form.pdf",
+    response_class=Response,
+    responses={200: {"content": {"application/pdf": {}}}, **ERROR_RESPONSES},
+    summary="Booking form PDF: passengers with signature boxes and the cancellation policy",
+)
+async def booking_slip_form(db: DB, _: StaffUser, slip_id: uuid.UUID, download: bool = False) -> Response:
+    body, filename = await slips.render_bill(db, slip_id, "booking-form")
+    return _pdf_response(body, filename, "attachment" if download else "inline")

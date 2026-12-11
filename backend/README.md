@@ -133,6 +133,7 @@ All routes are under `/api/v1/admin`. Roles: `admin` has full access; `staff` ca
 - **Sales:**
   - `enquiries`: filters, notes, assign, CSV export
   - `bookings`: status transitions, refunds
+  - `booking-slips`: office/phone bookings numbered from 800 (a Postgres sequence), up to four instalments, and two branded PDFs: the bill (`/{id}/bill.pdf`) and the booking form (`/{id}/booking-form.pdf`), with the passenger list, a signature column and the cancellation policy that admins edit in site settings (`cancellation_policy`). Each slip also has unguessable public links, `/api/v1/bills/{token}.pdf` and `/api/v1/booking-forms/{token}.pdf`, used in the WhatsApp message to the customer
 
 The admin panel UI is `/admin` in the Next.js app (see `frontend/README.md`).
 

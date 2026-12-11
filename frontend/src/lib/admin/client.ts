@@ -89,6 +89,11 @@ export async function download(path: string, fallbackName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Fetch a file (e.g. a PDF bill) with the session, as a Blob. */
+export async function fetchBlob(path: string): Promise<Blob> {
+  return (await request(`/api/admin/${path.replace(/^\//, "")}`)).blob();
+}
+
 /** Fetch every page of a list (pickers need all destinations/themes, not just the first 50). */
 export async function fetchAll<T>(path: string): Promise<T[]> {
   const items: T[] = [];

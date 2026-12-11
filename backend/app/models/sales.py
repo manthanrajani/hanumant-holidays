@@ -14,10 +14,12 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    Sequence,
     SmallInteger,
     String,
     Text,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -210,3 +212,61 @@ class NewsletterSubscriber(IdMixin, TimestampMixin, Base):
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     unsubscribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     source_page: Mapped[str | None] = mapped_column(String(300))
+
+
+BOOKING_SLIP_FIRST_NO = 800
+booking_slip_no_seq = Sequence("booking_slip_no_seq", start=BOOKING_SLIP_FIRST_NO, metadata=Base.metadata)
+
+
+class BookingSlip(IdMixin, TimestampMixin, Base):
+    """A booking taken at the office or on the phone, with its printed/WhatsApp bill.
+
+    Separate from online `Booking`s: no seat hold or Razorpay order, just the customer, the tour,
+    the price per person and up to four instalments received.
+    """
+
+    __tablename__ = "booking_slips"
+
+    slip_no: Mapped[int] = mapped_column(
+        Integer, booking_slip_no_seq, server_default=booking_slip_no_seq.next_value(), unique=True
+    )
+    package_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("packages.id", ondelete="SET NULL"), index=True)
+    tour_name: Mapped[str] = mapped_column(String(160))
+    customer_name: Mapped[str] = mapped_column(String(80))
+    mobile: Mapped[str] = mapped_column(String(20), index=True)
+    booking_date: Mapped[date] = mapped_column(Date)
+    tour_date: Mapped[date | None] = mapped_column(Date)
+    adults: Mapped[int] = mapped_column(SmallInteger)
+    children: Mapped[int] = mapped_column(SmallInteger, default=0)
+    adult_price: Mapped[int] = mapped_column(Integer)
+    child_price: Mapped[int] = mapped_column(Integer, default=0)
+    amount_total: Mapped[int] = mapped_column(Integer)
+    amount_paid: Mapped[int] = mapped_column(Integer, default=0)
+    # Up to four instalments: [{"amount": 35000, "mode": "upi", "date": "2026-03-28", "note": "..."}]
+    payments: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    notes: Mapped[str | None] = mapped_column(Text)
+    alt_mobile: Mapped[str | None] = mapped_column(String(20))
+    # Travel and stay, as ticked on the printed booking form: "ac", "non_ac" or None (not included / not set)
+    train_class: Mapped[str | None] = mapped_column(String(10))
+    room_type: Mapped[str | None] = mapped_column(String(10))
+    room_share_min: Mapped[int | None] = mapped_column(SmallInteger)
+    room_share_max: Mapped[int | None] = mapped_column(SmallInteger)
+    # Everyone travelling: [{"name": "Asha Patel", "gender": "F", "age": 42}]
+    passengers: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list, server_default=text("'[]'::jsonb"))
+    share_token: Mapped[str] = mapped_column(String(48), unique=True)
+    created_by_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+    package: Mapped[Package | None] = relationship()
+
+    __table_args__ = (
+        CheckConstraint("adults >= 1 AND children >= 0", name="party"),
+        CheckConstraint("adult_price >= 0 AND child_price >= 0", name="prices"),
+        CheckConstraint("amount_paid >= 0 AND amount_paid <= amount_total", name="paid"),
+        CheckConstraint(
+            "room_share_min IS NULL OR room_share_max IS NULL OR room_share_min <= room_share_max", name="room_share"
+        ),
+    )
+
+    @property
+    def amount_due(self) -> int:
+        return self.amount_total - self.amount_paid

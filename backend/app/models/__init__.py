@@ -21,6 +21,7 @@ from app.models.content import (
 )
 from app.models.sales import (
     Booking,
+    BookingSlip,
     Enquiry,
     EnquiryNote,
     NewsletterSubscriber,
@@ -36,6 +37,7 @@ __all__ = [
     "Base",
     "BlogPost",
     "Booking",
+    "BookingSlip",
     "CancellationPolicy",
     "Coupon",
     "Departure",

@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useUser } from "@/components/admin/session";
-import { Btn, Card, Empty, ErrorState, Field, IconBtn, Input, PageHeader, Skeleton, TagsInput, Textarea } from "@/components/admin/ui";
+import { Btn, Card, Empty, ErrorState, Field, IconBtn, Input, LinesInput, PageHeader, Skeleton, TagsInput, Textarea } from "@/components/admin/ui";
 import { api } from "@/lib/admin/client";
 import { showError } from "@/lib/admin/format";
 import type { SiteSettings } from "@/lib/admin/types";
@@ -159,6 +159,16 @@ export default function SettingsPage() {
               <Plus className="size-4" /> Add branch
             </Btn>
           </div>
+        </Card>
+
+        <Card title="Cancellation policy" className="xl:col-span-2" actions={<span className="text-xs text-ink-500">Printed on every booking bill</span>}>
+          <Field hint="One rule per line. They are numbered on the bill in this order. Leave it empty to leave the policy off the bill." error={e.cancellation_policy?.message}>
+            <Controller
+              control={control}
+              name="cancellation_policy"
+              render={({ field }) => <LinesInput rows={7} value={field.value ?? []} onChange={field.onChange} placeholder="Cancelled within 2 days of booking: ₹500 per person is deducted." />}
+            />
+          </Field>
         </Card>
       </div>
 

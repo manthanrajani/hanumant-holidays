@@ -294,6 +294,7 @@ export type SiteSettings = {
   branches: { city: string; address: string; phone: string }[];
   accreditations: string[];
   gst_number: string;
+  cancellation_policy: string[];
 };
 
 export type AuditLog = {
@@ -319,3 +320,76 @@ export type CancellationPolicy = Timestamps & {
   slabs: { days_before: number; refund_percent: number }[];
   terms: string;
 };
+
+// ---------- booking slips (office bookings with a bill) ----------
+
+export type SlipPaymentMode = "cash" | "upi" | "online" | "bank_transfer" | "card" | "cheque";
+
+export interface SlipPayment {
+  amount: number;
+  mode: SlipPaymentMode;
+  paid_on: string | null;
+  note: string | null;
+}
+
+export type TravelClass = "ac" | "non_ac";
+
+export interface SlipPassenger {
+  name: string;
+  gender: "M" | "F" | null;
+  age: number | null;
+}
+
+/** Train and hotel details and the passenger list, as on the printed booking form. */
+export interface BookingSlipForm {
+  alt_mobile: string | null;
+  train_class: TravelClass | null;
+  room_type: TravelClass | null;
+  room_share_min: number | null;
+  room_share_max: number | null;
+  passengers: SlipPassenger[];
+}
+
+export interface BookingSlipRow {
+  id: string;
+  slip_no: number;
+  customer_name: string;
+  mobile: string;
+  tour_name: string;
+  booking_date: string;
+  tour_date: string | null;
+  adults: number;
+  children: number;
+  amount_total: number;
+  amount_paid: number;
+  amount_due: number;
+  created_at: string;
+}
+
+export interface BookingSlip extends BookingSlipRow, BookingSlipForm {
+  package_id: string | null;
+  package_title: string | null;
+  adult_price: number;
+  child_price: number;
+  payments: SlipPayment[];
+  notes: string | null;
+  bill_url: string;
+  booking_form_url: string;
+  created_by_name: string | null;
+  updated_at: string;
+}
+
+export interface BookingSlipIn extends BookingSlipForm {
+  package_id: string | null;
+  tour_name: string;
+  customer_name: string;
+  mobile: string;
+  booking_date: string;
+  tour_date: string | null;
+  adults: number;
+  children: number;
+  adult_price: number;
+  child_price: number;
+  payments: SlipPayment[];
+  notes: string | null;
+}

@@ -36,7 +36,7 @@ export function usePolicyOptions() {
 export function usePackageOptions() {
   return useQuery({
     queryKey: ["options", "packages"],
-    queryFn: async () => (await fetchAll<PackageRow>("packages")).map((p) => ({ id: p.id, name: p.title, slug: p.slug, code: p.code })),
+    queryFn: async () => (await fetchAll<PackageRow>("packages")).map((p) => ({ id: p.id, name: p.title, slug: p.slug, code: p.code, base_price: p.base_price })),
     staleTime: 60_000,
   });
 }

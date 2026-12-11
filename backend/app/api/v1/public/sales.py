@@ -24,7 +24,7 @@ from app.schemas.booking import (
 )
 from app.schemas.common import ERROR_RESPONSES, ErrorResponse, Message
 from app.schemas.enquiry import EnquiryCreate, EnquiryCreated, EnquiryStatusOut, NewsletterIn
-from app.services import bookings, enquiries
+from app.services import booking_slips, bookings, enquiries
 from app.services.pdf import voucher_pdf
 
 router = APIRouter()
@@ -205,5 +205,46 @@ async def voucher(db: DB, booking_ref: Ref, token: Annotated[str, Query(min_leng
         headers={
             "Content-Disposition": f'inline; filename="{b.booking_ref}.pdf"',
             "Cache-Control": "private, no-store",
+        },
+    )
+
+
+ShareToken = Annotated[str, Path(min_length=32, max_length=48, pattern=r"^[A-Za-z0-9_-]+$")]
+
+
+@router.get(
+    "/bills/{token}.pdf",
+    response_class=Response,
+    responses={200: {"content": {"application/pdf": {}}}, **ERROR_RESPONSES},
+    summary="Customer's bill (link sent on WhatsApp)",
+    description="The unguessable token in the link is the only key. Links are created in the admin's booking slips.",
+    tags=["bookings"],
+)
+@limiter.limit("30/minute")
+async def shared_bill(request: Request, db: DB, token: ShareToken) -> Response:
+    return _shared_pdf(*await booking_slips.render_shared_bill(db, token, "bill"))
+
+
+@router.get(
+    "/booking-forms/{token}.pdf",
+    response_class=Response,
+    responses={200: {"content": {"application/pdf": {}}}, **ERROR_RESPONSES},
+    summary="Customer's booking form (link sent on WhatsApp)",
+    description="Passengers with a box for each to sign, and the cancellation policy. Same token as the bill link.",
+    tags=["bookings"],
+)
+@limiter.limit("30/minute")
+async def shared_booking_form(request: Request, db: DB, token: ShareToken) -> Response:
+    return _shared_pdf(*await booking_slips.render_shared_bill(db, token, "booking-form"))
+
+
+def _shared_pdf(body: bytes, filename: str) -> Response:
+    return Response(
+        body,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'inline; filename="{filename}"',
+            "Cache-Control": "private, no-store",
+            "X-Robots-Tag": "noindex, nofollow",
         },
     )

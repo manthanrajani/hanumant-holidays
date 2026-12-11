@@ -67,6 +67,7 @@ Sign in at `http://localhost:3000/admin` with the admin account created by the b
 | Dashboard | Enquiries, conversion, revenue, follow-ups due, top packages, departures filling up |
 | Enquiries | Filter, search, assign, set follow-ups, log notes, mark won/lost, export CSV, call or WhatsApp in one click |
 | Bookings | Payments, travellers (IDs masked), confirm/complete/cancel, Razorpay refunds, internal notes |
+| Booking slips | Office and phone bookings: **+ New booking** records the customer, tour, adults/children with the price per person, up to four payments received and notes, plus the booking-form details: a second mobile, train and hotel room (AC / Non-AC), persons per room and the passenger list (name, gender, age). Slip numbers start at 800. Each slip has two branded PDFs, the booking slip (bill) and the booking form (a signature line per passenger and the cancellation policy from Settings), each to download or print, and both sent as links on WhatsApp to the customer's number |
 | Packages | Full editor (photos, itinerary, hotels, FAQs, SEO), publish, duplicate, departure dates with seats and prices, passenger lists |
 | Destinations, themes, policies, testimonials, FAQs, blog, banners, coupons | List + edit drawer |
 | Site settings, team, activity log | Admins only |
