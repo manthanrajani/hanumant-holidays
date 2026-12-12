@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { EnquireButton } from "@/components/forms/EnquireButton";
+import { buttonClass } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { BookingWidget, MobileBookBar } from "@/components/package/BookingWidget";
@@ -364,7 +364,9 @@ async function PackageDetail({ params }: { params: PageProps<"/tours/[slug]">["p
             <div className="rounded-3xl bg-saffron-50 p-5 text-center ring-1 ring-saffron-100">
               <p className="font-semibold text-navy-900">Want changes to this plan?</p>
               <p className="mt-1 text-sm text-ink-700">Add days, upgrade hotels or change dates.</p>
-              <EnquireButton label="Customise this tour" variant="navy" className="mt-4 w-full" prefill={{ package_slug: p.slug, title: p.title, message: "I'd like to customise this tour: " }} />
+              <Link href={`/customised-tour?tour=${p.slug}#custom-tour-form`} className={buttonClass("navy", "md", "mt-4 w-full")}>
+                Customize this tour
+              </Link>
             </div>
           </div>
         </aside>

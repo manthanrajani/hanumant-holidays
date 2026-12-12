@@ -3,8 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { ChevronDown, Copy, Loader2, Send } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { ChevronDown, Compass, Copy, Loader2, Map as MapIcon, Send } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useForm, useWatch } from "react-hook-form";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -14,6 +15,13 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { enquirySchema, submitEnquiry } from "@/lib/enquiry";
 import { cn, whatsappLink } from "@/lib/utils";
 import { Field, inputClass } from "./EnquiryForm";
+
+export interface TourOption {
+  slug: string;
+  title: string;
+  region: "india" | "international";
+  days: number;
+}
 
 export const BUDGETS = ["Under ₹25,000", "₹25,000 – ₹50,000", "₹50,000 – ₹75,000", "₹75,000 – ₹1,00,000", "₹1,00,000 – ₹1,50,000", "₹1,50,000+"];
 // Kept under 20 characters: they are stored as the enquiry's hotel category.
@@ -39,7 +47,9 @@ const schema = z
     name: enquirySchema.shape.name,
     phone: enquirySchema.shape.phone,
     email: z.string().trim().min(1, "Please enter your email").email("Enter a valid email"),
-    destination: z.string().trim().min(2, "Tell us where you want to go").max(120),
+    mode: z.enum(["tour", "anywhere"]),
+    tour: z.string().optional(),
+    destination: z.string().trim().max(120).optional(),
     departure: z.string().min(1, "Pick a departure date"),
     nights: z.coerce.number({ message: "Enter the number of nights" }).int().min(1, "Enter the number of nights").max(60, "60 nights at most"),
     adults: z.coerce.number().int().min(1).max(15),
@@ -50,6 +60,11 @@ const schema = z
     requirements: z.string().trim().max(800).optional(),
     description: z.string().trim().max(1000).optional(),
     website: z.string().max(0).optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.mode === "tour" && !v.tour) ctx.addIssue({ code: "custom", path: ["tour"], message: "Choose the tour you want to customize" });
+    if (v.mode === "anywhere" && (v.destination ?? "").length < 2)
+      ctx.addIssue({ code: "custom", path: ["destination"], message: "Tell us where you want to go" });
   });
 
 type Input = z.input<typeof schema>;
@@ -60,28 +75,43 @@ function today() {
 }
 
 /** The Customized Tour page's form. Sends a "custom" enquiry, which lands on Admin → Custom trips. */
-export function CustomTourForm() {
+export function CustomTourForm({ tours }: { tours: TourOption[] }) {
   const site = useSite();
+  // /customised-tour?tour=<slug> (the "Customize this tour" button on a tour page) starts from that tour.
+  const wanted = useSearchParams().get("tour");
+  const preset = tours.find((t) => t.slug === wanted);
   const [result, setResult] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
+    control,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<Input>({
     resolver: zodResolver(schema),
-    defaultValues: { destination: "", adults: 2, children: 0, budget: "", stay: "", vehicle: "No preference", nights: "" as unknown as number },
+    defaultValues: {
+      mode: preset ? "tour" : "anywhere",
+      tour: preset?.slug ?? "",
+      nights: (preset ? Math.max(preset.days - 1, 1) : "") as unknown as number,
+      destination: "",
+      adults: 2, children: 0, budget: "", stay: "", vehicle: "No preference" },
   });
+
+  const mode = useWatch({ control, name: "mode" });
 
   const onSubmit = handleSubmit(async (raw) => {
     try {
       const v = schema.parse(raw);
-      const message = [v.requirements && `Special requirements: ${v.requirements}`, v.description && `Trip description: ${v.description}`].filter(Boolean).join("\n\n");
+      const base = v.mode === "tour" ? tours.find((t) => t.slug === v.tour) : undefined;
+      const message = [base && `Customize our tour: ${base.title}`, v.requirements && `Special requirements: ${v.requirements}`, v.description && `Trip description: ${v.description}`].filter(Boolean).join("\n\n");
       const res = await submitEnquiry({
         type: "custom",
         name: v.name,
         phone: v.phone,
         email: v.email,
-        destination: v.destination,
+        destination: base ? base.title : v.destination,
+        package_slug: base?.slug,
         travel_date_from: v.departure,
         adults: v.adults,
         children: v.children,
@@ -89,6 +119,7 @@ export function CustomTourForm() {
         message: message || undefined,
         extra: {
           form: "customized-tour",
+          base_tour: base?.title,
           vehicle: v.vehicle && v.vehicle !== "No preference" ? v.vehicle : undefined,
           plan: { nights: v.nights, budget: v.budget },
         },
@@ -163,16 +194,69 @@ export function CustomTourForm() {
             <fieldset>
               <legend className="mb-4 text-sm font-bold uppercase tracking-wider text-navy-900">2. Your trip</legend>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <Field label="Destination *" error={errors.destination?.message} className="col-span-2 lg:col-span-4">
-                  <input
-                    className={inputClass}
-                    autoComplete="off"
-                    maxLength={120}
-                    placeholder="Where do you want to go? e.g. Kashmir, Switzerland, Kashmir + Ladakh"
-                    aria-invalid={!!errors.destination}
-                    {...register("destination")}
-                  />
-                </Field>
+                <div role="radiogroup" aria-label="What would you like to customize?" className="col-span-2 grid gap-3 sm:grid-cols-2 lg:col-span-4">
+                  {(
+                    [
+                      { value: "tour", icon: MapIcon, title: "Customize one of our tours", body: "Start from a listed tour and change the days, hotels or route." },
+                      { value: "anywhere", icon: Compass, title: "Anywhere else", body: "Any place in India or abroad. We design the tour from scratch." },
+                    ] as const
+                  ).map((o) => (
+                    <label
+                      key={o.value}
+                      className={cn(
+                        "flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition",
+                        mode === o.value ? "border-saffron-500 bg-saffron-50/60" : "border-sand-200 hover:border-saffron-300",
+                      )}
+                    >
+                      <input type="radio" value={o.value} className="sr-only" {...register("mode")} />
+                      <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", mode === o.value ? "bg-saffron-500 text-white" : "bg-sand-100 text-navy-900")}>
+                        <o.icon className="size-5" />
+                      </span>
+                      <span>
+                        <span className="block font-semibold text-navy-900">{o.title}</span>
+                        <span className="mt-0.5 block text-sm text-ink-700">{o.body}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {mode === "tour" ? (
+                  <Field label="Tour to customize *" error={errors.tour?.message} className="col-span-2 lg:col-span-4">
+                    <Select
+                      aria-invalid={!!errors.tour}
+                      {...register("tour", {
+                        onChange: (e: React.ChangeEvent<HTMLSelectElement>) => {
+                          const t = tours.find((x) => x.slug === e.target.value);
+                          if (t && !getValues("nights")) setValue("nights", Math.max(t.days - 1, 1));
+                        },
+                      })}
+                    >
+                      <option value="">Choose one of our tours</option>
+                      {(["india", "international"] as const).map((r) => {
+                        const items = tours.filter((t) => t.region === r);
+                        return items.length ? (
+                          <optgroup key={r} label={r === "india" ? "Domestic" : "International"}>
+                            {items.map((t) => (
+                              <option key={t.slug} value={t.slug}>
+                                {t.title} ({t.days} days)
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null;
+                      })}
+                    </Select>
+                  </Field>
+                ) : (
+                  <Field label="Destination *" error={errors.destination?.message} className="col-span-2 lg:col-span-4">
+                    <input
+                      className={inputClass}
+                      autoComplete="off"
+                      maxLength={120}
+                      placeholder="Where do you want to go? e.g. Switzerland, Kashmir + Ladakh, Rameshwaram"
+                      aria-invalid={!!errors.destination}
+                      {...register("destination")}
+                    />
+                  </Field>
+                )}
                 <Field label="Departure date *" error={errors.departure?.message}>
                   <input className={cn(inputClass, "px-3 sm:px-4")} type="date" min={today()} aria-invalid={!!errors.departure} {...register("departure")} />
                 </Field>

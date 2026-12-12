@@ -177,3 +177,31 @@ async def test_customized_tour_form_payload(client: httpx.AsyncClient, db: Async
     assert e.hotel_category == "Boutique / Homestay"
     assert e.extra["vehicle"] == "Tempo Traveller"
     assert e.extra["plan"]["nights"] == 6
+
+
+async def test_customizing_a_listed_tour_links_it(client: httpx.AsyncClient, db: AsyncSession) -> None:
+    pkg = await make_package(db, slug="kashmir-paradise")
+    await db.commit()
+    payload = {
+        **BASE,
+        "type": "custom",
+        "package_slug": "kashmir-paradise",
+        "destination": pkg.title,
+        "travel_date_from": "2027-04-12",
+        "adults": 2,
+        "hotel_category": "4-star",
+        "message": f"Customize our tour: {pkg.title}",
+        "extra": {
+            "form": "customized-tour",
+            "base_tour": pkg.title,
+            "plan": {"nights": 5, "budget": "₹25,000 – ₹50,000"},
+        },
+    }
+    res = await client.post("/enquiries", json=payload)
+    assert res.status_code == 201, res.text
+    e = await db.scalar(select(Enquiry))
+    assert e is not None
+    assert (e.type, e.package_id) == ("custom", pkg.id)
+    # A plain enquiry about the same tour is a separate lead.
+    other = await client.post("/enquiries", json={**BASE, "type": "package", "package_slug": "kashmir-paradise"})
+    assert other.json()["reference_id"] != res.json()["reference_id"]

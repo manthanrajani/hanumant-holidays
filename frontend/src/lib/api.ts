@@ -117,6 +117,27 @@ export async function getGroupDepartures(): Promise<GroupDeparture[]> {
 }
 
 /** Everything the home search box can suggest, filtered instantly in the browser. */
+/** Every published tour, in the site's recommended order: the Customized Tour form lists them. */
+export async function getTourOptions(): Promise<{ slug: string; title: string; region: PackageCard["region"]; days: number }[]> {
+  cacheTag("packages");
+  cacheLife("hours");
+  const pages: Paginated<PackageCard>[] = [];
+  if (!API) {
+    for (let page = 1; page <= 20; page++) {
+      const res = await sample.getPackages({ page });
+      pages.push(res);
+      if (page >= res.pages) break;
+    }
+  } else {
+    const first = await getList<Paginated<PackageCard>>("packages", { page_size: 50 });
+    const rest = await Promise.all(
+      Array.from({ length: Math.min(first.pages, 10) - 1 }, (_, i) => getList<Paginated<PackageCard>>("packages", { page_size: 50, page: i + 2 })),
+    );
+    pages.push(first, ...rest);
+  }
+  return pages.flatMap((p) => p.items).map((p) => ({ slug: p.slug, title: p.title, region: p.region, days: p.duration_days }));
+}
+
 export async function getSearchIndex(): Promise<SearchItem[]> {
   cacheTag("packages", "destinations");
   cacheLife("hours");

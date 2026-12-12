@@ -1,11 +1,12 @@
 import { ArrowRight, Clock, Headset, ShieldCheck, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { CustomTourForm } from "@/components/forms/CustomTourForm";
 import { PageHero } from "@/components/layout/PageHero";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
-import { getDestinations, getSiteSettings } from "@/lib/api";
+import { getDestinations, getSiteSettings, getTourOptions } from "@/lib/api";
 import { IMG } from "@/lib/data/images";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ const promises = [
 ];
 
 export default async function CustomTourPage() {
-  const [destinations, site] = await Promise.all([getDestinations(), getSiteSettings()]);
+  const [destinations, site, tours] = await Promise.all([getDestinations(), getSiteSettings(), getTourOptions()]);
   const groups = [
     { label: "Domestic tours", items: destinations.filter((d) => d.region === "india") },
     { label: "International tours", items: destinations.filter((d) => d.region === "international") },
@@ -95,7 +96,10 @@ export default async function CustomTourPage() {
 
       {/* the form */}
       <section className="container-x pb-20">
-        <CustomTourForm />
+        {/* The form reads ?tour= from the address, so it renders inside a Suspense boundary. */}
+        <Suspense fallback={<div className="h-[56rem] animate-pulse rounded-[2rem] bg-white shadow-lift ring-1 ring-navy-900/5" />}>
+          <CustomTourForm tours={tours} />
+        </Suspense>
       </section>
 
       {/* destinations by region */}
