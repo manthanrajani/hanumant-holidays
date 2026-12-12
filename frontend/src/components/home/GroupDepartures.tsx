@@ -60,6 +60,7 @@ export function GroupDepartures({ departures, limit = 6 }: { departures: GroupDe
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: i * 0.05 } }}
                 exit={{ opacity: 0, y: -10 }}
+                className="min-w-0"
               >
                 <Link
                   href={`/tours/${d.package_slug}#dates`}
@@ -69,10 +70,10 @@ export function GroupDepartures({ departures, limit = 6 }: { departures: GroupDe
                     <Image src={unsplash(d.image, 240, 60)} alt="" fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-saffron-600">
+                    <p className="truncate text-xs font-semibold text-saffron-600">
                       {formatDate(d.start_date, true)} – {formatDate(d.end_date)} · {d.duration_days}D/{d.duration_nights}N
                     </p>
-                    <p className="mt-0.5 truncate font-semibold text-navy-900">{d.package_title}</p>
+                    <p className="mt-0.5 line-clamp-2 font-semibold leading-snug text-navy-900 sm:truncate">{d.package_title}</p>
                     <div className="mt-2 flex items-center gap-3">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-sand-100">
                         <div className={cn("h-full rounded-full", d.status === "sold_out" ? "bg-ink-500" : pct > 75 ? "bg-red-500" : "bg-teal-600")} style={{ width: `${pct}%` }} />

@@ -117,7 +117,7 @@ export function Header({
         >
           <Logo light={!solid} />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             {mainNav.map((item) =>
               item.mega ? (
                 <div
@@ -194,7 +194,7 @@ export function Header({
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               className={cn(
-                "grid size-11 place-items-center rounded-full transition lg:hidden",
+                "grid size-11 place-items-center rounded-full transition xl:hidden",
                 solid
                   ? "text-navy-900 hover:bg-navy-900/5"
                   : "text-white hover:bg-white/10",
@@ -215,7 +215,7 @@ export function Header({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => clearTimeout(timer.current)}
-              className="absolute inset-x-0 top-full hidden border-t border-sand-200 bg-white shadow-lift lg:block"
+              className="absolute inset-x-0 top-full hidden border-t border-sand-200 bg-white shadow-lift xl:block"
             >
               <div className="container-x grid grid-cols-12 gap-8 py-8">
                 <div className="col-span-8">

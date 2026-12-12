@@ -215,7 +215,41 @@ async function PackageDetail({ params }: { params: PageProps<"/tours/[slug]">["p
 
           <section id="dates" className="scroll-mt-40">
             <H2>Dates &amp; prices</H2>
-            <div className="overflow-x-auto rounded-3xl bg-white shadow-soft ring-1 ring-navy-900/5">
+            <ul className="space-y-3 sm:hidden">
+              {p.departures.map((d) => (
+                <li key={d.id} className={cn("rounded-2xl bg-white p-4 shadow-soft ring-1 ring-navy-900/5", d.status === "sold_out" && "opacity-50")}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2 font-semibold text-navy-900">
+                      <CalendarDays className="size-4 text-saffron-500" /> {formatDate(d.start_date)}
+                    </span>
+                    <span
+                      className={cn(
+                        "shrink-0 rounded-full px-3 py-1 text-xs font-semibold",
+                        d.status === "sold_out" ? "bg-sand-100 text-ink-500" : d.status === "filling_fast" ? "bg-red-50 text-red-600" : "bg-teal-50 text-teal-700",
+                      )}
+                    >
+                      {d.status === "sold_out" ? "Sold out" : d.status === "filling_fast" ? `Only ${d.seats_left} left` : `${d.seats_left} seats`}
+                    </span>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-sand-100 pt-3 text-sm">
+                    {(
+                      [
+                        ["Twin", d.price_twin],
+                        ["Triple", d.price_triple],
+                        ["Single", d.price_single],
+                        ["Child", d.price_child],
+                      ] as const
+                    ).map(([label, price]) => (
+                      <div key={label} className="flex items-baseline justify-between gap-2">
+                        <dt className="text-ink-500">{label}</dt>
+                        <dd className={cn("tabular-nums", label === "Twin" ? "font-semibold text-navy-900" : "text-ink-700")}>{formatINR(price)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto rounded-3xl bg-white shadow-soft ring-1 ring-navy-900/5 sm:block">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="bg-sand-50 text-xs uppercase tracking-wider text-ink-500">
                   <tr>

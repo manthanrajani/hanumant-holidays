@@ -227,7 +227,7 @@ export default async function HomePage() {
                     <p className="mt-1 text-lg font-semibold">
                       {formatINR(fm.base_price)}
                       {fm.original_price && (
-                        <span className="ml-2 text-sm font-normal text-white/50 line-through">
+                        <span className="block text-sm font-normal text-white/50 line-through sm:ml-2 sm:inline">
                           {formatINR(fm.original_price)}
                         </span>
                       )}

@@ -26,7 +26,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
         {site.tagline && (
           <span
             className={cn(
-              "mt-0.5 hidden text-[0.56rem] font-semibold uppercase tracking-[0.2em] transition-colors sm:block",
+              "mt-1.5 hidden text-[0.56rem] font-semibold uppercase tracking-[0.2em] transition-colors sm:block",
               light ? "text-white/75" : "text-navy-700",
             )}
           >

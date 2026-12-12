@@ -98,7 +98,7 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
       transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.85 }}
       className="mx-auto max-w-6xl rounded-[1.75rem] bg-white/95 p-3 shadow-[0_30px_80px_-20px_rgb(6_26_43/0.45)] ring-1 ring-black/5 backdrop-blur-xl md:p-4"
     >
-      <div role="tablist" aria-label="Trip type" className="no-scrollbar flex gap-1 overflow-x-auto px-1 pb-3">
+      <div role="tablist" aria-label="Trip type" className="no-scrollbar grid grid-cols-2 gap-1 px-1 pb-3 sm:flex sm:overflow-x-auto">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -107,7 +107,7 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
             className={cn(
-              "relative shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition",
+              "relative shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition sm:px-4",
               tab === t.key ? "bg-navy-900 text-white" : "text-ink-700 hover:bg-sand-100",
             )}
           >
