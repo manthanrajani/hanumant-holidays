@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { ChevronDown, Copy, Loader2, Send } from "lucide-react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -14,14 +14,6 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { enquirySchema, submitEnquiry } from "@/lib/enquiry";
 import { cn, whatsappLink } from "@/lib/utils";
 import { Field, inputClass } from "./EnquiryForm";
-
-export interface TourDestination {
-  slug: string;
-  name: string;
-  region: "india" | "international";
-}
-
-const OTHER = "__other";
 
 export const BUDGETS = ["Under ₹25,000", "₹25,000 – ₹50,000", "₹50,000 – ₹75,000", "₹75,000 – ₹1,00,000", "₹1,00,000 – ₹1,50,000", "₹1,50,000+"];
 // Kept under 20 characters: they are stored as the enquiry's hotel category.
@@ -47,8 +39,7 @@ const schema = z
     name: enquirySchema.shape.name,
     phone: enquirySchema.shape.phone,
     email: z.string().trim().min(1, "Please enter your email").email("Enter a valid email"),
-    destination: z.string().min(1, "Choose where you want to go"),
-    other_destination: z.string().trim().max(120).optional(),
+    destination: z.string().trim().min(2, "Tell us where you want to go").max(120),
     departure: z.string().min(1, "Pick a departure date"),
     nights: z.coerce.number({ message: "Enter the number of nights" }).int().min(1, "Enter the number of nights").max(60, "60 nights at most"),
     adults: z.coerce.number().int().min(1).max(15),
@@ -59,10 +50,6 @@ const schema = z
     requirements: z.string().trim().max(800).optional(),
     description: z.string().trim().max(1000).optional(),
     website: z.string().max(0).optional(),
-  })
-  .refine((v) => v.destination !== OTHER || (v.other_destination ?? "").length >= 2, {
-    path: ["other_destination"],
-    message: "Tell us the destination",
   });
 
 type Input = z.input<typeof schema>;
@@ -73,33 +60,28 @@ function today() {
 }
 
 /** The Customized Tour page's form. Sends a "custom" enquiry, which lands on Admin → Custom trips. */
-export function CustomTourForm({ destinations }: { destinations: TourDestination[] }) {
+export function CustomTourForm() {
   const site = useSite();
   const [result, setResult] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
-    control,
     formState: { errors, isSubmitting },
   } = useForm<Input>({
     resolver: zodResolver(schema),
     defaultValues: { destination: "", adults: 2, children: 0, budget: "", stay: "", vehicle: "No preference", nights: "" as unknown as number },
   });
-  const destination = useWatch({ control, name: "destination" });
 
   const onSubmit = handleSubmit(async (raw) => {
     try {
       const v = schema.parse(raw);
-      const picked = destinations.find((d) => d.slug === v.destination);
-      const place = picked ? picked.name : (v.other_destination ?? "");
       const message = [v.requirements && `Special requirements: ${v.requirements}`, v.description && `Trip description: ${v.description}`].filter(Boolean).join("\n\n");
       const res = await submitEnquiry({
         type: "custom",
         name: v.name,
         phone: v.phone,
         email: v.email,
-        destination: place,
-        destinations: picked ? [picked.slug] : [],
+        destination: v.destination,
         travel_date_from: v.departure,
         adults: v.adults,
         children: v.children,
@@ -117,11 +99,6 @@ export function CustomTourForm({ destinations }: { destinations: TourDestination
       toast.error(e instanceof Error ? e.message : "Something went wrong");
     }
   });
-
-  const groups = [
-    { label: "Domestic", items: destinations.filter((d) => d.region === "india") },
-    { label: "International", items: destinations.filter((d) => d.region === "international") },
-  ];
 
   return (
     <div id="custom-tour-form" className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-navy-900/5">
@@ -186,30 +163,16 @@ export function CustomTourForm({ destinations }: { destinations: TourDestination
             <fieldset>
               <legend className="mb-4 text-sm font-bold uppercase tracking-wider text-navy-900">2. Your trip</legend>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <Field label="Destination *" error={errors.destination?.message} className="col-span-2">
-                  <Select aria-invalid={!!errors.destination} {...register("destination")}>
-                    <option value="">Choose a destination</option>
-                    {groups.map((g) =>
-                      g.items.length ? (
-                        <optgroup key={g.label} label={g.label}>
-                          {g.items.map((d) => (
-                            <option key={d.slug} value={d.slug}>
-                              {d.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ) : null,
-                    )}
-                    <option value={OTHER}>Other / more than one place</option>
-                  </Select>
+                <Field label="Destination *" error={errors.destination?.message} className="col-span-2 lg:col-span-4">
+                  <input
+                    className={inputClass}
+                    autoComplete="off"
+                    maxLength={120}
+                    placeholder="Where do you want to go? e.g. Kashmir, Switzerland, Kashmir + Ladakh"
+                    aria-invalid={!!errors.destination}
+                    {...register("destination")}
+                  />
                 </Field>
-                {destination === OTHER ? (
-                  <Field label="Which places? *" error={errors.other_destination?.message} className="col-span-2">
-                    <input className={inputClass} placeholder="e.g. Kashmir and Ladakh" aria-invalid={!!errors.other_destination} {...register("other_destination")} />
-                  </Field>
-                ) : (
-                  <div className="hidden lg:col-span-2 lg:block" />
-                )}
                 <Field label="Departure date *" error={errors.departure?.message}>
                   <input className={cn(inputClass, "px-3 sm:px-4")} type="date" min={today()} aria-invalid={!!errors.departure} {...register("departure")} />
                 </Field>

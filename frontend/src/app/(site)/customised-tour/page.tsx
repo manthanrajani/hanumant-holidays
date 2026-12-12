@@ -24,7 +24,6 @@ const promises = [
 
 export default async function CustomTourPage() {
   const [destinations, site] = await Promise.all([getDestinations(), getSiteSettings()]);
-  const list = destinations.map((d) => ({ slug: d.slug, name: d.name, region: d.region }));
   const groups = [
     { label: "Domestic tours", items: destinations.filter((d) => d.region === "india") },
     { label: "International tours", items: destinations.filter((d) => d.region === "international") },
@@ -96,7 +95,7 @@ export default async function CustomTourPage() {
 
       {/* the form */}
       <section className="container-x pb-20">
-        <CustomTourForm destinations={list} />
+        <CustomTourForm />
       </section>
 
       {/* destinations by region */}
