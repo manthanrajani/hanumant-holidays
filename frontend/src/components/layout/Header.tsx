@@ -117,7 +117,7 @@ export function Header({
         >
           <Logo light={!solid} />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex 2xl:gap-1">
             {mainNav.map((item) =>
               item.mega ? (
                 <div
@@ -129,7 +129,7 @@ export function Header({
                     href={item.href}
                     aria-expanded={mega === item.mega}
                     className={cn(
-                      "group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.92rem] font-semibold transition",
+                      "group relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-semibold transition 2xl:px-3.5",
                       solid
                         ? "text-navy-900 hover:bg-navy-900/5"
                         : "text-white hover:bg-white/10",
@@ -150,7 +150,7 @@ export function Header({
                   href={item.href}
                   onMouseEnter={closeMega}
                   className={cn(
-                    "group relative rounded-full px-3.5 py-2 text-[0.92rem] font-semibold transition",
+                    "group relative whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-semibold transition 2xl:px-3.5",
                     solid
                       ? "text-navy-900 hover:bg-navy-900/5"
                       : "text-white hover:bg-white/10",

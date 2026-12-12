@@ -388,3 +388,22 @@ async def test_booking_list_filters(client: httpx.AsyncClient, db: AsyncSession)
     b = await db.get(Booking, created["booking_id"])
     assert b is not None
     assert b.status == BookingStatus.pending_payment
+
+
+async def test_custom_trips_have_their_own_list(client: httpx.AsyncClient, db: AsyncSession) -> None:
+    h = await admin_headers(client, db)
+    await client.post("/enquiries", json={"name": "Asha Shah", "phone": "9876500101", "type": "quick"})
+    await client.post(
+        "/enquiries",
+        json={
+            "name": "Ravi Patel",
+            "phone": "9876500102",
+            "type": "custom",
+            "extra": {"plan": {"destinations": ["kashmir"], "month": "2027-04", "adults": 2}},
+        },
+    )
+    custom = (await client.get("/admin/enquiries", headers=h, params={"type": "custom"})).json()
+    assert [r["name"] for r in custom["items"]] == ["Ravi Patel"]
+    inbox = (await client.get("/admin/enquiries", headers=h, params={"exclude_type": "custom"})).json()
+    assert [r["name"] for r in inbox["items"]] == ["Asha Shah"]
+    assert (await client.get("/admin/enquiries", headers=h)).json()["total"] == 2

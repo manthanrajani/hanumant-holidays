@@ -5,6 +5,7 @@ import { CalendarDays, Clock, IndianRupee, MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState } from "react";
+import { CustomTripQuickForm } from "@/components/forms/CustomTripQuickForm";
 import { buttonClass } from "@/components/ui/button";
 import { useUpcomingMonths } from "@/lib/hooks";
 import { cn, unsplash } from "@/lib/utils";
@@ -22,6 +23,7 @@ const tabs = [
   { key: "group", label: "Group tours" },
   { key: "pilgrimage", label: "Yatra" },
   { key: "honeymoon", label: "Honeymoon" },
+  { key: "custom", label: "Customized tour" },
 ] as const;
 
 const durations = [
@@ -90,6 +92,7 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
   };
 
   const showList = focus && results.length > 0;
+  const destinationNames = useMemo(() => index.filter((x) => x.type === "destination").map((x) => x.title), [index]);
 
   return (
     <m.div
@@ -108,6 +111,7 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
             onClick={() => setTab(t.key)}
             className={cn(
               "relative shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition sm:px-4",
+              t.key === "custom" && "col-span-2 sm:col-span-1",
               tab === t.key ? "bg-navy-900 text-white" : "text-ink-700 hover:bg-sand-100",
             )}
           >
@@ -116,6 +120,9 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
         ))}
       </div>
 
+      {tab === "custom" ? (
+        <CustomTripQuickForm destinations={destinationNames} />
+      ) : (
       <form onSubmit={submit} className="grid gap-2 md:grid-cols-[1.6fr_1fr_1fr_1fr_auto] md:gap-0 md:rounded-2xl md:bg-sand-50 md:p-2">
         {/* destination typeahead */}
         <div className="relative rounded-2xl bg-sand-50 md:bg-transparent">
@@ -217,6 +224,7 @@ export function SearchCard({ index }: { index: SearchItem[] }) {
           <Search className="size-5" /> Search
         </button>
       </form>
+      )}
     </m.div>
   );
 }

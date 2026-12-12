@@ -51,6 +51,7 @@ class EnquiryFilters:
     q: str | None = None
     follow_up_due: bool = False
     sort: str = "newest"
+    exclude_type: EnquiryType | None = None
 
 
 def ist_start(d: date) -> datetime:
@@ -62,6 +63,8 @@ def _enquiry_query(f: EnquiryFilters) -> Select[Enquiry]:
     stmt = stmt.where(Enquiry.status == f.status) if f.status else stmt.where(Enquiry.status != EnquiryStatus.spam)
     if f.type:
         stmt = stmt.where(Enquiry.type == f.type)
+    if f.exclude_type:
+        stmt = stmt.where(Enquiry.type != f.exclude_type)
     if f.assigned_to:
         stmt = stmt.where(Enquiry.assigned_to_id == f.assigned_to)
     if f.unassigned:

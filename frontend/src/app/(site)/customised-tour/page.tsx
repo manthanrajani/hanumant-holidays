@@ -6,7 +6,7 @@ import { getDestinations } from "@/lib/api";
 import { IMG } from "@/lib/data/images";
 
 export const metadata: Metadata = {
-  title: "Plan My Trip – Customised Holiday Builder",
+  title: "Customized Tour – Design Your Own Holiday",
   description: "Design your own holiday in 6 quick steps. Get 2–3 tailored itineraries from a Hanumant Holidays expert within hours, free.",
   alternates: { canonical: "/customised-tour" },
 };
@@ -17,7 +17,7 @@ export default async function CustomTourPage() {
     <>
       <PageHero
         image={IMG.himachal}
-        crumbs={[{ label: "Home", href: "/" }, { label: "Plan my trip" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Customized tour" }]}
         title="Design your"
         script="dream holiday"
         subtitle="Six quick steps. No obligation. Your personal travel expert will reply with tailored options within a few hours."

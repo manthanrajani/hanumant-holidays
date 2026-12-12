@@ -4,7 +4,7 @@ export const mainNav = [
   { label: "Group Tours", href: "/group-tours" },
   { label: "Yatra", href: "/yatra" },
   { label: "Honeymoon", href: "/honeymoon" },
-  { label: "Plan my trip", href: "/customised-tour" },
+  { label: "Customized Tour", href: "/customised-tour" },
 ];
 
 export const footerNav = {
@@ -12,7 +12,7 @@ export const footerNav = {
     { label: "About us", href: "/about" },
     { label: "Contact & branches", href: "/contact" },
     { label: "Wishlist", href: "/wishlist" },
-    { label: "Plan my trip", href: "/customised-tour" },
+    { label: "Customized Tour", href: "/customised-tour" },
   ],
   Tours: [
     { label: "All tours", href: "/tours" },

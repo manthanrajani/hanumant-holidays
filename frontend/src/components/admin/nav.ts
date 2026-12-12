@@ -7,6 +7,7 @@ import {
   Inbox,
   LayoutDashboard,
   MapPin,
+  Map as MapIcon,
   MessageSquareQuote,
   Newspaper,
   Package,
@@ -27,6 +28,7 @@ export const adminNav: NavGroup[] = [
     label: "Sales",
     items: [
       { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+      { href: "/admin/custom-trips", label: "Custom trips", icon: MapIcon },
       { href: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
       { href: "/admin/booking-slips", label: "Booking slips", icon: ReceiptText },
     ],

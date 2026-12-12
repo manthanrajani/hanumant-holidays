@@ -20,11 +20,12 @@ function useNavCounts(enabled: boolean) {
     enabled,
     refetchInterval: 60_000,
     queryFn: async () => {
-      const [enquiries, bookings] = await Promise.all([
-        api<Page<unknown>>("enquiries?status=new&page_size=1"),
+      const [enquiries, custom, bookings] = await Promise.all([
+        api<Page<unknown>>("enquiries?status=new&exclude_type=custom&page_size=1"),
+        api<Page<unknown>>("enquiries?status=new&type=custom&page_size=1"),
         api<Page<unknown>>("bookings?needs_attention=true&page_size=1"),
       ]);
-      return { "/admin/enquiries": enquiries.total, "/admin/bookings": bookings.total } as Record<string, number>;
+      return { "/admin/enquiries": enquiries.total, "/admin/custom-trips": custom.total, "/admin/bookings": bookings.total } as Record<string, number>;
     },
   });
 }

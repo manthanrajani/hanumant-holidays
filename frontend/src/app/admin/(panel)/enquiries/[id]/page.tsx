@@ -200,11 +200,13 @@ export default function EnquiryPage() {
     .filter(Boolean)
     .join(", ");
   const extra = Object.entries(e.extra ?? {}).filter(([, v]) => v !== null && v !== "" && typeof v !== "object");
+  // The trip planner keeps a few answers only in extra.plan.
+  const plan = (e.extra?.plan ?? {}) as { nights?: number; budget?: string };
 
   return (
     <>
       <PageHeader
-        back={{ href: "/admin/enquiries", label: "Enquiries" }}
+        back={e.type === "custom" ? { href: "/admin/custom-trips", label: "Custom trips" } : { href: "/admin/enquiries", label: "Enquiries" }}
         title={
           <span className="flex flex-wrap items-center gap-3">
             {e.name} <StatusBadge status={e.status} />
@@ -212,7 +214,7 @@ export default function EnquiryPage() {
         }
         description={
           <>
-            <span className="font-mono">{e.reference_id}</span> · {label(e.type)} enquiry · received {fmtStamp(e.created_at)}
+            <span className="font-mono">{e.reference_id}</span> · {e.type === "custom" ? "Custom trip request" : `${label(e.type)} enquiry`} · received {fmtStamp(e.created_at)}
           </>
         }
         actions={
@@ -262,7 +264,8 @@ export default function EnquiryPage() {
                   ["Destinations", e.destinations.length ? e.destinations.join(", ") : (e.destination ?? "–")],
                   ["When", e.travel_date_from ? `${fmtDate(e.travel_date_from)}${e.travel_date_to ? ` → ${fmtDate(e.travel_date_to)}` : ""}` : (e.travel_month ?? "–")],
                   ["Travellers", travellers || `${e.travellers}`],
-                  ["Budget / person", e.budget_per_person ? rupees(e.budget_per_person) : "–"],
+                  ...(plan.nights ? [["Nights", String(plan.nights)] as [string, string]] : []),
+                  ["Budget / person", e.budget_per_person ? rupees(e.budget_per_person) : (plan.budget ?? "–")],
                   ["Hotels", e.hotel_category ?? "–"],
                   ["Food", e.meal_preference ? label(e.meal_preference) : "–"],
                   ["Occasion", e.occasion ?? "–"],

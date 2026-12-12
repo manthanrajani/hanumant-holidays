@@ -42,9 +42,12 @@ def enquiry_filters(
     q: Annotated[str | None, Query(max_length=100, description="Name, phone, email or reference")] = None,
     follow_up_due: bool = False,
     sort: Literal["newest", "oldest", "follow_up"] = "newest",
+    exclude_type: Annotated[
+        EnquiryType | None, Query(description="Hide one type, e.g. `custom` for the main inbox")
+    ] = None,
 ) -> svc.EnquiryFilters:
     return svc.EnquiryFilters(
-        status, type, assigned_to, unassigned, date_from, date_to, package_id, q, follow_up_due, sort
+        status, type, assigned_to, unassigned, date_from, date_to, package_id, q, follow_up_due, sort, exclude_type
     )
 
 

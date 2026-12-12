@@ -24,7 +24,7 @@ export async function CtaBand() {
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link href="/customised-tour" className={buttonClass("primary", "lg")}>
-            Plan my trip
+            Design my customized tour
           </Link>
           <a href={whatsappLink(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg")}>
             <WhatsAppIcon className="size-5" /> WhatsApp us
