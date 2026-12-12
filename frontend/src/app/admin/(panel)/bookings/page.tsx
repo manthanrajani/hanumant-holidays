@@ -36,7 +36,7 @@ export default function BookingsPage() {
 
       <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto_auto]">
         <SearchInput value={f.q} onChange={(q) => set({ q })} placeholder="Booking ref, name, phone or email" />
-        <Select value={f.status} onChange={(e) => set({ status: e.target.value })} options={STATUSES} placeholder="All statuses" />
+        <Select value={f.status} onChange={(e) => set({ status: e.target.value })} options={STATUSES} placeholder="All status" />
         <label className="flex items-center gap-2 text-sm text-ink-500">
           From
           <input type="date" value={f.date_from} onChange={(e) => set({ date_from: e.target.value })} className="h-10 rounded-lg border border-ink-900/15 bg-white px-2 text-sm text-ink-900" />
