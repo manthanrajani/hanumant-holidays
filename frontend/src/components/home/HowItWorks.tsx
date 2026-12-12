@@ -20,7 +20,8 @@ export function HowItWorks() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 20, mass: 0.4 });
-  const planeX = useTransform(progress, [0, 1], ["0%", "100%"]);
+  // Moved by `left`, not a 100% translate of a full-width box, which widened the page.
+  const planeLeft = useTransform(progress, [0, 1], ["0%", "100%"]);
 
   return (
     <div ref={ref} className="relative">
@@ -37,7 +38,7 @@ export function HowItWorks() {
             style={{ pathLength: progress }}
           />
         </svg>
-        <m.div className="absolute -top-1 left-0 w-full" style={{ x: planeX }}>
+        <m.div className="absolute -top-1" style={{ left: planeLeft }}>
           <Plane className="-ml-3 size-6 rotate-45 text-saffron-500" />
         </m.div>
       </div>
