@@ -70,7 +70,7 @@ export default function EnquiriesPage() {
         }
       />
 
-      <div className="mb-4 flex gap-1 overflow-x-auto border-b border-ink-900/10">
+      <div className="relative mb-4 flex gap-1 overflow-x-auto border-b border-ink-900/10">
         {[{ value: "", label: "All" }, ...STATUSES.map((s) => ({ value: s, label: label(s) }))].map((s) => (
           <button
             key={s.value}

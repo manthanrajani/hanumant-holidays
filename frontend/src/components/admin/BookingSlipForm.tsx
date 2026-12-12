@@ -373,6 +373,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
     formState,
   } = useForm<FormValues>({ defaultValues: toForm(slip) });
   const { errors, isDirty } = formState;
+  const showBar = !slip || isDirty;
   const passengers = useFieldArray({ control, name: "passengers" });
   const totals = useTotals(control);
   const [departure, bookedOn] = useWatch({ control, name: ["tour_date", "booking_date"] });
@@ -483,9 +484,9 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]"
+      className={cn("grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]", showBar && "pb-20 xl:pb-0")}
     >
-      <div className="space-y-6">
+      <div className="@container min-w-0 space-y-6">
         {formError && (
           <p className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
             {formError}
@@ -493,7 +494,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
         )}
 
         <Card title="Customer">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @lg:grid-cols-2">
             <Field label="Name" required error={err("customer_name")}>
               <Input
                 {...register("customer_name", required("the customer's name"))}
@@ -533,11 +534,11 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
         </Card>
 
         <Card title="Destination and dates">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @lg:grid-cols-2">
             <Field
               label="Package"
               hint="Optional. Fills in the destination and price per adult."
-              className="sm:col-span-2"
+              className="@lg:col-span-2"
             >
               <Select
                 value={packageId}
@@ -557,7 +558,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
               label="Destination"
               required
               error={err("tour_name")}
-              className="sm:col-span-2"
+              className="@lg:col-span-2"
               hint="Printed on the bill."
             >
               <Input
@@ -584,7 +585,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
         </Card>
 
         <Card title="Passengers and package amount">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @lg:grid-cols-2">
             <Field label="Adults" required error={err("adults")}>
               <Input
                 type="number"
@@ -672,7 +673,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
         </Card>
 
         <Card title="Travel and stay">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @lg:grid-cols-2">
             <Field label="Train">
               <Controller
                 control={control}
@@ -705,7 +706,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
               label="Persons per room"
               hint="e.g. 2 to 3: the room is shared by 2 to 3 people. Leave the second box empty for an exact number."
               error={err("room_share_min") ?? err("room_share_max")}
-              className="sm:col-span-2"
+              className="@lg:col-span-2"
             >
               <div className="flex items-center gap-2">
                 <Input
@@ -759,13 +760,13 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
           }
         >
           <p className="-mt-1 mb-4 text-sm text-ink-500">
-            Printed on the booking form with a column for each traveller to
-            sign. Anyone not listed gets a blank line to fill in by hand.
+            Printed on the booking form with each traveller&apos;s Aadhaar
+            number. Anyone not listed gets a blank line to fill in by hand.
             Press Enter in a name to add the next row.
           </p>
           {passengers.fields.length > 0 && (
             <div className="space-y-2">
-              <div className="hidden grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem] gap-2 px-0.5 text-xs font-semibold uppercase tracking-wide text-ink-500 sm:grid">
+              <div className="hidden grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem] gap-2 px-0.5 text-xs font-semibold uppercase tracking-wide text-ink-500 @lg:grid">
                 <span>No.</span>
                 <span>Name</span>
                 <span>Gender</span>
@@ -776,7 +777,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
               {passengers.fields.map((f, i) => (
                 <div
                   key={f.id}
-                  className="grid grid-cols-[1.75rem_minmax(0,1fr)_2.25rem] items-start gap-2 sm:grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem]"
+                  className="grid grid-cols-[1.75rem_minmax(0,1fr)_2.25rem] items-start gap-2 @lg:grid-cols-[1.75rem_minmax(0,1fr)_7rem_4.5rem_10.5rem_2.25rem]"
                 >
                   <span className="pt-2.5 text-sm font-semibold tabular-nums text-navy-900">
                     {i + 1}
@@ -803,7 +804,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                       invalid={!!err(`passengers.${i}.name`)}
                     />
                   </Field>
-                  <div className="col-start-2 grid grid-cols-[minmax(0,1fr)_5rem] gap-2 sm:col-start-auto sm:contents">
+                  <div className="col-start-2 grid grid-cols-[minmax(0,1fr)_5rem] gap-2 @lg:col-start-auto @lg:contents">
                     <Select
                       aria-label={`Passenger ${i + 1}: gender`}
                       {...register(`passengers.${i}.gender`)}
@@ -827,7 +828,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                         invalid={!!err(`passengers.${i}.age`)}
                       />
                     </Field>
-                    <Field error={err(`passengers.${i}.aadhaar`)} className="col-span-2 sm:col-span-1">
+                    <Field error={err(`passengers.${i}.aadhaar`)} className="col-span-2 @lg:col-span-1">
                       <AadhaarInput
                         index={i}
                         invalid={!!err(`passengers.${i}.aadhaar`)}
@@ -839,7 +840,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                     type="button"
                     onClick={() => passengers.remove(i)}
                     aria-label={`Remove passenger ${i + 1}`}
-                    className="col-start-3 row-start-1 mt-0.5 grid size-9 place-items-center rounded-lg text-ink-400 transition hover:bg-red-50 hover:text-red-600 sm:col-start-auto sm:row-start-auto"
+                    className="col-start-3 row-start-1 mt-0.5 grid size-9 place-items-center rounded-lg text-ink-400 transition hover:bg-red-50 hover:text-red-600 @lg:col-start-auto @lg:row-start-auto"
                   >
                     <X className="size-4" />
                   </button>
@@ -875,9 +876,9 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
             {PAYMENT_LABELS.map((ord, i) => (
               <div
                 key={ord}
-                className="grid gap-3 rounded-lg border border-ink-900/8 p-3 sm:grid-cols-[8.5rem_minmax(0,1fr)_9rem_10rem] sm:items-end sm:border-0 sm:p-0 lg:grid-cols-[8.5rem_minmax(0,1fr)_9rem_10rem_minmax(0,1fr)]"
+                className="grid gap-3 rounded-lg border border-ink-900/8 p-3 @lg:grid-cols-[8.5rem_minmax(0,1fr)_9rem_10rem] @lg:items-end @lg:border-0 @lg:p-0 @3xl:grid-cols-[8.5rem_minmax(0,1fr)_9rem_10rem_minmax(0,1fr)]"
               >
-                <p className="text-sm font-semibold text-navy-900 sm:pb-2.5">
+                <p className="text-sm font-semibold text-navy-900 @lg:pb-2.5">
                   {ord}
                 </p>
                 <Field
@@ -913,7 +914,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
                 </Field>
                 <Field
                   label={i === 0 ? "Reference / note" : undefined}
-                  className="sm:col-span-4 lg:col-span-1"
+                  className="@lg:col-span-4 @3xl:col-span-1"
                 >
                   <Input
                     aria-label={`${ord}: reference or note`}
@@ -942,7 +943,7 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
         </Card>
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-6">
+      <aside className="min-w-0 space-y-4 xl:sticky xl:top-6">
         <Card>
           <div className="p-5">
             <div className="flex items-center justify-between gap-4">
@@ -1004,6 +1005,24 @@ export function BookingSlipForm({ slip }: { slip?: BookingSlip }) {
           />
         )}
       </aside>
+
+      {/* Below xl the summary sits under the long form, so keep Save in reach. */}
+      {showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ink-900/10 bg-white/95 backdrop-blur lg:left-64 xl:hidden">
+          <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-4 py-3 md:px-8">
+            <p className="min-w-0 text-sm">
+              <span className="block text-xs text-ink-500">{totals.due < 0 ? "Over-paid" : totals.due > 0 ? "Balance due" : "Fully paid"}</span>
+              <span className={cn("font-bold tabular-nums", totals.due < 0 ? "text-red-700" : totals.due > 0 ? "text-saffron-600" : "text-emerald-700")}>
+                {rupees(Math.abs(totals.due))}
+              </span>
+              <span className="text-ink-500"> of {rupees(totals.total)}</span>
+            </p>
+            <Btn type="submit" variant="primary" className="shrink-0" loading={save.isPending}>
+              <Save className="size-4" /> {slip ? "Save changes" : "Save booking"}
+            </Btn>
+          </div>
+        </div>
+      )}
     </form>
   );
 }
@@ -1060,7 +1079,7 @@ const DOCS: { kind: SlipDoc; title: string; what: string }[] = [
   {
     kind: "booking-form",
     title: "Booking form",
-    what: "Passengers with a box to sign, and the cancellation policy.",
+    what: "Passenger names with Aadhaar numbers, and the cancellation policy.",
   },
 ];
 

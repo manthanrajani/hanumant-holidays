@@ -101,10 +101,10 @@ export function PageHeader({
 
 export function Card({ className, children, title, actions }: { className?: string; children: ReactNode; title?: ReactNode; actions?: ReactNode }) {
   return (
-    <section className={cn("rounded-xl border border-ink-900/8 bg-white shadow-[0_1px_2px_rgb(11_42_67/0.04)]", className)}>
+    <section className={cn("min-w-0 rounded-xl border border-ink-900/8 bg-white shadow-[0_1px_2px_rgb(11_42_67/0.04)]", className)}>
       {(title || actions) && (
         <header className="flex items-center justify-between gap-3 border-b border-ink-900/8 px-5 py-3.5">
-          <h2 className="font-sans text-[0.95rem] font-semibold text-ink-900">{title}</h2>
+          <h2 className="min-w-0 font-sans text-[0.95rem] font-semibold text-ink-900">{title}</h2>
           {actions}
         </header>
       )}
@@ -582,7 +582,7 @@ export function ConfirmButton({
 
 export function Table({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-x-auto rounded-xl border border-ink-900/8 bg-white", className)}>
+    <div className={cn("relative overflow-x-auto rounded-xl border border-ink-900/8 bg-white", className)}>
       <table className="w-full min-w-[44rem] border-collapse text-left text-sm">{children}</table>
     </div>
   );

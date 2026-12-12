@@ -32,7 +32,7 @@ function Diff({ diff }: { diff: Record<string, unknown> }) {
         const isPair = change !== null && typeof change === "object" && ("old" in (change as object) || "new" in (change as object));
         const show = (x: unknown) => (typeof x === "string" ? x : JSON.stringify(x));
         return (
-          <div key={k} className="grid grid-cols-[10rem_1fr] gap-3">
+          <div key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-3 break-words">
             <dt className="font-semibold text-ink-700">{label(k)}</dt>
             <dd className="min-w-0 break-words font-mono text-[0.7rem]">
               {isPair ? (

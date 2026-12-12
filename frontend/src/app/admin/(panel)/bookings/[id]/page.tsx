@@ -250,8 +250,8 @@ export default function BookingPage() {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
-        <div className="space-y-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-6">
           <div className="grid gap-6 xl:grid-cols-2">
             <Card title="Trip">
               <DefList
@@ -364,7 +364,7 @@ export default function BookingPage() {
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card title="Price">
             <ul className="space-y-2 text-sm">
               {(p.lines ?? []).map((l, i) => (

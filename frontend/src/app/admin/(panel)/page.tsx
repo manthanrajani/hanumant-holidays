@@ -193,7 +193,7 @@ export default function DashboardPage() {
           <div className="grid gap-6 xl:grid-cols-3">
             <Card title="Top packages" className="xl:col-span-2" actions={<Link href="/admin/packages" className="text-sm font-semibold text-saffron-600 hover:underline">All packages</Link>}>
               {d.top_packages.length ? (
-                <div className="-mx-5 -my-2 overflow-x-auto">
+                <div className="relative -mx-5 -my-2 overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-left text-xs uppercase tracking-wide text-ink-500">

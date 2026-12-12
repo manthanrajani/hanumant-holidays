@@ -232,7 +232,7 @@ export default function EnquiryPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <div className="grid gap-6 xl:grid-cols-2">
             <Card title="Customer">

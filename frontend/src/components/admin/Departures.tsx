@@ -196,7 +196,7 @@ export function Departures({ packageId, basePrice, durationDays }: { packageId: 
       ) : list.data.length === 0 ? (
         <Empty title="No departure dates">Add fixed dates for group tours so customers can book seats online.</Empty>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-ink-900/8">
+        <div className="relative overflow-x-auto rounded-lg border border-ink-900/8">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead>
               <tr>

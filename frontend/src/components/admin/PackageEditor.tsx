@@ -396,7 +396,7 @@ export function PackageEditor({ pkg }: { pkg: PackageAdminOut | null }) {
         </div>
       )}
 
-      <div className="grid gap-8 xl:grid-cols-[12rem_1fr]">
+      <div className="grid gap-8 xl:grid-cols-[12rem_minmax(0,1fr)]">
         <nav className="sticky top-6 hidden self-start xl:block" aria-label="Sections">
           <ul className="space-y-0.5 border-l border-ink-900/10">
             {SECTIONS.filter(([id]) => pkg || id !== "departures").map(([id, text]) => (
@@ -600,8 +600,8 @@ export function PackageEditor({ pkg }: { pkg: PackageAdminOut | null }) {
         )}
       >
         <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-4 py-3 md:px-8">
-          <p className="text-sm text-ink-500">{pkg ? "You have unsaved changes." : "New package. Save to add departure dates."}</p>
-          <div className="flex gap-2">
+          <p className="min-w-0 text-sm text-ink-500">{pkg ? "You have unsaved changes." : "New package. Save to add departure dates."}</p>
+          <div className="flex shrink-0 gap-2">
             {pkg && (
               <Btn variant="ghost" onClick={() => (reset(toForm(pkg)), setFormError(null))}>
                 Discard
