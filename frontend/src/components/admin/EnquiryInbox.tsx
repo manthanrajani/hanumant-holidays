@@ -18,7 +18,7 @@ const STATUSES = ["new", "contacted", "quoted", "won", "lost", "spam"] as const;
 const TYPES = ["quick", "package", "contact", "group", "booking"] as const;
 const KEYS = ["q", "status", "type", "assigned", "follow_up_due", "sort"] as const;
 
-/** The enquiry inbox. `custom` shows only trip-planner requests, which have their own page in the sidebar. */
+/** The enquiry inbox. `custom` shows only customized-tour requests, which have their own page in the sidebar. */
 export function EnquiryInbox({ custom = false }: { custom?: boolean }) {
   const base = custom ? "/admin/custom-trips" : "/admin/enquiries";
   const me = useUser();
@@ -56,7 +56,7 @@ export function EnquiryInbox({ custom = false }: { custom?: boolean }) {
         title={custom ? "Custom trips" : "Enquiries"}
         description={
           custom
-            ? "Requests from the Customized Tour planner and the home page form. Design the trip, send a quote, and move it from New to Won."
+            ? "Requests from the Customized Tour page and the home page form. Design the trip, send a quote, and move it from New to Won."
             : "Every other form on the website lands here. Work them from New to Won."
         }
         actions={
@@ -125,7 +125,7 @@ export function EnquiryInbox({ custom = false }: { custom?: boolean }) {
         <TableSkeleton />
       ) : list.data.items.length === 0 ? (
         <Empty title={custom ? "No custom trip requests" : "No enquiries match"}>
-          {custom ? "Requests from the Customized Tour planner and the home page form show up here." : "Try clearing a filter or searching for something else."}
+          {custom ? "Requests from the Customized Tour page and the home page form show up here." : "Try clearing a filter or searching for something else."}
         </Empty>
       ) : (
         <>

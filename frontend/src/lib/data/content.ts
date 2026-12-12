@@ -90,7 +90,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Can you customise a package for my family?",
     answer:
-      "Yes. Most of our holidays are tailor-made. Use the 'Customized Tour' planner or WhatsApp us with your dates, budget and preferences, and you'll get 2–3 options within a few hours.",
+      "Yes. Most of our holidays are tailor-made. Use the Customized Tour form or WhatsApp us with your dates, budget and preferences, and you'll get 2–3 options within a few hours.",
   },
   {
     question: "What is your cancellation policy?",

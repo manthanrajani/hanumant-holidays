@@ -199,8 +199,9 @@ export default function EnquiryPage() {
   const travellers = [e.adults && `${e.adults} adult${e.adults > 1 ? "s" : ""}`, e.children && `${e.children} child${e.children > 1 ? "ren" : ""}${e.child_ages.length ? ` (ages ${e.child_ages.join(", ")})` : ""}`, e.infants && `${e.infants} infant${e.infants > 1 ? "s" : ""}`]
     .filter(Boolean)
     .join(", ");
-  const extra = Object.entries(e.extra ?? {}).filter(([, v]) => v !== null && v !== "" && typeof v !== "object");
-  // The trip planner keeps a few answers only in extra.plan.
+  const extra = Object.entries(e.extra ?? {}).filter(([k, v]) => v !== null && v !== "" && typeof v !== "object" && k !== "vehicle");
+  const vehicle = typeof e.extra?.vehicle === "string" ? e.extra.vehicle : null;
+  // The Customized Tour form keeps nights and budget only in extra.plan.
   const plan = (e.extra?.plan ?? {}) as { nights?: number; budget?: string };
 
   return (
@@ -267,6 +268,7 @@ export default function EnquiryPage() {
                   ...(plan.nights ? [["Nights", String(plan.nights)] as [string, string]] : []),
                   ["Budget / person", e.budget_per_person ? rupees(e.budget_per_person) : (plan.budget ?? "–")],
                   ["Hotels", e.hotel_category ?? "–"],
+                  ...(vehicle ? [["Vehicle", vehicle] as [string, string]] : []),
                   ["Food", e.meal_preference ? label(e.meal_preference) : "–"],
                   ["Occasion", e.occasion ?? "–"],
                   ["Interests", e.interests.length ? e.interests.join(", ") : "–"],

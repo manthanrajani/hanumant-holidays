@@ -21,6 +21,12 @@ export type EnquiryPayload = z.output<typeof enquirySchema> & {
   type: "quick" | "package" | "custom" | "contact" | "booking";
   package_slug?: string;
   extra?: Record<string, unknown>;
+  // Used by the Customized Tour form; the API maps them onto their own columns.
+  destinations?: string[];
+  travel_date_from?: string;
+  adults?: number;
+  children?: number;
+  hotel_category?: string;
 };
 
 export interface EnquiryResult {

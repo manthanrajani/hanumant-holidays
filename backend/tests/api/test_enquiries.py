@@ -147,3 +147,33 @@ async def test_newsletter_double_opt_in(client: httpx.AsyncClient, db: AsyncSess
     await client.get("/newsletter/unsubscribe", params={"token": sub.token})
     await db.refresh(sub)
     assert sub.unsubscribed_at is not None
+
+
+async def test_customized_tour_form_payload(client: httpx.AsyncClient, db: AsyncSession) -> None:
+    # Exactly what CustomTourForm.tsx sends.
+    payload = {
+        **BASE,
+        "type": "custom",
+        "destination": "Kashmir",
+        "destinations": ["kashmir"],
+        "travel_date_from": "2027-04-12",
+        "adults": 4,
+        "children": 2,
+        "hotel_category": "Boutique / Homestay",
+        "message": "Special requirements: Jain food\n\nTrip description: Houseboat and snow",
+        "extra": {
+            "form": "customized-tour",
+            "vehicle": "Tempo Traveller",
+            "plan": {"nights": 6, "budget": "₹50,000 – ₹75,000"},
+        },
+        "source_page": "/customised-tour",
+    }
+    res = await client.post("/enquiries", json=payload)
+    assert res.status_code == 201, res.text
+    e = await db.scalar(select(Enquiry))
+    assert e is not None
+    assert (e.type, e.destinations, e.adults, e.children) == ("custom", ["kashmir"], 4, 2)
+    assert str(e.travel_date_from) == "2027-04-12"
+    assert e.hotel_category == "Boutique / Homestay"
+    assert e.extra["vehicle"] == "Tempo Traveller"
+    assert e.extra["plan"]["nights"] == 6

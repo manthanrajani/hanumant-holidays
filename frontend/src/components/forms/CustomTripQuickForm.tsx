@@ -20,7 +20,7 @@ const inputCls =
 
 /**
  * The home page's "Customized tour" tab: a short form that sends a custom-trip request (type "custom"),
- * which lands on the admin's Custom trips page. The full 6-step planner lives at /customised-tour.
+ * which lands on the admin's Custom trips page. The full trip form lives at /customised-tour.
  */
 export function CustomTripQuickForm({ destinations }: { destinations: string[] }) {
   const site = useSite();
@@ -152,7 +152,7 @@ export function CustomTripQuickForm({ destinations }: { destinations: string[] }
           <>
             Free, no obligation. An expert designs your itinerary and calls you back.{" "}
             <Link href="/customised-tour" className="font-semibold text-saffron-600 hover:underline">
-              Use the detailed planner
+              Fill in the full trip form
             </Link>
           </>
         )}
