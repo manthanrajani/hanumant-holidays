@@ -86,7 +86,7 @@ cd ../backend && make reset             # wipes and re-seeds the local database 
 
 | | Command |
 | --- | --- |
-| Backend tests (128, real Postgres) | `cd backend && make test` |
+| Backend tests (141, real Postgres) | `cd backend && make test` |
 | Backend lint and strict types | `cd backend && make lint typecheck` |
 | Frontend types, lint and build | `cd frontend && npm run typecheck && npm run lint && npm run build` |
 

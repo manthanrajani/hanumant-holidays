@@ -55,7 +55,7 @@ To point the site at the API, set `API_URL=http://localhost:8000` and `NEXT_PUBL
 
 | Command | What it does |
 | --- | --- |
-| `make test` | Run all 128 tests against a real Postgres database (`hanumant_test`; override with `TEST_DATABASE_URL`) |
+| `make test` | Run all 141 tests against a real Postgres database (`hanumant_test`; override with `TEST_DATABASE_URL`) |
 | `make cov` | Run the tests with coverage (currently 91%; CI requires 85%) |
 | `make lint` / `make fmt` | Check or fix lint and formatting with ruff |
 | `make typecheck` | Run mypy in strict mode |

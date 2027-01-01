@@ -47,8 +47,6 @@ fpdf2==2.9.0
     # via hanumant-api
 greenlet==3.5.6
     # via sqlalchemy
-gunicorn==27.0.1
-    # via hanumant-api
 h11==0.16.0
     # via
     #   httpcore
