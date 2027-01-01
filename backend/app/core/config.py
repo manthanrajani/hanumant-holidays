@@ -73,7 +73,7 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     smtp_tls: bool = False
     resend_api_key: SecretStr | None = None
-    email_from: str = "Hanumant Holidays <hello@hanumantholidays.com>"
+    email_from: str = "Hanumant Holidays <info@hanumantholidays.in>"
     sales_notify_email: str | None = None
 
     # --- whatsapp ---

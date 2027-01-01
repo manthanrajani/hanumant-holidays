@@ -10,8 +10,8 @@ import { whatsappLink } from "@/lib/utils";
 import { getSiteSettings } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Contact Us – Branches, Phone & WhatsApp",
-  description: "Talk to a Hanumant Holidays travel expert. Call, WhatsApp or visit our branches in Surat, Ahmedabad and Mumbai.",
+  title: "Contact Us – Office, Phone & WhatsApp",
+  description: "Talk to a Hanumant Holidays travel expert. Call, WhatsApp or visit our office in Surat.",
   alternates: { canonical: "/contact" },
 };
 
@@ -24,7 +24,7 @@ export default async function ContactPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title="Let's plan something"
         script="beautiful"
-        subtitle="Call, WhatsApp, drop by a branch or send us a message. A real travel expert will get back to you within 30 minutes."
+        subtitle="Call, WhatsApp, drop by our office or send us a message. A real travel expert will get back to you within 30 minutes."
       />
 
       <section className="container-x relative z-10 -mt-10 grid gap-8 pb-20 lg:grid-cols-[1fr_1.3fr]">
@@ -72,7 +72,7 @@ export default async function ContactPage() {
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">Visit us</p>
-            <h2 className="h-section mb-10 mt-3">Our branches</h2>
+            <h2 className="h-section mb-10 mt-3">{site.branches.length > 1 ? "Our branches" : "Our office"}</h2>
           </Reveal>
           <Stagger className="grid gap-5 md:grid-cols-3">
             {site.branches.map((b) => (

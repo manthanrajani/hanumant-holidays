@@ -25,11 +25,11 @@ export const defaultSite: SiteSettings = {
   name: "Hanumant Holidays",
   tagline: "Explore • Experience • Memories",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  phone: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919876543210",
-  email: "hello@hanumantholidays.com",
-  address: "Office No. 12, Shree Complex, Ring Road, Surat, Gujarat 395002",
+  phone: "+91 90545 49065",
+  phoneHref: "tel:+919054549065",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919054549069",
+  email: "info@hanumantholidays.in",
+  address: "1064, Silver Business Point, Opp. Royal Square, Nr. VIP Circle, Utran, Surat, Gujarat",
   hours: "Mon – Sat · 10:00 AM – 7:30 PM",
   socials: {
     instagram: "https://instagram.com/",
@@ -45,9 +45,7 @@ export const defaultSite: SiteSettings = {
   googleRating: 4.9,
   googleReviews: 1240,
   branches: [
-    { city: "Surat", address: "Office No. 12, Shree Complex, Ring Road, Surat 395002", phone: "+91 98765 43210" },
-    { city: "Ahmedabad", address: "3rd Floor, Shivalik Plaza, Ambawadi, Ahmedabad 380015", phone: "+91 98765 43211" },
-    { city: "Mumbai", address: "201, Krishna Arcade, Vile Parle (E), Mumbai 400057", phone: "+91 98765 43212" },
+    { city: "Surat", address: "1064, Silver Business Point, Opp. Royal Square, Nr. VIP Circle, Utran, Surat", phone: "+91 90545 49069" },
   ],
   accreditations: ["IATA", "TAFI", "Ministry of Tourism", "Gujarat Tourism", "OTOAI", "ADTOI"],
 };

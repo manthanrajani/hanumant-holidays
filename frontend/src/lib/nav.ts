@@ -10,7 +10,7 @@ export const mainNav = [
 export const footerNav = {
   Company: [
     { label: "About us", href: "/about" },
-    { label: "Contact & branches", href: "/contact" },
+    { label: "Contact & office", href: "/contact" },
     { label: "Wishlist", href: "/wishlist" },
     { label: "Customized Tour", href: "/customised-tour" },
   ],

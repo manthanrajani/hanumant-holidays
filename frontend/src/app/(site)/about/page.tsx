@@ -22,7 +22,7 @@ const timeline = [
   { year: "2017", text: "Launched our first Kashmir and Char Dham group tours with our own Maharaj kitchen." },
   { year: "2020", text: "Went digital: WhatsApp-first planning and contactless documents during the pandemic." },
   { year: "2023", text: "Expanded to international holidays: Dubai, Thailand, Bali, Singapore and Vietnam group departures." },
-  { year: "2026", text: "25,000+ happy travellers, branches in Ahmedabad and Mumbai, and still counting." },
+  { year: "2026", text: "25,000+ happy travellers, and still counting." },
 ];
 
 export default async function AboutPage() {

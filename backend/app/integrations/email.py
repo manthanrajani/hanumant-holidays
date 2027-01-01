@@ -115,7 +115,7 @@ async def _send_smtp(message: Email) -> None:
     mime["From"] = settings.email_from
     mime["To"] = ", ".join(message.to)
     mime["Subject"] = message.subject
-    mime["Message-ID"] = make_msgid(domain="hanumantholidays.com")
+    mime["Message-ID"] = make_msgid(domain="hanumantholidays.in")
     if message.reply_to:
         mime["Reply-To"] = message.reply_to
     mime.set_content(message.text or "Please view this email in an HTML-capable client.")

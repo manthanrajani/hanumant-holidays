@@ -74,10 +74,10 @@ INTERNATIONAL_AREAS = {
 SITE_SETTINGS: dict[str, Any] = {
     "name": "Hanumant Holidays",
     "tagline": "Explore • Experience • Memories",
-    "phone": "+91 98765 43210",
-    "whatsapp": "919876543210",
-    "email": "hello@hanumantholidays.com",
-    "address": "Office No. 12, Shree Complex, Ring Road, Surat, Gujarat 395002",
+    "phone": "+91 90545 49065",
+    "whatsapp": "919054549069",
+    "email": "info@hanumantholidays.in",
+    "address": "1064, Silver Business Point, Opp. Royal Square, Nr. VIP Circle, Utran, Surat, Gujarat",
     "hours": "Mon – Sat · 10:00 AM – 7:30 PM",
     "socials": {
         "instagram": "https://instagram.com/",
@@ -95,15 +95,9 @@ SITE_SETTINGS: dict[str, Any] = {
     "branches": [
         {
             "city": "Surat",
-            "address": "Office No. 12, Shree Complex, Ring Road, Surat 395002",
-            "phone": "+91 98765 43210",
+            "address": "1064, Silver Business Point, Opp. Royal Square, Nr. VIP Circle, Utran, Surat",
+            "phone": "+91 90545 49069",
         },
-        {
-            "city": "Ahmedabad",
-            "address": "3rd Floor, Shivalik Plaza, Ambawadi, Ahmedabad 380015",
-            "phone": "+91 98765 43211",
-        },
-        {"city": "Mumbai", "address": "201, Krishna Arcade, Vile Parle (E), Mumbai 400057", "phone": "+91 98765 43212"},
     ],
     "accreditations": ["IATA", "TAFI", "Ministry of Tourism", "Gujarat Tourism", "OTOAI", "ADTOI"],
     "gst_number": "24XXXXX0000X1Z5",
