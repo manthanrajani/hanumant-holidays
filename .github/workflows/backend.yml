@@ -50,8 +50,10 @@ jobs:
         run: uv run pytest tests --cov --cov-report=term-missing:skip-covered --cov-fail-under=85
       - name: Security (bandit)
         run: uvx bandit -q -r app -lll
+      # CVE-2026-137940: crash in Pillow's ImageMath, which this app doesn't use. No fixed release yet;
+      # upgrade Pillow and remove the exception once there is one.
       - name: Dependency audit
-        run: uv export --frozen --no-dev --no-hashes -o /tmp/req.txt && uvx pip-audit -r /tmp/req.txt --strict
+        run: uv export --frozen --no-dev --no-hashes -o /tmp/req.txt && uvx pip-audit -r /tmp/req.txt --strict --ignore-vuln CVE-2026-137940
 
   docker:
     runs-on: ubuntu-latest
