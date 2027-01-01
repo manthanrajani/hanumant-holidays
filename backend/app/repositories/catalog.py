@@ -247,10 +247,6 @@ async def similar_candidates(db: AsyncSession, package: Package) -> list[Package
     return list((await db.scalars(stmt)).all())
 
 
-async def all_published_slugs(db: AsyncSession) -> list[str]:
-    return list((await db.scalars(published_packages().with_only_columns(Package.slug).order_by(Package.slug))).all())
-
-
 # ---------- destinations ----------
 
 

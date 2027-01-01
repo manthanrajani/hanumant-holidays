@@ -15,10 +15,6 @@ export function formatINR(amount: number) {
   }).format(amount);
 }
 
-export function formatDuration(days: number, nights: number) {
-  return `${days}D / ${nights}N`;
-}
-
 export function discountPercent(price: number, original?: number | null) {
   if (!original || original <= price) return 0;
   return Math.round(((original - price) / original) * 100);
@@ -30,14 +26,9 @@ export function emiFrom(price: number, months = 12) {
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 const shortFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
-const monthFmt = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
 export function formatDate(iso: string, short = false) {
   return (short ? shortFmt : dateFmt).format(new Date(iso + "T00:00:00+05:30"));
-}
-
-export function formatMonth(yyyyMm: string) {
-  return monthFmt.format(new Date(yyyyMm + "-01T00:00:00+05:30"));
 }
 
 /** Pre-filled WhatsApp click-to-chat link. Pass the number from getSiteSettings()/useSite(). */
